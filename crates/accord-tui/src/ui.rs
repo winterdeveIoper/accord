@@ -211,6 +211,10 @@ fn call_line(app: &App) -> Option<Line<'static>> {
         _ if call.muted => "muted",
         _ => "microphone on",
     };
+    let calling = match app.calling() {
+        names if names.is_empty() => names,
+        names => format!("  calling {names}…"),
+    };
     let speaking = call.participants.iter().filter(|person| person.speaking);
     let speaking: Vec<_> = speaking.map(|person| clean(&person.user)).collect();
     let said = match speaking.is_empty() {
@@ -224,8 +228,10 @@ fn call_line(app: &App) -> Option<Line<'static>> {
     } else {
         "  F7 watch"
     };
+    let mute = if call.muted { "unmute" } else { "mute" };
+    let deafen = if call.deafened { "undeafen" } else { "deafen" };
     let line = format!(
-        " ♪ {name}: {phase}{shown}{said}   F2 mute  F3 deafen  F4 leave{watch}  F8 share  F9 camera "
+        " ♪ {name}: {phase}{calling}{shown}{said}   F2 {mute}  F3 {deafen}  F4 leave{watch}  F8 share  F9 camera "
     );
     Some(match call.muted {
         true => Line::from(line).black().on_yellow(),
@@ -425,7 +431,10 @@ fn draw_channel(app: &mut App, frame: &mut Frame<'_>, area: Rect, over: Option<R
         "" => open.name.clone(),
         server => format!("{server} {}", open.name),
     };
-    let title = Line::from(cut(&title, columns)).bold();
+    let mut title = Line::from(cut(&title, columns).bold());
+    if !app.call.active() && app.joinable().is_none() && app.callable().is_some() {
+        title.push_span("   F5 call".dim());
+    }
     frame.render_widget(
         title,
         Rect {

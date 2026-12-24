@@ -488,6 +488,25 @@ impl App {
         })
     }
 
+    /// The open DM, for F5 to start a call in.
+    pub fn callable(&self) -> Option<Place> {
+        let open = self.open.as_ref()?;
+        let can = open.guild == PRIVATE && !open.request && !self.in_call(open);
+        can.then(|| open.clone())
+    }
+
+    /// Whom the call this account is in rings.
+    pub fn calling(&self) -> String {
+        let me = self.snapshot.user_id.as_ref();
+        let room = |id: &str| yapfast_core::discord::room_id(PRIVATE, id);
+        let mut dms = self.snapshot.conversations.iter();
+        let dm = dms.find(|dm| self.call.room.as_deref() == Some(&*room(&dm.id)));
+        let rung = dm.into_iter().flat_map(|dm| &dm.ringing);
+        let others = rung.filter(|person| Some(&person.user_id) != me);
+        let names: Vec<_> = others.map(|person| clean(&person.name)).collect();
+        names.join(", ")
+    }
+
     /// Whether a DM has a call going on.
     pub fn has_call(&self, channel: &str) -> bool {
         let mut dms = self.snapshot.conversations.iter();
@@ -1043,7 +1062,18 @@ impl App {
             KeyCode::F(2) => return Some(Action::Mute),
             KeyCode::F(3) => return Some(Action::Deafen),
             KeyCode::F(4) => return Some(Action::Leave),
-            KeyCode::F(5) => return self.joinable().map(Action::Join),
+            KeyCode::F(5) => {
+                if let Some(place) = self.joinable() {
+                    return Some(Action::Join(place));
+                }
+                if let Some(place) = self.callable() {
+                    // It rings someone, which a key pressed by mistake mustn't.
+                    let what = format!("Call {}", place.name);
+                    let call = Box::new(Action::Join(place));
+                    self.show_menu(menu::Page::Sure(what, call));
+                }
+                return None;
+            }
             KeyCode::F(6) => return self.ringing().map(|place| Action::Decline(place.id)),
             KeyCode::F(7) => return self.watch(),
             KeyCode::F(8) if self.call.sharing.is_some() => return Some(Action::StopShare),

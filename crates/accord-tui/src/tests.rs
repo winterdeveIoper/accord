@@ -322,6 +322,14 @@ fn f5_joins_the_call_going_on_here_first() {
     let open = app.direct_with("20").unwrap();
     app.show(open);
     assert_eq!(joins(&mut app), "20");
+    // With none going on, it starts one here, once that's meant.
+    app.take(snapshot([false, false, false]));
+    assert_eq!(joins(&mut app), "None");
+    assert!(drawn(&mut app, 100, 30).contains("Call dm20?"));
+    let Some(Action::Join(place)) = press(&mut app, KeyCode::Char('y')) else {
+        panic!("not called");
+    };
+    assert_eq!(place.id, "20");
 }
 
 #[test]
@@ -671,6 +679,7 @@ async fn talks_on_the_fake_discord() {
     shows_what_plugins_draw(&mut session, &root.join("testing/plugins/panel")).await;
     watches_and_shares(&mut session, &address).await;
     joins_a_call_already_going(&mut session, &address, &files).await;
+    starts_a_call(&mut session, &address).await;
     drop(session);
     let _ = std::fs::remove_dir_all(files);
 }
@@ -705,6 +714,27 @@ async fn joins_a_call_already_going(session: &mut Session, address: &str, files:
     session.until(going).await;
     control(address, "hang-up");
     session.until_app(|app| app.joinable().is_none()).await;
+}
+
+async fn starts_a_call(session: &mut Session, address: &str) {
+    go_to(session, "bob").await;
+    session.until("Message Bob").await;
+    session.until("F5 call").await;
+    session.press(KeyCode::F(5));
+    session.until("Call Bob?").await;
+    session.press(KeyCode::Char('y'));
+    session.until("calling Bob").await;
+    // The fake's Bob answers what rings him.
+    session
+        .until_app(|app| {
+            let mut people = app.call.participants.iter();
+            app.calling().is_empty()
+                && people.any(|person| person.user == "Bob" && person.connected)
+        })
+        .await;
+    session.press(KeyCode::F(4));
+    session.until_app(|app| !app.call.active()).await;
+    control(address, "hang-up");
 }
 
 async fn go_to(session: &Session, place: &str) {

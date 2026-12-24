@@ -18,7 +18,7 @@ accord-tui --unlink   # sign out, and forget the login and cached files
 | | Ctrl+C | Copy the picked message, the picked menu row or what's typed |
 | | PgUp, PgDn | Scroll; the top loads older messages |
 | | F2, F3, F4 | Mute, deafen, leave the call |
-| | F5, F6 | Answer or decline a call; F5 also joins one going on |
+| | F5, F6 | Answer or decline a call; F5 also joins one going on, or calls the open DM |
 | | F7 | Watch a screen or camera of the call |
 | | F8, F9 | Share your screen or stop, turn your camera on or off |
 | | Ctrl+Q | Quit |

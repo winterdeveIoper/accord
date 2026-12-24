@@ -536,7 +536,7 @@ impl App {
                         true => "Join the call",
                         false => "Call",
                     };
-                    items.push(act(label, "you join muted", Action::Join(open.clone())));
+                    items.push(act(label, "F5; you join muted", Action::Join(open.clone())));
                 }
                 items.push(act("Search this conversation…", "", Action::Nothing));
             }
@@ -677,6 +677,12 @@ impl App {
             items.push(act("Unblock", Action::Block(id.clone(), false)));
         } else {
             items.insert(0, act("Message", Action::Message(id.clone())));
+            let mut dms = self.snapshot.conversations.iter();
+            let dm = dms.find(|dm| dm.person.as_ref() == Some(&id));
+            let place = dm.and_then(|dm| self.direct_with(&dm.id));
+            if let Some(place) = place.filter(|place| !self.in_call(place)) {
+                items.insert(1, sure("Call…", "Call", Action::Join(place)));
+            }
             items.push(sure("Block…", "Block", Action::Block(id.clone(), true)));
         }
         if self.open.as_ref().is_some_and(|open| open.guild != PRIVATE) {
