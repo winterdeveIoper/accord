@@ -11,6 +11,14 @@ and draws its own window. Forked and first changed on 23 December 2026.
 > account. Accord isn't made or endorsed by Discord. Don't use it with an account you
 > can't lose.
 
+![Accord in a terminal: a call with Bob, and a message with a picture](assets/images/terminal.png)
+
+<p align="center">
+  <img src="assets/images/features/voice.webp" width="49%" alt="A call in the window">
+  <img src="assets/images/features/themes.webp" width="49%" alt="Themes in the window">
+</p>
+<p align="center"><sub>Above, the terminal with sample people. Below, the window, in Yapfast's own pictures.</sub></p>
+
 ## What's in it
 
 - **The window**, `accord`: servers, DMs, threads, forums, voice, video, screen sharing,
@@ -22,6 +30,22 @@ and draws its own window. Forked and first changed on 23 December 2026.
   or load a folder of your own. They are JavaScript, each in its own sandboxed runtime
   with the permissions you agreed to. See [writing a plugin](docs/plugins/sdk.md) and
   the examples in [`plugins/`](plugins).
+
+## The terminal in a minute
+
+| Press | To |
+| --- | --- |
+| Ctrl+K | Go to a channel or DM by name |
+| `@name`, Enter | Tag someone |
+| Drop a file, or Alt+V | Send a file or a copied picture |
+| ↑, then Enter | Do anything with a message: reply, react, vote, save its files |
+| F5 | Call the open DM, answer a call, or join one going on |
+| F2, F4 | Turn the microphone on or off, leave the call |
+| F7, F8, F9 | Watch a screen, share yours, turn the camera on |
+| F1 | Every command, server settings and plugins |
+| Ctrl+Q | Quit |
+
+[All the keys](docs/terminal.md), and [what has changed](CHANGELOG.md).
 
 ## What Accord changes
 
