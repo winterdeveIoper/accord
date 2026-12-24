@@ -154,6 +154,8 @@ fn the_hints_x_closes_it_for_good() {
 #[test]
 fn a_client_is_brought_over_from_its_checklist() {
     let (mut app, _data) = on_plugins();
+    // Off already in Accord, which would leave nothing to switch.
+    app.layout.prefs.share_typing = Some(true);
     let home = fake_home();
     plugin(&mut app, PluginEvent::Tab(PluginTab::FromClient));
     // What Look for clients reads, from the fake home.
@@ -235,6 +237,8 @@ fn a_client_is_brought_over_from_its_checklist() {
 #[test]
 fn ticks_start_as_they_were_there_and_flip() {
     let (mut app, _data) = on_plugins();
+    // Off already in Accord, which would leave nothing to switch.
+    app.layout.prefs.share_typing = Some(true);
     let home = fake_home();
     plugin(&mut app, PluginEvent::Tab(PluginTab::FromClient));
     let found = bring::look(&Env {
