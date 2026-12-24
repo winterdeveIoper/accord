@@ -23,8 +23,8 @@ Its 146 commits up to `99ef0a2e8`. Those you'd notice most:
 - `/account` in the terminal: switch between linked accounts without closing it, link
   another by QR code, or log out of one.
 - `/buddy` in the terminal: an egg that hatches from typing into one of twelve animals.
-- A Windows installer with both programs, which no longer starts Accord with Windows
-  unless you tick that.
+- A Windows installer with both programs, in Accord's own colours. It no longer starts
+  Accord with Windows unless you tick that.
 - `/settings` in the terminal: pictures, bell, clock, colour, volumes, noise removal,
   devices and status, kept for next time. 33 more commands, such as `/dm`, `/call`, `/go`
   and `/status`, show as you type `/`.

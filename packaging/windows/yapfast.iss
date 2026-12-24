@@ -37,19 +37,32 @@ OutputBaseFilename=Accord-{#AppVersion}{#FileSuffix}-windows-x64-setup
 SetupIconFile=..\..\assets\icons\app\yapfast.ico
 UninstallDisplayIcon={app}\accord.exe
 UninstallDisplayName={#DisplayName}
-WizardStyle=modern
+; Accord's own colours. The license is installed, and needs no agreeing to.
+WizardStyle=modern dark hidebevels includetitlebar
+WizardBackColor=#17142b
+WizardImageFile=wizard.png
+WizardSmallImageFile=wizard-small.png
+WizardSmallImageBackColor=#17142b
+DisableReadyPage=yes
+DisableWelcomePage=no
 Compression=lzma2/max
 SolidCompression=yes
 ; Accord keeps running in the tray with its window closed, so an update or
 ; uninstall closes it rather than asking.
 CloseApplications=force
 RestartApplications=no
-#ifdef LicenseFile
-LicenseFile={#LicenseFile}
-#endif
 
 [Languages]
 Name: "english"; MessagesFile: "compiler:Default.isl"
+
+[Messages]
+english.WelcomeLabel1=Hey! Let's set up Accord
+english.WelcomeLabel2=Discord, in a window or in your terminal. Light, quick and private.%n%nIt installs just for you, and your login stays on this PC.%n%nAccord isn't made by Discord, whose rules don't allow unofficial apps. Accounts have been banned for using one, so think twice before you link your main one.
+english.SelectTasksLabel2=Tick what you want, then click Install.
+english.FinishedHeadingLabel=You're all set
+english.FinishedLabel=Accord is in your Start menu. The first time, scan its QR code with Discord on your phone.
+english.FinishedLabelNoIcons=Accord is installed. The first time, scan its QR code with Discord on your phone.
+english.ClickFinish=Have fun!
 
 [CustomMessages]
 english.StartOnSignIn=Start Accord automatically when Windows starts
@@ -101,3 +114,11 @@ Filename: "{app}\accord-tui.exe"; Description: "{cm:LaunchProgram,Accord in a te
 ; Before the files go: discord:// links open in the app that had them again,
 ; if Settings claimed them for this Accord.
 Filename: "{app}\accord.exe"; Parameters: "--release-discord-links"; Flags: runhidden waituntilterminated; RunOnceId: "ReleaseDiscordLinks"
+
+[Code]
+// Without a page that asks once more, this is the last one before it installs.
+procedure CurPageChanged(CurPageID: Integer);
+begin
+  if CurPageID = wpSelectTasks then
+    WizardForm.NextButton.Caption := SetupMessage(msgButtonInstall);
+end;

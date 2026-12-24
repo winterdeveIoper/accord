@@ -136,9 +136,6 @@ def compile_installer(package, version, flavour, output, iscc=None):
             f"/DEdition={FLAVOURS[flavour]['edition']}",
             f"/DFileSuffix={FLAVOURS[flavour]['suffix']}",
         ]
-    license_path = ROOT / "LICENSE"
-    if license_path.is_file():
-        definitions.append(f"/DLicenseFile={windows_path(license_path)}")
     subprocess.run(
         [
             *command,
