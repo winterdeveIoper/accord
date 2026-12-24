@@ -61,8 +61,8 @@ and draws its own window. Forked and first changed on 23 December 2026.
 ## Privacy
 
 - No analytics and no crash reports. Your messages go between your PC and Discord.
-- You link by QR code, so Accord never sees your password. The login stays in your
-  system's credential store. Messages, profiles and previews kept on disk are encrypted
+- You link by QR code or with your account's token, so Accord never sees your password.
+  The login stays in your system's credential store. Messages, profiles and previews kept on disk are encrypted
   with a key there; public pictures and Discord's cookies are not.
 - Discord itself still sees what any Discord client shows it, including your messages.
 - Pictures load from Discord or wherever they're hosted. A plugin can reach only the

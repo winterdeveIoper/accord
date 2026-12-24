@@ -26,6 +26,7 @@ use anyhow::{Context, Result, bail};
 use ratatui::crossterm::{
     event::{self, DisableBracketedPaste, EnableBracketedPaste, Event, KeyCode, KeyModifiers},
     execute,
+    terminal::{disable_raw_mode, enable_raw_mode},
 };
 use tokio::sync::mpsc;
 use yapfast_discord::{
@@ -39,7 +40,7 @@ const HELP: &str = "Accord in a terminal.
 
 Usage: accord-tui [--data-dir PATH] [--link | --unlink | --help]
 
-  --link           link a Discord account by QR code, and use it
+  --link           link a Discord account by QR code or token, and use it
   --unlink         sign this device out and forget its login and cached files
   --data-dir PATH  keep files somewhere else
 
@@ -79,6 +80,10 @@ fn main() -> Result<()> {
             _ => bail!("unknown argument; run accord-tui --help"),
         }
     }
+    // The classic console, which Windows 10 opens, prints colours as text until
+    // it's asked not to.
+    #[cfg(windows)]
+    ratatui::crossterm::ansi_support::supports_ansi();
     let root = root.context("could not find an application data folder; pass --data-dir")?;
     yapfast_core::keep_discord_files(&root);
     yapfast_core::init_tls()?;
@@ -215,6 +220,79 @@ async fn link_account() -> Result<Discord> {
         "Accord isn't made or endorsed by Discord, whose terms forbid third-party clients.\n\
          It could cost you your account. Press Ctrl+C now if that worries you.\n"
     );
+    loop {
+        println!(
+            "Press Enter for a QR code to scan with Discord on your phone, which is safer.\n\
+             No phone? Type t and press Enter to paste your account's token instead."
+        );
+        let mut answer = String::new();
+        std::io::stdin().read_line(&mut answer)?;
+        match answer.trim() {
+            "" => return link_by_code().await,
+            "t" | "T" => {}
+            _ => continue,
+        }
+        println!(
+            "\nAnyone with your token can use your account: paste only your own, only here, and\n\
+             never send it to anyone. Logging out of the app it's from ends it here too.\n\
+             Paste it and press Enter. It shows as dots, and Esc goes back."
+        );
+        let Some(pasted) = read_token()? else {
+            continue;
+        };
+        println!("Connecting to Discord…");
+        match LinkedSession::confirm_pasted(&pasted).await {
+            Ok(session) => return Ok(session.start()),
+            Err(error) => println!("Not linked: {error}\n"),
+        }
+    }
+}
+
+/// Reads a token without showing it, or nothing if it's given up.
+fn read_token() -> Result<Option<String>> {
+    use std::io::Write;
+    enable_raw_mode()?;
+    let _ = execute!(std::io::stdout(), EnableBracketedPaste);
+    let mut token = String::new();
+    let read = loop {
+        let typed = match event::read() {
+            Ok(Event::Paste(text)) => text,
+            Ok(Event::Key(key)) if key.kind != event::KeyEventKind::Release => match key.code {
+                KeyCode::Enter if !token.is_empty() => break Ok(Some(token)),
+                KeyCode::Esc => break Ok(None),
+                KeyCode::Char('c') if key.modifiers == KeyModifiers::CONTROL => {
+                    break Err(anyhow::anyhow!("stopped"));
+                }
+                // The classic console doesn't always paste by itself.
+                KeyCode::Char('v') if key.modifiers == KeyModifiers::CONTROL => {
+                    let copied = arboard::Clipboard::new().and_then(|mut copied| copied.get_text());
+                    copied.unwrap_or_default()
+                }
+                KeyCode::Char(c) => c.into(),
+                KeyCode::Backspace => {
+                    if token.pop().is_some() {
+                        print!("\x08 \x08");
+                    }
+                    String::new()
+                }
+                _ => String::new(),
+            },
+            Ok(_) => String::new(),
+            Err(error) => break Err(error.into()),
+        };
+        for c in typed.chars().filter(|c| c.is_ascii_graphic()) {
+            token.push(c);
+            print!("•");
+        }
+        let _ = std::io::stdout().flush();
+    };
+    let _ = execute!(std::io::stdout(), DisableBracketedPaste);
+    disable_raw_mode()?;
+    println!();
+    read
+}
+
+async fn link_by_code() -> Result<Discord> {
     loop {
         let linked = remote_auth::link(|step| match step {
             Step::Code(address) => match qr(&address) {

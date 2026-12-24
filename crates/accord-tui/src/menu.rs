@@ -91,6 +91,8 @@ pub enum Ask {
     Gif,
     StatusText,
     BuddyName,
+    /// A login, which shows as dots.
+    Token,
     /// A field of the open form, and what's in it.
     Field(usize, String),
     Change(Change),
@@ -112,6 +114,7 @@ impl Ask {
             Self::Gif => "Search for a GIF",
             Self::StatusText => "What to say (- for nothing)",
             Self::BuddyName => "What to call it",
+            Self::Token => "Your own token, never anyone else's",
             Self::Field(..) | Self::Setting(..) | Self::Widget(..) => "Your answer",
             Self::Change(change) => change.title(),
             Self::Plugin => "Path of the plugin's folder",
@@ -127,6 +130,7 @@ impl Ask {
             Self::Gif => Action::Gifs(text),
             Self::StatusText => Action::StatusText(text),
             Self::BuddyName => Action::Buddy(Do::Name(text)),
+            Self::Token => Action::LinkToken(text),
             Self::Field(..) => Action::Nothing,
             Self::Change(change) => Action::Change(change, text),
             Self::Plugin => Action::ReviewPlugin(text),

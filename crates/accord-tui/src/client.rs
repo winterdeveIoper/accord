@@ -212,6 +212,12 @@ impl Client {
         }
     }
 
+    fn link(&mut self, shown: Linking, pasted: Option<String>) {
+        self.app.linking = Some(shown);
+        let linking = tokio::spawn(accounts::link(self.done.clone(), pasted));
+        self.linking = Some(linking.abort_handle());
+    }
+
     fn stop_linking(&mut self) {
         self.app.linking = None;
         if let Some(linking) = self.linking.take() {
@@ -229,7 +235,12 @@ impl Client {
         *self = Self::new(discord, input, self.root.clone());
         let active = self.app.accounts.active.as_deref();
         let active = active.and_then(|id| self.app.account_called(id));
-        self.app.notice = active.map(|account| format!("You're {} now.", accounts::name(account)));
+        // One linked just now has no name until it has connected.
+        let named = active.filter(|account| !account.username.is_empty());
+        self.app.notice = Some(match named {
+            Some(account) => format!("You're {} now.", accounts::name(account)),
+            None => "Linked. You're on that account now.".into(),
+        });
     }
 
     fn switch(&mut self, id: &str) -> Result<()> {
@@ -862,11 +873,8 @@ impl Client {
                     self.app.notice = Some(error.to_string());
                 }
             }
-            Action::LinkAccount => {
-                self.app.linking = Some(Linking::Starting);
-                let linking = tokio::spawn(accounts::link(self.done.clone()));
-                self.linking = Some(linking.abort_handle());
-            }
+            Action::LinkAccount => self.link(Linking::Starting, None),
+            Action::LinkToken(token) => self.link(Linking::Checking, Some(token)),
             Action::StopLinking => self.stop_linking(),
             Action::LogOut => {
                 self.app.notice = Some("Logging out…".into());

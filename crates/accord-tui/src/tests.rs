@@ -499,6 +499,18 @@ fn accounts_are_picked_and_an_egg_sits_under_the_channels() {
     app.linking = None;
     assert!(app.input.text.is_empty());
 
+    app.show_menu(MenuPage::Ask(Ask::Token));
+    app.paste("sEcret");
+    let shown = drawn(&mut app, 100, 30);
+    assert!(
+        shown.contains("••••••") && !shown.contains("sEcret"),
+        "{shown}"
+    );
+    assert_eq!(
+        press(&mut app, KeyCode::Enter),
+        Some(Action::LinkToken("sEcret".into()))
+    );
+
     assert!(!drawn(&mut app, 100, 30).contains("An egg"));
     app.run("buddy", "");
     press(&mut app, KeyCode::Esc);
@@ -1244,6 +1256,23 @@ async fn switches_accounts(session: &mut Session, address: &str) {
         .until_app(|app| online(app) && app.snapshot.user_id == alice)
         .await;
     assert_eq!(token::listing().unwrap().accounts.len(), 1);
+
+    session.client.act(Action::LinkToken("not-a-login".into()));
+    session.until("Not linked").await;
+    assert_eq!(token::listing().unwrap().accounts.len(), 1);
+    session
+        .client
+        .act(Action::LinkToken(TEST_SECOND_TOKEN.into()));
+    session
+        .until_app(|app| online(app) && app.snapshot.user_id != alice)
+        .await;
+    let pasted = token::listing().unwrap().active.unwrap();
+    assert_eq!(token::origin_of(&pasted), token::Origin::Pasted);
+    // What's tested next is Alice's.
+    session.client.act(Action::LogOut);
+    session
+        .until_app(|app| online(app) && app.snapshot.user_id == alice)
+        .await;
     session.until("▣ Games").await;
 }
 

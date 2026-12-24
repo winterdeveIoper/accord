@@ -6,7 +6,7 @@ engine (`yapfast_core::voice`) as the window, and shares the window's login and
 encrypted cache.
 
 ```sh
-accord-tui            # opens, linking by QR code the first time
+accord-tui            # opens, linking by QR code or token the first time
 accord-tui --link     # link another account and use it
 accord-tui --unlink   # sign out, and forget the login and cached files
 ```
@@ -73,9 +73,12 @@ there too; Discord keeps those, for every device.
 
 `/account` lists the accounts linked on this device, which the window shares. Picking one
 goes on as it at once, and leaves the call first. "Link another account…" shows a QR code
-in place of the channels; Esc stops, and the others stay linked. Logging out ends this
-device's session on Discord, unless the login was pasted in the window, and goes on as an
-account that's left, or closes.
+in place of the channels; Esc stops, and the others stay linked. "Paste a token…" is for
+when there's no phone: it shows as dots, and goes to the system's credential store like
+any login. Whoever has a token has the account, so paste only your own and never send it
+to anyone. It's the session of the app or browser it came from: logging out there ends it
+here. Logging out ends this device's session on Discord, unless the login was
+pasted, and goes on as an account that's left, or closes.
 
 ## Buddies
 

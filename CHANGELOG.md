@@ -18,8 +18,14 @@ Its 146 commits up to `99ef0a2e8`. Those you'd notice most:
 - `portable.txt` beside the program keeps its data there too.
 - Saving games and Spotify to Discord's Recent Activity, off until you turn it on.
 
+### Fixed
+
+- The terminal's QR code shows in the classic Windows console, which Windows 10 opens,
+  rather than its colours as text.
+
 ### Added
 
+- The terminal links an account by its token too, for when there's no phone at hand.
 - `/account` in the terminal: switch between linked accounts without closing it, link
   another by QR code, or log out of one.
 - `/buddy` in the terminal: an egg that hatches from typing into one of twelve animals.

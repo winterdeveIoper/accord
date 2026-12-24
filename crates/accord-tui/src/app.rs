@@ -134,6 +134,7 @@ pub enum Action {
     /// Goes on as another linked account, by its id.
     Account(String),
     LinkAccount,
+    LinkToken(String),
     StopLinking,
     LogOut,
     Buddy(buddy::Do),

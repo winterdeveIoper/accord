@@ -23,7 +23,7 @@ use crate::{
     accounts,
     app::{App, Focus, Mode, Row},
     buddy, commands,
-    menu::{Menu, Page, Pick},
+    menu::{Ask, Menu, Page, Pick},
     pictures::{self, Pictures, Placed, pictured},
     rich,
     text::{clean, cut, width, wrap},
@@ -336,7 +336,11 @@ fn draw_menu(
         }
         Line::from(vec![label, note.dim()])
     });
-    let title = format!(" {}: {}▏", menu.title(), menu.filter.text);
+    let typed = match menu.page {
+        Page::Ask(Ask::Token) => "•".repeat(menu.filter.text.chars().count()),
+        _ => menu.filter.text.clone(),
+    };
+    let title = format!(" {}: {typed}▏", menu.title());
     let help = match menu.page {
         Page::Ask(_) => " Enter to go on, Esc to stop ",
         _ => " Type to narrow, Enter to pick, Esc back ",

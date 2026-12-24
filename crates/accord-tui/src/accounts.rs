@@ -20,7 +20,7 @@ use yapfast_discord::{
 use crate::{
     app::{Action, App},
     client::Done,
-    menu::{Item, Page, Pick},
+    menu::{Ask, Item, Page, Pick},
     text::clean,
 };
 
@@ -28,6 +28,8 @@ use crate::{
 #[derive(Debug, PartialEq, Eq)]
 pub enum Linking {
     Starting,
+    /// A pasted token is being tried.
+    Checking,
     /// The address the code is of.
     Code(String),
     /// By whom.
@@ -66,6 +68,8 @@ impl App {
         }
         let link = Pick::Do(Action::LinkAccount);
         items.push(Item::new("+ Link another account…", "by QR code", link));
+        let token = Pick::Show(Page::Ask(Ask::Token));
+        items.push(Item::new("+ Paste a token…", "without a phone", token));
         let mut accounts = self.accounts.accounts.iter();
         if let Some(account) = accounts.find(|account| active == Some(&account.id)) {
             let what = format!("Log out of {}", name(account));
@@ -85,10 +89,14 @@ impl App {
     }
 }
 
-/// Links an account, telling `done` how far it is, until it ends or is aborted.
-pub async fn link(done: UnboundedSender<Done>) {
+/// Links the account the token `pasted` is of, or one by QR code, telling
+/// `done` how far it is, until it ends or is aborted.
+pub async fn link(done: UnboundedSender<Done>, pasted: Option<String>) {
     let result = async {
         token::check()?;
+        if let Some(pasted) = pasted {
+            return LinkedSession::confirm_pasted(&pasted).await;
+        }
         loop {
             let step = |step| {
                 let step = match step {
@@ -117,6 +125,7 @@ pub fn draw(linking: &Linking, frame: &mut Frame<'_>) {
     let area = frame.area();
     match linking {
         Linking::Starting => say("Getting a code…".into()),
+        Linking::Checking => say("Connecting to Discord…".into()),
         Linking::Code(address) => match crate::qr(address) {
             Ok(rows) if rows.len() + 2 > area.height.into() => {
                 say("Make this window taller to show the QR code.".into());
