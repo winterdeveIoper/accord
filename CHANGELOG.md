@@ -1,0 +1,28 @@
+# Changelog
+
+What Accord changes from [Yapfast](https://github.com/yapfast/yapfast) 0.5.1, newest first.
+
+## 24 December 2026
+
+### Added
+
+- The terminal starts calls: F5 in a DM, or Call in a person's menu. It asks first, and
+  shows whom it's ringing until they answer.
+- F5 joins a DM's call that's going on already: one you declined, left, or that began
+  before Accord opened.
+- `@name` tags someone without Tab, also those in big servers whom only Discord knows of.
+- Files dropped on the terminal, and pictures and files pasted with Alt+V. `s` saves a
+  message's files.
+- Forum posts, roles with their permissions and colours, emoji uploads and the audit log.
+- Plugins' own dialogs, settings, menu rows and lines under messages, in the terminal.
+
+### Fixed
+
+- The call's bar says F2 unmutes while you're muted.
+
+## 23 December 2026
+
+- The fork: a name, icon, data folder, login entry and link scheme of its own. No typing
+  notice unless it's turned on, and no checks for updates.
+- `accord-tui`, Discord in a terminal: servers, DMs, friends, calls, screens, cameras,
+  GIFs, stickers, bots' buttons and forms, and plugins.
