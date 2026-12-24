@@ -56,7 +56,7 @@ english.StartOnSignIn=Start Accord automatically when Windows starts
 english.StartOnSignInGroup=Startup:
 
 [Tasks]
-Name: "startonsignin"; Description: "{cm:StartOnSignIn}"; GroupDescription: "{cm:StartOnSignInGroup}"
+Name: "startonsignin"; Description: "{cm:StartOnSignIn}"; GroupDescription: "{cm:StartOnSignInGroup}"; Flags: unchecked
 Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{cm:AdditionalIcons}"; Flags: unchecked
 
 [Files]
@@ -65,6 +65,10 @@ Source: "{#SourceDir}\*"; Excludes: "README.txt"; DestDir: "{app}"; Flags: ignor
 
 [Icons]
 Name: "{autoprograms}\Accord"; Filename: "{app}\accord.exe"
+#if FileExists(AddBackslash(SourceDir) + "accord-tui.exe")
+  #define Terminal
+Name: "{autoprograms}\Accord in a terminal"; Filename: "{app}\accord-tui.exe"; WorkingDir: "{%USERPROFILE}"; IconFilename: "{app}\accord.exe"
+#endif
 Name: "{autodesktop}\Accord"; Filename: "{app}\accord.exe"; Tasks: desktopicon
 
 [Registry]
@@ -89,6 +93,9 @@ Root: HKCU; Subkey: "Software\Microsoft\Windows\CurrentVersion\Explorer\StartupA
 
 [Run]
 Filename: "{app}\accord.exe"; Description: "{cm:LaunchProgram,Accord}"; Flags: nowait postinstall skipifsilent
+#ifdef Terminal
+Filename: "{app}\accord-tui.exe"; Description: "{cm:LaunchProgram,Accord in a terminal}"; Flags: nowait postinstall skipifsilent unchecked
+#endif
 
 [UninstallRun]
 ; Before the files go: discord:// links open in the app that had them again,

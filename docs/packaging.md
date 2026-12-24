@@ -91,8 +91,14 @@ the Matrix preview, pass `full`, and the files land in `target/dist/full`. The
 
 `scripts/package-windows.py --installer-from-zip ZIP` makes the same installer
 on Windows from the x64 ZIP, with Inno Setup's own installer, pinned by
-SHA-256, unpacked into a temporary folder. The nightly uses it, since Wine
+SHA-256, unpacked under `.local/windows`. The nightly uses it, since Wine
 doesn't start on GitHub's Linux runners.
+
+`scripts/package-windows.py --installer-from-folder FOLDER` makes one on Windows from
+`accord.exe`, `accord-tui.exe` and `yapfast-plugins.exe` built there, to hand to someone
+rather than to release: it has no source snapshot and doesn't refuse programs that name
+the home folder. It puts Accord in a terminal in the Start menu too. `LK_CUSTOM_WEBRTC` is
+the folder of the WebRTC libraries, for their license.
 
 ## Arch Linux packages
 

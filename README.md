@@ -43,6 +43,8 @@ and draws its own window. Forked and first changed on 23 December 2026.
 | F5 | Call the open DM, answer a call, or join one going on |
 | F2, F4 | Turn the microphone on or off, leave the call |
 | F7, F8, F9 | Watch a screen, share yours, turn the camera on |
+| `/account` | Switch accounts, or link another |
+| `/buddy` | Hatch an egg |
 | F1 | Every command, server settings and plugins |
 | Ctrl+Q | Quit |
 
@@ -65,6 +67,19 @@ and draws its own window. Forked and first changed on 23 December 2026.
 - Discord itself still sees what any Discord client shows it, including your messages.
 - Pictures load from Discord or wherever they're hosted. A plugin can reach only the
   sites it asked for when you installed it.
+
+## Make an installer
+
+On Windows, with Python and the three programs built, in `target\release` here:
+
+```powershell
+$env:LK_CUSTOM_WEBRTC = "C:\path\to\webrtc"
+python scripts\package-windows.py --installer-from-folder target\release
+```
+
+It makes `target\dist\Accord-VERSION-windows-x64-setup.exe`, which installs for you alone,
+without administrator rights, and is uninstalled from Windows' settings. It isn't signed,
+so Windows warns about it. The [packaging guide](docs/packaging.md) says more.
 
 ## Build it
 

@@ -153,7 +153,60 @@ def compile_installer(package, version, flavour, output, iscc=None):
     )
     if iscc is None:
         subprocess.run(["wineserver", "-w"], env=environment, check=True, timeout=120)
-    return output / f"Yapfast-{version}{FLAVOURS[flavour]['suffix']}-windows-x64-setup.exe"
+    return output / f"Accord-{version}{FLAVOURS[flavour]['suffix']}-windows-x64-setup.exe"
+
+
+def native_compiler():
+    """Inno Setup's compiler, unpacked under .local/windows on first use."""
+    folder = ROOT / ".local/windows/inno-setup"
+    compiler_dir = folder / f"{INNO_SETUP_VERSION}-native"
+    compiler = compiler_dir / "ISCC.exe"
+    if not compiler.is_file():
+        installer = folder / f"innosetup-{INNO_SETUP_VERSION}-x64.exe"
+        download_inno_setup(installer)
+        subprocess.run(
+            [
+                str(installer),
+                "/SP-",
+                "/VERYSILENT",
+                "/SUPPRESSMSGBOXES",
+                "/CURRENTUSER",
+                "/PORTABLE=1",
+                "/NORESTART",
+                f"/DIR={compiler_dir}",
+            ],
+            check=True,
+            timeout=600,
+        )
+    return compiler
+
+
+def package_installer_from_folder(folder, output):
+    """Build the per-user installer over programs built on this computer,
+    with the terminal one, for handing to someone rather than a release."""
+    metadata = json.loads(
+        subprocess.check_output(
+            ["cargo", "metadata", "--locked", "--format-version", "1",
+             "--filter-platform", WINDOWS_TARGETS["x64"]],
+            cwd=ROOT,
+            timeout=60,
+        )
+    )
+    version = next(
+        package["version"] for package in metadata["packages"] if package["name"] == "yapfast"
+    )
+    with tempfile.TemporaryDirectory(prefix="accord-inno-") as temporary:
+        payload = Path(temporary)
+        for name in ("accord.exe", "accord-tui.exe", "yapfast-plugins.exe"):
+            check_windows_executable(folder / name, "x64")
+            shutil.copy2(folder / name, payload / name)
+        shutil.copy2(ROOT / "LICENSE", payload / "LICENSE.txt")
+        dependency_notices(
+            metadata, payload, payload / "licenses", Path(os.environ["LK_CUSTOM_WEBRTC"])
+        )
+        output.mkdir(parents=True, exist_ok=True)
+        destination = compile_installer(payload, version, "discord", output, native_compiler())
+    print(f"Packaged {destination} ({destination.stat().st_size / 1024 / 1024:.1f} MiB)")
 
 
 def package_installer_from_zip(archive_path, output, flavour):
@@ -172,25 +225,8 @@ def package_installer_from_zip(archive_path, output, flavour):
         check_windows_executable(executable, "x64")
         if digest(executable) != build["executable_sha256"]:
             raise SystemExit("Windows executable does not match BUILD.json")
-        installer = temporary / f"innosetup-{INNO_SETUP_VERSION}-x64.exe"
-        download_inno_setup(installer)
-        compiler_dir = temporary / "compiler"
-        subprocess.run(
-            [
-                str(installer),
-                "/SP-",
-                "/VERYSILENT",
-                "/SUPPRESSMSGBOXES",
-                "/CURRENTUSER",
-                "/PORTABLE=1",
-                "/NORESTART",
-                f"/DIR={compiler_dir}",
-            ],
-            check=True,
-            timeout=600,
-        )
         output.mkdir(parents=True, exist_ok=True)
-        destination = compile_installer(payload, version, flavour, output, compiler_dir / "ISCC.exe")
+        destination = compile_installer(payload, version, flavour, output, native_compiler())
     update_checksums(output, [destination])
     print(f"Packaged {destination}")
 
@@ -206,6 +242,12 @@ def main():
         type=Path,
         help="build an x64 Setup EXE from the portable ZIP on Windows",
     )
+    binary.add_argument(
+        "--installer-from-folder",
+        type=Path,
+        help="build an x64 Setup EXE from accord.exe, accord-tui.exe and yapfast-plugins.exe "
+        "in a folder, on Windows",
+    )
     parser.add_argument(
         "--flavour",
         choices=FLAVOURS,
@@ -217,6 +259,12 @@ def main():
         "--no-installer", action="store_true", help="skip the x64 Inno Setup installer"
     )
     args = parser.parse_args()
+    if args.installer_from_folder:
+        if os.name != "nt" or args.no_installer or args.flavour != "discord":
+            parser.error("--installer-from-folder requires Windows and only makes the installer")
+        output = (args.output or ROOT / "target/dist").resolve()
+        package_installer_from_folder(args.installer_from_folder.resolve(), output)
+        return
     if args.installer_from_zip:
         if os.name != "nt" or args.no_installer:
             parser.error(
