@@ -20,8 +20,9 @@ use yapfast_discord::{
 };
 
 use crate::{
+    accounts,
     app::{App, Focus, Mode, Row},
-    commands,
+    buddy, commands,
     menu::{Menu, Page, Pick},
     pictures::{self, Pictures, Placed, pictured},
     rich,
@@ -46,6 +47,10 @@ const AUTHORS: [Color; 6] = [
 ];
 
 pub fn draw(app: &mut App, frame: &mut Frame<'_>) {
+    if let Some(linking) = &app.linking {
+        accounts::draw(linking, frame);
+        return;
+    }
     if app.focus == Focus::Viewer {
         draw_viewer(app, frame);
         return;
@@ -72,7 +77,17 @@ pub fn draw(app: &mut App, frame: &mut Frame<'_>) {
     let [left, main] =
         Layout::horizontal([Constraint::Length(side), Constraint::Min(0)]).areas(body);
     if sidebar {
+        // A buddy leaves the channels at least twice its room.
+        let tall = match app.den.shows() && left.height >= buddy::TALL * 3 {
+            true => buddy::TALL,
+            false => 0,
+        };
+        let [left, under] =
+            Layout::vertical([Constraint::Min(1), Constraint::Length(tall)]).areas(left);
         draw_sidebar(app, frame, left);
+        if tall > 0 {
+            app.den.draw(frame, under);
+        }
     }
     let over = match app.focus {
         Focus::Menu => Some(menu_area(body)),

@@ -53,6 +53,8 @@ apps' and plugins'. `/help` has them all.
 | `/server`, `/nick name` | This server's settings, your nickname in it |
 | `/status idle`, `/status Out for lunch`, `/status -` | Your status, a message beside it, none |
 | `/me text`, `/spoiler text`, `/shrug`, `/tableflip` | Send it in italics, covered, or with a face |
+| `/account`, `/account Bea` | Pick an account, link another or log out; go on as that one |
+| `/buddy` | Get an egg, and look after what hatches |
 | `/pictures`, `/plugins`, `/quit` | Show or hide pictures, plugins, close |
 
 An app's command is typed as `/ban user:@name reason:being rude`. When an app or plugin
@@ -67,6 +69,24 @@ speakers, noise removal and stream quality. They're kept in `terminal.json` in A
 data folder, apart from the window's own settings. Your status and status message are
 there too; Discord keeps those, for every device.
 
+## Accounts
+
+`/account` lists the accounts linked on this device, which the window shares. Picking one
+goes on as it at once, and leaves the call first. "Link another account…" shows a QR code
+in place of the channels; Esc stops, and the others stay linked. Logging out ends this
+device's session on Discord, unless the login was pasted in the window, and goes on as an
+account that's left, or closes.
+
+## Buddies
+
+`/buddy` lays an egg under the channels. It warms with each key you press and hatches
+after 150 into one of twelve animals, some rarer than others and one in 40 shiny. Pet it,
+name it, hide it, or get another egg and pick who's out. It blinks as you type rather than
+on a clock, so it costs nothing while you're idle. What hatched is kept in `buddy.json` in
+Accord's data folder, with how many keys the egg had and never which. Discord hears nothing
+of it.
+
+## Tags, files, calls and servers
 
 `@name` tags whoever goes by that name or username, in any case, whether it was
 completed with Tab or typed out. In a server too big to know everyone of, Discord is
@@ -129,7 +149,7 @@ It can't open an app's activity; the window can.
 `app.rs` holds the state and what keys and events do to it, without waiting on
 anything, and `menu.rs` the menus made from it. `client.rs` runs them on the service.
 `ui.rs` draws, with `rich.rs` for Markdown, and `pictures.rs` and `sixel.rs` for
-pictures; `commands.rs` has Accord's own commands, `slash.rs` reads the apps', `settings.rs` keeps the settings and `text.rs` cleans and wraps text. `files.rs` takes files in
+pictures; `commands.rs` has Accord's own commands, `slash.rs` reads the apps', `settings.rs` keeps the settings, `accounts.rs` links and lists accounts, `buddy.rs` has the buddies and `text.rs` cleans and wraps text. `files.rs` takes files in
 and saves them. `stage.rs` has screens and cameras, `form.rs` bots' forms, `server.rs` server settings and `plugins.rs`
 plugins. `cargo test -p accord-tui` tests them offline; add `-- --ignored` for the test
 against the fake Discord, which needs `bun` and a `cargo build` before it.

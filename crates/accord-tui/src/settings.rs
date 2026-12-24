@@ -175,6 +175,7 @@ impl App {
             Item::heading("Your account"),
             show("Show me as…", &self.snapshot.presence, Page::Status),
             show("Status message…", message, Page::Ask(Ask::StatusText)),
+            show("Switch accounts…", "", Page::Accounts),
             act("Plugins…", Action::Plugins),
         ]
     }

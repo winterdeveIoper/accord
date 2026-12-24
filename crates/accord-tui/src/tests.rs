@@ -11,7 +11,7 @@ use ratatui::{
 };
 use tokio::sync::mpsc;
 use yapfast_discord::{
-    client::TEST_TOKEN,
+    client::{TEST_SECOND_TOKEN, TEST_TOKEN},
     marked::{ChannelMarks, MarkedServer},
     message::{Message, Page, Shown},
     ready::{Access, Channel, Server},
@@ -453,6 +453,61 @@ fn draws_messages_safely_at_any_size() {
 }
 
 #[test]
+fn accounts_are_picked_and_an_egg_sits_under_the_channels() {
+    let account = |id: &str, name: &str, needs_login| token::Linked {
+        id: id.into(),
+        username: name.to_lowercase(),
+        name: name.into(),
+        needs_login,
+        ..Default::default()
+    };
+    let mut app = app();
+    app.accounts = token::Listing {
+        active: Some("1".into()),
+        accounts: vec![
+            account("1", "Alice", false),
+            account("2", "Bea", false),
+            account("3", "Cy", true),
+        ],
+    };
+    let does: Vec<_> = app
+        .account_items()
+        .into_iter()
+        .map(|item| item.pick)
+        .collect();
+    let account = |id: &str| Pick::Do(Action::Account(id.into()));
+    let link = Pick::Do(Action::LinkAccount);
+    assert_eq!(
+        does[..4],
+        [Pick::Do(Action::Nothing), account("2"), link.clone(), link]
+    );
+    assert_eq!(app.account_called("BEA").unwrap().id, "2");
+    assert!(app.account_called("nobody").is_none());
+
+    // The code is over everything, and keys only stop it.
+    let address = "https://discord.com/ra/".to_owned() + &"x".repeat(43);
+    app.linking = Some(crate::accounts::Linking::Code(address));
+    let shown = drawn(&mut app, 100, 30);
+    assert!(
+        shown.contains("Scan QR Code") && shown.contains('▀'),
+        "{shown}"
+    );
+    assert!(drawn(&mut app, 100, 12).contains("taller"));
+    app.paste("not typed");
+    assert_eq!(press(&mut app, KeyCode::Enter), None);
+    assert_eq!(press(&mut app, KeyCode::Esc), Some(Action::StopLinking));
+    app.linking = None;
+    assert!(app.input.text.is_empty());
+
+    assert!(!drawn(&mut app, 100, 30).contains("An egg"));
+    app.run("buddy", "");
+    press(&mut app, KeyCode::Esc);
+    assert!(drawn(&mut app, 100, 30).contains("An egg"));
+    // Too little room for both.
+    assert!(!drawn(&mut app, 100, 12).contains("An egg"));
+}
+
+#[test]
 fn a_form_is_sent_only_once_its_filled_in() {
     let mut app = app();
     let sends = |app: &App| {
@@ -757,6 +812,7 @@ async fn talks_on_the_fake_discord() {
     runs_plugins(&mut session, &root.join("plugins")).await;
     shows_what_plugins_draw(&mut session, &root.join("testing/plugins/panel")).await;
     watches_and_shares(&mut session, &address).await;
+    switches_accounts(&mut session, &address).await;
     joins_a_call_already_going(&mut session, &address, &files).await;
     starts_a_call(&mut session, &address).await;
     types_commands(&mut session).await;
@@ -1143,6 +1199,52 @@ async fn runs_plugins(session: &mut Session, plugins: &Path) {
     session
         .until_app(|app| app.messages.last().unwrap().content == "this does not")
         .await;
+}
+
+async fn switches_accounts(session: &mut Session, address: &str) {
+    let online = |app: &App| app.snapshot.status == Status::Online;
+    let alice = session.client.app.snapshot.user_id.clone();
+    session.client.app.den.open();
+    session.client.act(Action::Buddy(crate::buddy::Do::Pet));
+    session.client.keep_buddies();
+
+    session.client.act(Action::LinkAccount);
+    session.until("Scan QR Code").await;
+    session.press(KeyCode::Esc);
+    session.until_app(|app| app.linking.is_none()).await;
+
+    // Alice's own code, scanned from here, links her again and changes nothing.
+    session.client.act(Action::LinkAccount);
+    session.until("Scan QR Code").await;
+    control(address, "qr-scan");
+    session.until("Confirm on your phone").await;
+    control(address, "qr-confirm");
+    session
+        .until_app(|app| app.linking.is_none() && online(app))
+        .await;
+    assert_eq!(session.client.app.snapshot.user_id, alice);
+
+    // Bea is linked without being used.
+    token::store(TEST_SECOND_TOKEN).unwrap();
+    session.client.act(Action::Account(
+        session.client.app.accounts.active.clone().unwrap(),
+    ));
+    assert_eq!(session.client.app.snapshot.user_id, alice);
+    let bea = token::listing().unwrap().active.unwrap();
+    session.client.act(Action::Account(bea.clone()));
+    session
+        .until_app(|app| online(app) && app.snapshot.user_id != alice)
+        .await;
+    assert_eq!(session.client.app.accounts.active.as_ref(), Some(&bea));
+    assert!(session.client.app.den.shows(), "the egg was kept");
+
+    // Logging out goes on as the account that's left.
+    session.client.act(Action::LogOut);
+    session
+        .until_app(|app| online(app) && app.snapshot.user_id == alice)
+        .await;
+    assert_eq!(token::listing().unwrap().accounts.len(), 1);
+    session.until("▣ Games").await;
 }
 
 async fn watches_and_shares(session: &mut Session, address: &str) {

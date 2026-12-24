@@ -1,7 +1,9 @@
 //! Accord in a terminal: Discord's text channels and DMs on the same service,
 //! login and encrypted cache as the window. See docs/terminal.md.
 
+mod accounts;
 mod app;
+mod buddy;
 mod client;
 mod commands;
 mod files;
@@ -93,7 +95,11 @@ fn main() -> Result<()> {
             Err(error) if !error.is::<token::NotLinked>() => return Err(error),
             _ => link_account().await?,
         };
-        in_terminal(discord, root).await
+        in_terminal(discord, root).await?;
+        if token::load().is_err_and(|error| error.is::<token::NotLinked>()) {
+            println!("You're logged out. accord-tui links an account again.");
+        }
+        Ok(())
     });
     // Files being written get a moment; a stuck name lookup doesn't hold the exit.
     runtime.shutdown_timeout(Duration::from_secs(1));
@@ -212,10 +218,15 @@ async fn link_account() -> Result<Discord> {
     loop {
         let linked = remote_auth::link(|step| match step {
             Step::Code(address) => match qr(&address) {
-                Ok(code) => println!(
-                    "{code}\nOn your phone: Discord > Settings > Scan QR Code. \
-                     Accord never sees your password."
-                ),
+                Ok(rows) => {
+                    for row in rows {
+                        println!("\x1b[30;107m{row}\x1b[0m");
+                    }
+                    println!(
+                        "\nOn your phone: Discord > Settings > Scan QR Code. \
+                         Accord never sees your password."
+                    );
+                }
                 Err(error) => eprintln!("Could not draw the QR code: {error}"),
             },
             Step::Scanned { name, .. } => {
@@ -235,9 +246,9 @@ async fn link_account() -> Result<Discord> {
     }
 }
 
-/// `address` as a QR code of half blocks, dark on light whatever the
-/// terminal's colours, as phones read those best.
-fn qr(address: &str) -> Result<String> {
+/// `address` as the rows of a QR code of half blocks, to draw dark on light
+/// whatever the terminal's colours, as phones read those best.
+fn qr(address: &str) -> Result<Vec<String>> {
     let code = qrcode::QrCode::new(address).map_err(anyhow::Error::msg)?;
     let width = code.width() as isize;
     let dark = |x: isize, y: isize| {
@@ -245,20 +256,16 @@ fn qr(address: &str) -> Result<String> {
             && (0..width).contains(&y)
             && code[(x as usize, y as usize)] == qrcode::Color::Dark
     };
-    let mut drawn = String::new();
-    for y in (-2..width + 2).step_by(2) {
-        drawn.push_str("\x1b[30;107m");
-        for x in -2..width + 2 {
-            drawn.push(match (dark(x, y), dark(x, y + 1)) {
-                (true, true) => '█',
-                (true, false) => '▀',
-                (false, true) => '▄',
-                (false, false) => ' ',
-            });
-        }
-        drawn.push_str("\x1b[0m\n");
-    }
-    Ok(drawn)
+    let row = |y| {
+        let blocks = (-2..width + 2).map(|x| match (dark(x, y), dark(x, y + 1)) {
+            (true, true) => '█',
+            (true, false) => '▀',
+            (false, true) => '▄',
+            (false, false) => ' ',
+        });
+        blocks.collect()
+    };
+    Ok((-2..width + 2).step_by(2).map(row).collect())
 }
 
 async fn unlink_account() -> Result<()> {

@@ -23,6 +23,7 @@ use tokio::sync::{
     broadcast::{self, error::RecvError},
     mpsc,
 };
+use tokio::task::AbortHandle;
 use yapfast_core::{
     application::{AuditLogPage, AuditSpan, AuditWords},
     discord_text,
@@ -43,13 +44,16 @@ use yapfast_discord::{
     ready::PRIVATE,
     search,
     server_settings::Roles,
-    service::{Discord, Live, Searched, SharedNames},
+    service::{Discord, LinkedSession, Live, Searched, SharedNames},
     settings::CustomStatus,
+    token,
 };
 use yapfast_plugin_api::{call::HostReturn, event::EventKind, hook::Draft};
 
 use crate::{
+    accounts::{self, Linking},
     app::{Action, App, Mode, Place},
+    buddy::Den,
     commands as own_commands,
     files::{self, Attached, Copied},
     form,
@@ -75,7 +79,7 @@ static FETCHING: Semaphore = Semaphore::const_new(4);
 const FRAME_EVERY: Duration = Duration::from_millis(66);
 
 /// What a request to Discord came to, with its channel.
-enum Done {
+pub enum Done {
     Newest(String, Result<Page>),
     Older(String, Result<Page>),
     Sent(Box<Message>),
@@ -88,6 +92,11 @@ enum Done {
     },
     /// What was copied, for a channel's composer.
     Copied(String, Result<Copied>),
+    Linking(Linking),
+    /// An account was linked, and is connected.
+    Linked(Result<Box<LinkedSession>>),
+    /// Discord ended the session, or couldn't be asked to.
+    LoggedOut,
     /// Something to tell.
     Said(String),
     Menu(Menu),
@@ -123,9 +132,19 @@ where
     B: Backend<Error: Send + Sync + 'static>,
 {
     let mut client = Client::new(discord, input, root);
+    let mut shown = None;
     loop {
         // Shown all at once, where the terminal can.
         execute!(std::io::stdout(), BeginSynchronizedUpdate)?;
+        let open = client.app.open.as_ref().map(|place| place.id.clone());
+        let now = Some((client.app.accounts.active.clone(), open));
+        if shown != now {
+            // Terminals disagree on how wide some emoji are, which leaves bits of
+            // them behind. `Terminal::clear` would wait on the input we read.
+            terminal.backend_mut().clear()?;
+            terminal.swap_buffers();
+            shown = now;
+        }
         let drawn = terminal
             .draw(|frame| ui::draw(&mut client.app, frame))
             .err();
@@ -160,6 +179,8 @@ pub struct Client {
     held: Vec<(u64, Outgoing)>,
     /// Where files from messages are saved.
     downloads: Option<PathBuf>,
+    /// The account being linked, until it's aborted.
+    linking: Option<AbortHandle>,
     /// A frame of the video on show waits, to be drawn no sooner than this.
     fresh: bool,
     next_frame: Instant,
@@ -175,6 +196,13 @@ struct Outgoing {
 
 impl Drop for Client {
     fn drop(&mut self) {
+        self.stop_linking();
+        self.stop_plugins();
+    }
+}
+
+impl Client {
+    fn stop_plugins(&mut self) {
         if let Some(mut plugins) = self.app.plugins.take() {
             // They have a runtime of their own, which can't end within this one.
             tokio::task::block_in_place(|| {
@@ -183,14 +211,51 @@ impl Drop for Client {
             });
         }
     }
-}
 
-impl Client {
+    fn stop_linking(&mut self) {
+        self.app.linking = None;
+        if let Some(linking) = self.linking.take() {
+            linking.abort();
+        }
+    }
+
+    /// Goes on as the account `discord` is of, in place of the one shown.
+    fn become_account(&mut self, discord: Discord) {
+        // Only one set of plugins can run, and a call is left before another
+        // account could join one.
+        self.stop_plugins();
+        tokio::task::block_in_place(|| drop(self.voice.take()));
+        let input = std::mem::replace(&mut self.input, mpsc::unbounded_channel().1);
+        *self = Self::new(discord, input, self.root.clone());
+        let active = self.app.accounts.active.as_deref();
+        let active = active.and_then(|id| self.app.account_called(id));
+        self.app.notice = active.map(|account| format!("You're {} now.", accounts::name(account)));
+    }
+
+    fn switch(&mut self, id: &str) -> Result<()> {
+        token::switch(id)?;
+        self.become_account(Discord::start(token::token_of(id)?)?);
+        Ok(())
+    }
+
+    /// Forgets the account shown, and goes on as another, if there's one.
+    /// Says whether there is.
+    fn forget_account(&mut self) -> Result<bool> {
+        let id = self.app.accounts.active.clone();
+        let next = token::forget_account(&id.context("no account is active")?)?;
+        if let Some(next) = &next {
+            self.switch(next)?;
+        }
+        Ok(next.is_some())
+    }
+
     pub fn new(discord: Discord, input: mpsc::UnboundedReceiver<Event>, root: PathBuf) -> Self {
         let live = discord.live();
         let mut snapshots = discord.snapshots();
         let mut app = App::new(snapshots.borrow_and_update().clone());
         app.settings = Settings::read(&root);
+        app.den = Den::read(&root);
+        app.accounts = token::listing().unwrap_or_default();
         app.apply_settings();
         let (done, results) = mpsc::unbounded_channel();
         stage::start();
@@ -207,6 +272,7 @@ impl Client {
             root,
             held: Vec::new(),
             downloads: files::downloads(),
+            linking: None,
             fresh: false,
             next_frame: Instant::now(),
         };
@@ -510,6 +576,7 @@ impl Client {
                             Some(action) => self.act(action),
                             None => {}
                         }
+                        self.keep_buddies();
                         true
                     }
                     Event::Paste(text) => {
@@ -549,7 +616,17 @@ impl Client {
                     true
                 }
                 Some(done) = self.results.recv() => {
-                    self.take_done(done);
+                    if matches!(done, Done::LoggedOut) {
+                        match self.forget_account() {
+                            Ok(true) => {}
+                            Ok(false) => return Ok(false),
+                            Err(error) => {
+                                self.app.notice = Some(format!("Could not log out: {error}"));
+                            }
+                        }
+                    } else {
+                        self.take_done(done);
+                    }
                     true
                 }
                 () = FRAMES.notified(), if !self.fresh => {
@@ -767,8 +844,46 @@ impl Client {
         });
     }
 
+    fn keep_buddies(&mut self) {
+        if std::mem::take(&mut self.app.den.changed)
+            && let Err(error) = self.app.den.write(&self.root)
+        {
+            self.app.notice = Some(format!("Your buddies last until you quit: {error}"));
+        }
+    }
+
     fn act(&mut self, action: Action) {
         match action {
+            Action::Account(id) if self.app.accounts.active.as_ref() == Some(&id) => {
+                self.app.notice = Some("You're on that account already.".into());
+            }
+            Action::Account(id) => {
+                if let Err(error) = self.switch(&id) {
+                    self.app.notice = Some(error.to_string());
+                }
+            }
+            Action::LinkAccount => {
+                self.app.linking = Some(Linking::Starting);
+                let linking = tokio::spawn(accounts::link(self.done.clone()));
+                self.linking = Some(linking.abort_handle());
+            }
+            Action::StopLinking => self.stop_linking(),
+            Action::LogOut => {
+                self.app.notice = Some("Logging out…".into());
+                let id = self.app.accounts.active.as_deref().unwrap_or_default();
+                // A pasted login is another app's session, which this must not end.
+                let origin = token::origin_of(id);
+                self.spawn(async move |discord| {
+                    // Discord out of reach mustn't keep the login on this device.
+                    let ended = discord.sign_out(origin);
+                    let _ = tokio::time::timeout(Duration::from_secs(10), ended).await;
+                    Some(Done::LoggedOut)
+                });
+            }
+            Action::Buddy(what) => {
+                self.app.den.act(what);
+                self.app.refresh_menu();
+            }
             Action::Befriend(user) => {
                 self.ask("Done.", async move |discord| discord.befriend(&user).await);
             }
@@ -1408,6 +1523,14 @@ impl Client {
             self.app.notice = None;
         }
         match done {
+            // One stopped may still have had something to say.
+            Done::Linking(step) if self.app.linking.is_some() => self.app.linking = Some(step),
+            Done::Linking(_) | Done::LoggedOut => {}
+            Done::Linked(Ok(session)) => self.become_account(session.start()),
+            Done::Linked(Err(error)) => {
+                self.stop_linking();
+                self.app.notice = Some(format!("Not linked: {error}"));
+            }
             Done::Newest(channel, page) if self.app.is_open(&channel) => match page {
                 Ok(page) => {
                     self.app.newest_page(page);
@@ -1426,7 +1549,12 @@ impl Client {
                 }
             },
             // The gateway tells of it too, sooner or later than this.
-            Done::Sent(message) if self.app.is_open(&message.channel_id) => self.app.add(*message),
+            Done::Sent(message) => {
+                self.app.den.cheer();
+                if self.app.is_open(&message.channel_id) {
+                    self.app.add(*message);
+                }
+            }
             Done::Unsent {
                 channel,
                 text,
@@ -1520,7 +1648,7 @@ impl Client {
                 }
             },
             // An answer for a channel left since.
-            Done::Newest(..) | Done::Older(..) | Done::Sent(_) => {}
+            Done::Newest(..) | Done::Older(..) => {}
         }
     }
 }

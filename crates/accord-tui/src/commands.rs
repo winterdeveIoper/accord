@@ -13,7 +13,7 @@ use crate::{
 
 /// Each by name, what it takes, in brackets if it may be left out, and what
 /// it does.
-const OWN: [(&str, &str, &str); 32] = [
+const OWN: [(&str, &str, &str); 34] = [
     (
         "settings",
         "",
@@ -49,6 +49,8 @@ const OWN: [(&str, &str, &str); 32] = [
     ),
     ("pictures", "", "Show or hide pictures"),
     ("plugins", "", "Plugins"),
+    ("account", "[name]", "Switch accounts, link one or log out"),
+    ("buddy", "", "Hatch a buddy, and look after it"),
     ("quit", "", "Close Accord"),
     ("me", "text", "Say it in italics"),
     ("spoiler", "text", "Say it covered"),
@@ -205,6 +207,20 @@ impl App {
             }
             "pictures" => return Some(Action::Set(Set::Pictures)),
             "plugins" => return Some(Action::Plugins),
+            "account" if given.is_empty() => self.show_menu(Page::Accounts),
+            "account" => {
+                self.list_accounts();
+                let account = self.account_called(given.trim_start_matches('@'));
+                let account = account.map(|account| account.id.clone());
+                if account.is_none() {
+                    self.notice = Some(format!("No account called “{given}” is linked."));
+                }
+                return account.map(Action::Account);
+            }
+            "buddy" => {
+                self.den.open();
+                self.show_menu(Page::Buddy);
+            }
             "quit" => return Some(Action::Quit),
             // Picked from the list, it waits to be sent.
             _ => self.input.set(said(name, given)?),

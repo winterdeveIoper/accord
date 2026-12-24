@@ -18,6 +18,7 @@ use yapfast_discord::{
 
 use crate::{
     app::{Action, App, Focus, Input, Place},
+    buddy::Do,
     commands,
     plugins::{self, Widget},
     server::{Change, channel_items, colour_items},
@@ -31,6 +32,8 @@ pub enum Page {
     /// Those that are typed after a `/`.
     Slash,
     Settings,
+    Accounts,
+    Buddy,
     Colours,
     /// How loud the microphone is, or the speakers.
     Volume(bool),
@@ -87,6 +90,7 @@ pub enum Ask {
     Invite,
     Gif,
     StatusText,
+    BuddyName,
     /// A field of the open form, and what's in it.
     Field(usize, String),
     Change(Change),
@@ -107,6 +111,7 @@ impl Ask {
             Self::Invite => "Invite link",
             Self::Gif => "Search for a GIF",
             Self::StatusText => "What to say (- for nothing)",
+            Self::BuddyName => "What to call it",
             Self::Field(..) | Self::Setting(..) | Self::Widget(..) => "Your answer",
             Self::Change(change) => change.title(),
             Self::Plugin => "Path of the plugin's folder",
@@ -121,6 +126,7 @@ impl Ask {
             Self::Invite => Action::Invite(text),
             Self::Gif => Action::Gifs(text),
             Self::StatusText => Action::StatusText(text),
+            Self::BuddyName => Action::Buddy(Do::Name(text)),
             Self::Field(..) => Action::Nothing,
             Self::Change(change) => Action::Change(change, text),
             Self::Plugin => Action::ReviewPlugin(text),
@@ -280,6 +286,8 @@ impl Menu {
         match &self.page {
             Page::Commands | Page::Slash => "Commands".into(),
             Page::Settings => "Settings".into(),
+            Page::Accounts => "Accounts".into(),
+            Page::Buddy => "Your buddy".into(),
             Page::Colours => "Colour".into(),
             Page::Volume(false) => "Microphone volume".into(),
             Page::Volume(true) => "Speaker volume".into(),
@@ -323,6 +331,9 @@ fn presence(presence: Presence) -> (&'static str, &'static str) {
 
 impl App {
     pub fn show_menu(&mut self, page: Page) {
+        if page == Page::Accounts {
+            self.list_accounts();
+        }
         let mut menu = Menu::new(page.clone(), self.items(&page));
         if let Page::Ask(Ask::Field(_, text) | Ask::Setting(_, _, text) | Ask::Widget(_, text)) =
             page
@@ -499,6 +510,8 @@ impl App {
             Page::Commands => self.commands(),
             Page::Slash => commands::items(""),
             Page::Settings => self.settings_items(),
+            Page::Accounts => self.account_items(),
+            Page::Buddy => self.buddy_items(),
             Page::Colours => self.colour_choices(),
             Page::Volume(speakers) => self.volume_choices(*speakers),
             Page::Noise => self.noise_choices(),
@@ -613,6 +626,7 @@ impl App {
             act("Microphone…", "", Action::Devices(false)),
             act("Speakers…", "", Action::Devices(true)),
             act("Plugins…", "", Action::Plugins),
+            show("Switch accounts…", "/account", Page::Accounts),
             show("Settings…", "/settings", Page::Settings),
             act("Quit", "Ctrl+Q", Action::Quit),
         ]);

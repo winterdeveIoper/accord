@@ -24,10 +24,12 @@ use yapfast_discord::{
     ready::{Access, PRIVATE},
     server_settings::Roles,
     service::{Live, Snapshot, Status, VoiceMember},
+    token,
 };
 
 use crate::{
-    commands,
+    accounts::Linking,
+    buddy, commands,
     files::{self, Attached, MOST},
     menu::{self, Item, Menu, Pick},
     pictures::{self, Picture, Pictures},
@@ -129,6 +131,12 @@ pub enum Mode {
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub enum Action {
     Quit,
+    /// Goes on as another linked account, by its id.
+    Account(String),
+    LinkAccount,
+    StopLinking,
+    LogOut,
+    Buddy(buddy::Do),
     Open,
     Older,
     Send {
@@ -396,6 +404,12 @@ pub struct App {
     pub awaited: Option<String>,
     /// Something wants this account's attention: ring the terminal's bell.
     pub bell: bool,
+    /// Those linked on this device. The active one is the one shown here, also
+    /// once the window goes on as another.
+    pub accounts: token::Listing,
+    /// Another account being linked.
+    pub linking: Option<Linking>,
+    pub den: buddy::Den,
     /// The names completed in the composer, and what's sent for them.
     completed: Vec<(String, String)>,
 }
@@ -448,6 +462,9 @@ impl App {
             noted: HashMap::new(),
             awaited: None,
             bell: false,
+            accounts: token::Listing::default(),
+            linking: None,
+            den: buddy::Den::default(),
             completed: Vec::new(),
         };
         app.lay_rows();
@@ -913,6 +930,7 @@ impl App {
                 let notice = clean(&notice);
                 drop(names);
                 self.notice = Some(notice);
+                self.den.say("psst! look!");
                 self.bell |= self.snapshot.presence != "dnd";
             }
             Live::InteractionFailure { reason, .. } => {
@@ -1023,6 +1041,9 @@ impl App {
     }
 
     pub fn paste(&mut self, text: &str) {
+        if self.linking.is_some() {
+            return;
+        }
         if matches!(
             self.focus,
             Focus::Composer | Focus::Messages | Focus::Sidebar
@@ -1047,10 +1068,17 @@ impl App {
     }
 
     pub fn key(&mut self, key: KeyEvent) -> Option<Action> {
-        self.notice = None;
+        let control = key.modifiers == KeyModifiers::CONTROL;
+        if self.linking.is_some() {
+            return match key.code {
+                KeyCode::Char('q') if control => Some(Action::Quit),
+                KeyCode::Esc => Some(Action::StopLinking),
+                _ => None,
+            };
+        }
+        self.notice = self.den.key();
         self.waiting = false;
         let deleting = self.deleting.take();
-        let control = key.modifiers == KeyModifiers::CONTROL;
         match key.code {
             KeyCode::Char('q') if control => return Some(Action::Quit),
             // Copies, and never quits: that's what it does everywhere else.
