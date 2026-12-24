@@ -499,7 +499,7 @@ fn a_profile_card_messages_its_person_in_their_dm() {
     });
     assert_eq!(app.state.drafts["discord:@me:30"], "half written");
 
-    // Nothing goes empty, to oneself, or to someone Yapfast can't message.
+    // Nothing goes empty, to oneself, or to someone Accord can't message.
     for (user, text) in [("2", "  "), ("1", "hi me"), ("9", "hi")] {
         assert!(app.dispatch(message(user, text)).is_empty(), "{user}");
     }

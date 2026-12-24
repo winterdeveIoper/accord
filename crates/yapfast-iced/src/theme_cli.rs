@@ -246,7 +246,7 @@ fn flag(arguments: &mut Vec<String>, flag: &str) -> bool {
     arguments.len() != before
 }
 
-/// `--data-dir`'s folder, or where Yapfast keeps its data.
+/// `--data-dir`'s folder, or where Accord keeps its data.
 fn data_dir(arguments: &mut Vec<String>) -> Result<PathBuf, Stop> {
     match value(arguments, "--data-dir")? {
         Some(folder) => Ok(folder.into()),
@@ -302,7 +302,7 @@ fn paint_text(paint: &Paint) -> String {
     }
 }
 
-/// The theme `--from` names: one Yapfast comes with, one of the person's own
+/// The theme `--from` names: one Accord comes with, one of the person's own
 /// (`custom:2`, or its name), or an installed one, in its light variant when
 /// `light` asks for it.
 fn start_from(wanted: &str, data: &Path, light: Option<bool>) -> Result<Start, String> {

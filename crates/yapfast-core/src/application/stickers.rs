@@ -516,7 +516,7 @@ impl Application {
             .unwrap_or_default()
     }
 
-    /// Asks Discord for its default sticker packs, unless Yapfast has them
+    /// Asks Discord for its default sticker packs, unless Accord has them
     /// for this session or is asking already.
     pub(super) fn load_sticker_packs(&mut self) -> Vec<Effect> {
         let picker = &mut self.state.stickers;
@@ -543,13 +543,13 @@ impl Application {
                 picker.packs = packs;
                 picker.error = None;
             }
-            // What Yapfast kept stays, if anything did.
+            // What Accord kept stays, if anything did.
             Err(error) => picker.error = Some(error),
         }
         self.prefetch_stickers()
     }
 
-    /// The default packs as Yapfast kept them, shown until Discord's come.
+    /// The default packs as Accord kept them, shown until Discord's come.
     pub(super) fn kept_sticker_packs_came(&mut self, packs: Vec<StickerCollection>) -> Vec<Effect> {
         let picker = &mut self.state.stickers;
         picker.loading = false;

@@ -1,10 +1,10 @@
-//! What plugins ask of Yapfast's own surfaces that isn't a drawing or a mark:
+//! What plugins ask of Accord's own surfaces that isn't a drawing or a mark:
 //! how the expression picker and the `:` suggestions behave, and the like.
 //! Each plugin's asks are kept apart and read together, the first plugin to
 //! ask for a thing winning, and they go with the plugin.
 
 /// What a plugin asks of the expression picker and the `:` suggestions
-/// (`ui.picker_options`); `None` leaves a thing as Yapfast has it.
+/// (`ui.picker_options`); `None` leaves a thing as Accord has it.
 #[derive(Clone, Debug, Default, PartialEq, Eq)]
 pub struct PickerOptions {
     /// A picked GIF goes into the composer (`true`) instead of being sent.
@@ -53,7 +53,7 @@ impl Suggest {
 }
 
 /// What a plugin asks of the picture viewer and the players
-/// (`ui.media_options`); `None` leaves a thing as Yapfast has it.
+/// (`ui.media_options`); `None` leaves a thing as Accord has it.
 #[derive(Clone, Debug, Default, PartialEq)]
 pub struct MediaOptions {
     /// The viewer zooms with the wheel and pans with a drag.
@@ -68,7 +68,7 @@ pub struct MediaOptions {
     pub video_loop: Option<bool>,
     /// A voice message starts again when it ends.
     pub voice_loop: Option<bool>,
-    /// How fast a voice message plays, as Yapfast's own speed button
+    /// How fast a voice message plays, as Accord's own speed button
     /// offers: 0.5 to 2 times.
     pub voice_speed: Option<f32>,
 }
@@ -77,13 +77,13 @@ pub struct MediaOptions {
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
 pub struct IdleOptions {
     /// Minutes after the person's last input until Discord shows them idle;
-    /// `Some(0)` never, `None` Yapfast's own.
+    /// `Some(0)` never, `None` Accord's own.
     pub after_minutes: Option<u32>,
     /// They stay shown idle once they're back, until `presence.wake`.
     pub stay: bool,
 }
 
-/// How links open (`ui.link_options`); `None` leaves a thing as Yapfast has
+/// How links open (`ui.link_options`); `None` leaves a thing as Accord has
 /// it.
 #[derive(Clone, Debug, Default, PartialEq, Eq)]
 pub struct LinkOptions {
@@ -134,7 +134,7 @@ impl HiddenVideo {
 }
 
 /// The patterns a plugin gives a message's time in, by its day
-/// (`ui.time_options`), moment.js's tokens; one left out keeps Yapfast's.
+/// (`ui.time_options`), moment.js's tokens; one left out keeps Accord's.
 #[derive(Clone, Debug, Default, PartialEq, Eq)]
 pub struct TimeOptions {
     pub same_day: Option<String>,
@@ -143,7 +143,7 @@ pub struct TimeOptions {
     pub other: Option<String>,
 }
 
-/// A suggestion a plugin offers after `:` and a few letters, among Yapfast's
+/// A suggestion a plugin offers after `:` and a few letters, among Accord's
 /// own: its name (what the typing matches), what choosing it writes, and a
 /// line beside it.
 #[derive(Clone, Debug, Default, PartialEq, Eq)]

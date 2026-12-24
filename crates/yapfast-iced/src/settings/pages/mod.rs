@@ -650,7 +650,7 @@ fn see_through(cx: &mut Cx<'_>, change: See) {
     }
 }
 
-/// Writes how Yapfast starts at sign-in, or removes the entry.
+/// Writes how Accord starts at sign-in, or removes the entry.
 fn set_autostart(mode: Autostart) {
     match crate::desktop::desktop().set_autostart(mode) {
         Ok(()) => tracing::info!(?mode, "starting at sign-in changed"),
@@ -658,7 +658,7 @@ fn set_autostart(mode: Autostart) {
     }
 }
 
-/// One of Yapfast's sounds, to try a setting, on the call's speakers.
+/// One of Accord's sounds, to try a setting, on the call's speakers.
 fn try_sound(cx: &Cx<'_>, sound: Sound) {
     let voice = &cx.state().voice;
     cx.layout.voice.play_sound(sound, voice.speaker.as_deref());

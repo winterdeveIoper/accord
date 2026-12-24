@@ -449,7 +449,7 @@ fn reads_the_video_orientation_at_discords_id() {
     assert_eq!(turned(0xbede, &[]), None);
     // A value running past the block is no orientation, not a panic.
     assert_eq!(turned(0xbede, &[0x5f, 0]), None);
-    // Yapfast's own packets carry none.
+    // Accord's own packets carry none.
     let mut packetizer = Packetizer::new(5, Codec::H264);
     let own = packetizer.packets(&[0, 0, 0, 1, 0x65, 1, 2], 0, true);
     assert_eq!(parse(&own[0]).unwrap().orientation, None);

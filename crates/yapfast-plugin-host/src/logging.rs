@@ -3,7 +3,7 @@
 //! The helper's own lines go to stderr, which the parent reads into its log.
 //! Plugin diagnostics carry a plugin id. Guest log posts go directly to the pipe.
 //!
-//! `YAPFAST_LOG` is the variable Yapfast itself reads, and the only one: the
+//! `YAPFAST_LOG` is the variable Accord itself reads, and the only one: the
 //! helper started from the app inherits it, so one setting turns up the detail
 //! on both sides of the pipe. `RUST_LOG` is deliberately not read, because a
 //! guest's environment is cleared and a stray variable in a developer's shell

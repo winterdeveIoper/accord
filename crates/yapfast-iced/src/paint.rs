@@ -906,7 +906,7 @@ pub fn group_back_avatar(
 
 /// The vendored tiny-skia renderer (vendor/iced_tiny_skia) keeps a round
 /// quad inside its layer's clip, which its patches 2, 3 and 11 draw
-/// without a mask. The tests draw with it, as Yapfast does unless its GPU
+/// without a mask. The tests draw with it, as Accord does unless its GPU
 /// setting is on; the GPU's renderer has no such patches to test.
 #[cfg(test)]
 mod renderer_tests {

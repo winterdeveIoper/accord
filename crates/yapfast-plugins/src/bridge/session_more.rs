@@ -27,7 +27,7 @@ pub(super) fn place_mark(
     let Some(kind) = PlaceKind::from_id(&request.place) else {
         let named: Vec<&str> = PlaceKind::ALL.into_iter().map(PlaceKind::id).collect();
         return Err(format!(
-            "Yapfast has no place called `{}`; the places are {}",
+            "Accord has no place called `{}`; the places are {}",
             request.place,
             named.join(", ")
         ));
@@ -100,7 +100,7 @@ pub(super) fn place_mark(
             ));
         }
         Some(icon) if crate::ui::ICONS.contains(&icon) => Some(icon.to_owned()),
-        // A picture from the web: Discord's CDN, which Yapfast shows as it
+        // A picture from the web: Discord's CDN, which Accord shows as it
         // shows avatars, or a host the manifest lists with `images.web`, as
         // an image cell's is.
         Some(icon) if icon.starts_with("https://") => {
@@ -112,7 +112,7 @@ pub(super) fn place_mark(
         }
         Some(icon) => {
             return Err(format!(
-                "`{icon}` is neither an https:// picture nor one of Yapfast's icons"
+                "`{icon}` is neither an https:// picture nor one of Accord's icons"
             ));
         }
     };
@@ -131,7 +131,7 @@ pub(super) fn place_mark(
         order: request.order,
     };
     // Badges and a tooltip are the plugin's own marks; anything that changes
-    // the list Yapfast draws is a change of its interface, which the review
+    // the list Accord draws is a change of its interface, which the review
     // named.
     let changes_the_list = mark.hidden
         || mark.name.is_some()
@@ -142,7 +142,7 @@ pub(super) fn place_mark(
     if changes_the_list {
         crate::permissions::check(permissions, Capability::UiModify).map_err(|_| {
             "hiding, renaming, a picture, the unread dot, a colour or an order changes \
-             Yapfast's own list, which needs `ui.modify`"
+             Accord's own list, which needs `ui.modify`"
                 .to_owned()
         })?;
     }
@@ -188,7 +188,7 @@ impl Session {
                 Some(kind) => Some(kind),
                 None => {
                     return HostReturn::Error {
-                        message: format!("Yapfast has no place called `{place}`"),
+                        message: format!("Accord has no place called `{place}`"),
                     };
                 }
             },
@@ -309,7 +309,7 @@ pub(super) fn suggestions(
 }
 
 impl Session {
-    /// Queues what a plugin asks of Yapfast's surfaces, as a drawing is.
+    /// Queues what a plugin asks of Accord's surfaces, as a drawing is.
     pub(super) fn ask_pref(&mut self, plugin: &PluginId, pref: crate::prefs::Pref) -> HostReturn {
         self.painting.queue(
             Instant::now(),

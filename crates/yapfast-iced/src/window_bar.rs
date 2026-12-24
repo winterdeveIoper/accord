@@ -1,5 +1,5 @@
-//! The title bar Yapfast draws in place of the desktop's, with its Discord
-//! look: Back and Forward, where Yapfast is in the middle, Inbox and Help,
+//! The title bar Accord draws in place of the desktop's, with its Discord
+//! look: Back and Forward, where Accord is in the middle, Inbox and Help,
 //! then minimize, maximize and close. Pressing and moving it moves the
 //! window, a double click maximizes it, and its edges resize it. Where the
 //! desktop draws the title bar, or none (a tiling compositor), the bar still
@@ -9,7 +9,7 @@
 //! with unread messages, and Mentions the messages that ping this account,
 //! under Discord's own filter menu, each jumping to its message.
 //!
-//! Whether Yapfast draws it is the desktop's way (`frame.rs`) until
+//! Whether Accord draws it is the desktop's way (`frame.rs`) until
 //! Appearance's "Use the system title bar" chooses. A window is made with
 //! the frame or without; changing it makes the window again.
 
@@ -37,7 +37,7 @@ use yapfast_core::i18n::tr;
 
 /// The bar's height, which moves the window's content down.
 pub const HEIGHT: f32 = 32.0;
-/// The bar Yapfast draws without Discord's parts: the window's buttons
+/// The bar Accord draws without Discord's parts: the window's buttons
 /// alone, 22 px tall as Discord's Windows frame was before its 2025 bar.
 pub const SLIM: f32 = 22.0;
 
@@ -66,14 +66,14 @@ const DRAG_AFTER: f32 = 3.0;
 const EDGE: f32 = 5.0;
 const CORNER: f32 = 8.0;
 
-/// Whether Yapfast draws the title bar, as `system` (Appearance's choice)
+/// Whether Accord draws the title bar, as `system` (Appearance's choice)
 /// or else the desktop's way has it: on Linux where the desktop frames no
 /// windows, and on Windows, where Discord's look draws its own.
 pub fn own(system: Option<bool>) -> bool {
     offered() && !system.unwrap_or_else(system_by_default)
 }
 
-/// Where Yapfast can draw its own title bar.
+/// Where Accord can draw its own title bar.
 pub fn offered() -> bool {
     cfg!(any(target_os = "linux", windows))
 }
@@ -129,7 +129,7 @@ pub enum Event {
     /// makes it), read at the size `Shell::sized` counts so.
     State(bool, bool, u32),
     /// What the desktop says; `None` (Wayland can't tell) leaves what
-    /// Yapfast knows, such as its own Minimize.
+    /// Accord knows, such as its own Minimize.
     Minimized(Option<bool>),
 }
 
@@ -397,8 +397,8 @@ pub fn fit_window(app: &mut App) {
     }
 }
 
-/// The room the title bar takes at the window's top: Yapfast's own, or
-/// Discord's bar under the desktop's. Yapfast's own without Discord's
+/// The room the title bar takes at the window's top: Accord's own, or
+/// Discord's bar under the desktop's. Accord's own without Discord's
 /// parts keeps only the window's buttons, in a slim bar.
 pub fn bar_height(app: &App) -> f32 {
     if full_screen(app) {
@@ -414,7 +414,7 @@ pub fn bar_height(app: &App) -> f32 {
 
 /// Whether the bar holds Discord's parts (Back, Forward, the place, the
 /// Inbox and Help), as Appearance's "Show Discord's bar" has it: in
-/// Yapfast's own title bar or under the desktop's. Off, the Inbox and
+/// Accord's own title bar or under the desktop's. Off, the Inbox and
 /// Help are in the conversation's header ([`header_tools`]).
 pub fn discord_parts(app: &App) -> bool {
     if app.shell.own_title_bar {
@@ -662,7 +662,7 @@ pub fn update(app: &mut App, event: Event) -> Task<Message> {
 }
 
 /// Appearance's "Show Discord's bar": under the desktop's title bar
-/// Discord's bar shows or goes, and in Yapfast's own its parts do, the
+/// Discord's bar shows or goes, and in Accord's own its parts do, the
 /// window's buttons staying; the content takes the room. The Inbox and
 /// Help move to the conversation's header and back, the inbox staying open.
 pub fn show_discord_bar(app: &mut App, on: bool) {
@@ -1269,7 +1269,7 @@ pub fn inbox_sync(app: &mut App) {
     }
 }
 
-/// The bar across the window's top: Yapfast's frame, or Discord's bar
+/// The bar across the window's top: Accord's frame, or Discord's bar
 /// under the desktop's.
 pub fn window_bar(app: &App) -> Option<Element<'_, Message>> {
     let height = bar_height(app);
@@ -1282,7 +1282,7 @@ pub fn window_bar(app: &App) -> Option<Element<'_, Message>> {
     let state = app.client.state();
     let settings_open = app.win.settings.is_open();
     let place = if !workspace {
-        "Yapfast".to_owned()
+        "Accord".to_owned()
     } else if app.sidebar.header.server.is_none() {
         tr("Direct Messages").to_owned()
     } else if app.ctx().privacy.covers(crate::privacy::Detail::Servers) {
@@ -1371,7 +1371,7 @@ pub fn window_bar(app: &App) -> Option<Element<'_, Message>> {
             }),
         );
     }
-    // The window's buttons, and a ground that moves it, only while Yapfast
+    // The window's buttons, and a ground that moves it, only while Accord
     // draws the frame; under the desktop's the bar is Discord's alone.
     let framed = app.shell.own_title_bar;
     if framed {

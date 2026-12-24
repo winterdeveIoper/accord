@@ -24,7 +24,7 @@ struct yapfast_file_hevc *yapfast_file_hevc_new(unsigned threads, const uint8_t 
   if (size < 0 || (size > 0 && !extra)) return NULL;
   struct yapfast_file_hevc *decoder = calloc(1, sizeof *decoder);
   if (!decoder) return NULL;
-  /* File playback reports errors through Yapfast's logger. */
+  /* File playback reports errors through Accord's logger. */
   av_log_set_level(AV_LOG_QUIET);
   const AVCodec *codec = avcodec_find_decoder(AV_CODEC_ID_HEVC);
   decoder->context = codec ? avcodec_alloc_context3(codec) : NULL;

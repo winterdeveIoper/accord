@@ -1,4 +1,4 @@
-//! The plugin directory Yapfast owns: what is installed, and what each plugin
+//! The plugin directory Accord owns: what is installed, and what each plugin
 //! keeps between runs.
 //!
 //! Everything lives under `<data>/plugins`:
@@ -14,7 +14,7 @@
 //!
 //! Nothing here runs a plugin. A module is hashed against the digest the lock
 //! file records before its path is handed to anything, so a `store/` directory
-//! that changed underneath Yapfast is refused with a sentence instead of
+//! that changed underneath Accord is refused with a sentence instead of
 //! executed.
 //!
 //! Writes are the other half of what this file is for. A plugin's storage is
@@ -127,7 +127,7 @@ fn remove_retired_caches(data_dir: &Path) {
 }
 
 impl Store {
-    /// Points at `<data>/plugins`, creating nothing: a Yapfast with no plugins
+    /// Points at `<data>/plugins`, creating nothing: a Accord with no plugins
     /// must not leave an empty directory behind for the looks of it.
     pub fn open(data_dir: &Path) -> Result<Store> {
         remove_retired_caches(data_dir);
@@ -144,7 +144,7 @@ impl Store {
     }
 
     /// What the lock file says is installed. A missing file is nothing
-    /// installed, which is what a Yapfast that never met a plugin has.
+    /// installed, which is what a Accord that never met a plugin has.
     pub fn lock(&self) -> Result<Lock> {
         let path = self.root.join(LOCK);
         let lock = self.lock_json()?;
@@ -176,7 +176,7 @@ impl Store {
         if version > u64::from(LOCK_VERSION) {
             anyhow::bail!(
                 "{} is a version {version} lock file and this build reads version {LOCK_VERSION}; \
-                 update Yapfast rather than forgetting what is installed",
+                 update Accord rather than forgetting what is installed",
                 path.display(),
             );
         }

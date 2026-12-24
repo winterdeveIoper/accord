@@ -1,5 +1,5 @@
 //! A theme's `content`: how it draws what people bring — their pictures,
-//! avatars, names, profiles, embeds and activity — rather than Yapfast's own
+//! avatars, names, profiles, embeds and activity — rather than Accord's own
 //! surfaces.
 //!
 //! It only shows when the person lets it: Settings → Themes → *Let the theme

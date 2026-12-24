@@ -1,7 +1,7 @@
 //! `messages.retain`: a row that is deleted stays on screen, flagged.
 //!
 //! A conversation's timeline is what the backend last sent: Discord drops a
-//! deleted message from it and sends the list again, so by the time Yapfast
+//! deleted message from it and sends the list again, so by the time Accord
 //! hears the new list the row is gone. A plugin that asked for `messages.retain`
 //! wants the row to stay, marked deleted, so the person can see that something
 //! was taken away and read what it said from the plugin's own store.

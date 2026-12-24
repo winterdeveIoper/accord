@@ -383,7 +383,7 @@ fn a_user_option_takes_a_pasted_mention_and_asks_discord_for_names() {
     assert!(searched(&app.dispatch(Action::SetDraft("Car".into()))));
     app.dispatch(Action::SetDraft("Ca".into()));
     assert!(!searched(&app.dispatch(Action::SetDraft("Car".into()))));
-    // A mention pasted in names someone Yapfast didn't list.
+    // A mention pasted in names someone Accord didn't list.
     app.dispatch(Action::SetDraft("<@140000000000000099>".into()));
     let command = app.state.command_draft().unwrap();
     assert_eq!(app.state.option_errors(command), [None]);

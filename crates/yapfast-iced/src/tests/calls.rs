@@ -529,7 +529,7 @@ fn the_share_menus_settings_are_rows_that_open_their_choices_beside_them() {
         ui.click("Audio").expect("the audio row");
     });
     assert_eq!(side(&app), Some(Setting::Audio));
-    assert!(shows(&app, "No audio") && shows(&app, "Excludes Yapfast's own audio"));
+    assert!(shows(&app, "No audio") && shows(&app, "Excludes Accord's own audio"));
     assert!(!super::present(&app, "Changes apply immediately"));
     // The pointer on a row without choices closes them, as picking what
     // to share does.
@@ -1366,10 +1366,10 @@ fn a_dm_calls_region_is_available_from_call_options() {
 fn the_banners_show_over_a_voice_channels_call_too() {
     let (mut app, _folder, _) = in_call();
     super::change(&mut app, |state| {
-        state.notice = Some("Discord asked Yapfast to slow down.".into());
+        state.notice = Some("Discord asked Accord to slow down.".into());
     });
     assert!(crate::call::stage::voice_panel(&app), "the call's view");
-    assert!(shows(&app, "Discord asked Yapfast to slow down."));
+    assert!(shows(&app, "Discord asked Accord to slow down."));
 }
 
 #[test]
@@ -2458,7 +2458,7 @@ fn with_bob(app: &mut App) -> yapfast_core::picture::Feed {
 
 /// Discord's tile pop-out: Pop Out Video in a camera's tile menu opens a
 /// window showing that one tile, named for them, and the call stays in
-/// Yapfast's window without it; Return brings it back, and the window
+/// Accord's window without it; Return brings it back, and the window
 /// closes as they leave or the call ends.
 #[test]
 fn a_tile_popped_out_shows_alone_in_its_window_and_returns_to_the_call() {
@@ -2528,7 +2528,7 @@ fn a_tile_popped_out_shows_alone_in_its_window_and_returns_to_the_call() {
             .iter()
             .all(|row| row.act != crate::menus::MenuAct::PopOut)
     );
-    assert!(!shows(&app, "User volume"), "not in Yapfast's window");
+    assert!(!shows(&app, "User volume"), "not in Accord's window");
     let _ = crate::call::update(&mut app, Event::PopoutOnTop(id));
     assert!(app.call.popouts[0].on_top);
 

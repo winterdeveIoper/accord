@@ -150,7 +150,7 @@ impl Settings {
                 cx.layout.voice.push_to_talk_key = Some(keys);
             }
             Target::Row(row) => {
-                // A plugin's action never takes keys Yapfast already uses:
+                // A plugin's action never takes keys Accord already uses:
                 // another keybind's, or push to talk's.
                 let plugin_row = cx
                     .layout
@@ -458,7 +458,7 @@ impl<'a> Page<'a> {
         if settings.keybind_taken == Some(row) {
             body = body.push(form::note(
                 theme,
-                "Yapfast already uses those keys, so a plugin can't have them. Record others.",
+                "Accord already uses those keys, so a plugin can't have them. Record others.",
             ));
         }
         if let Some(given) = self.cx.keybinds.given_note(&binding.shortcut_id()) {

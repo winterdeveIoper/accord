@@ -7,13 +7,13 @@
 //! other way. A connection is a task here, so a slow far end waits on nothing
 //! but itself.
 //!
-//! What is checked is what keeps Yapfast and the person's machine standing,
+//! What is checked is what keeps Accord and the person's machine standing,
 //! not what a plugin may say: every address a name resolves to is checked
 //! before any is dialled, so a name that answers differently the second time
 //! finds nothing to reach; this computer and its network are reached only when
 //! the manifest says `socket-local`, which the red install box then says in
 //! words; and Discord's own hosts are refused, as the network gate refuses
-//! them, because Discord is reached through Yapfast. How many bytes, how fast
+//! them, because Discord is reached through Accord. How many bytes, how fast
 //! and for how long are the plugin's business: the install review says it can
 //! open raw connections to any server, and the person agreed to that.
 
@@ -113,7 +113,7 @@ pub fn checked_host(host: &str) -> Result<String, String> {
     }
     if crate::network::is_discord_host(&host) {
         return Err(
-            "Discord's own servers are reached through Yapfast, never through a plugin's socket"
+            "Discord's own servers are reached through Accord, never through a plugin's socket"
                 .to_owned(),
         );
     }

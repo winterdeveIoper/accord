@@ -150,7 +150,7 @@ impl Session {
                         if asking == crate::network::Asking::Busy {
                             break HostReturn::Denied {
                                 reason: format!(
-                                    "Yapfast is asking you about another site for {plugin} \
+                                    "Accord is asking you about another site for {plugin} \
                                      right now; ask again for {host} in a moment"
                                 ),
                             };

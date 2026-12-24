@@ -120,7 +120,7 @@ impl Session {
                 .collect();
             return HostReturn::Denied {
                 reason: format!(
-                    "Yapfast has no slot called `{}`; the slots are {}",
+                    "Accord has no slot called `{}`; the slots are {}",
                     request.slot,
                     named.join(", ")
                 ),
@@ -210,7 +210,7 @@ impl Session {
     ) -> HostReturn {
         let Some(slot) = Slot::from_id(slot) else {
             return HostReturn::Denied {
-                reason: format!("Yapfast has no slot called `{slot}`"),
+                reason: format!("Accord has no slot called `{slot}`"),
             };
         };
         if slot == Slot::Message {

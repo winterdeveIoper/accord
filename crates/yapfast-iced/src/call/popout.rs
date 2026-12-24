@@ -1,9 +1,9 @@
 //! A call's tile popped out into a window of its own, as Discord's client
 //! pops one out from its menu (Pop Out Stream, Pop Out Video, Pop Out
 //! User): the window shows that one tile and nothing else of the call,
-//! named by whose it is, with Stay On Top and Return to Yapfast at its
+//! named by whose it is, with Stay On Top and Return to Accord at its
 //! corner under the pointer and, over a stream, its zoom. The call stays
-//! in Yapfast's window without that tile. The window closes with its
+//! in Accord's window without that tile. The window closes with its
 //! tile (they leave, the stream ends) or the call, or by its Return or its
 //! own close, and the tile is back in the call.
 
@@ -160,7 +160,7 @@ pub(super) fn open(app: &mut App, tile: Focus) -> Task<Message> {
     opened
 }
 
-/// The pop-out's window closed by Yapfast: Return, its close button, or
+/// The pop-out's window closed by Accord: Return, its close button, or
 /// its tile gone.
 pub(crate) fn close(app: &mut App, id: window::Id) -> Task<Message> {
     closed(app, id);
@@ -238,7 +238,7 @@ pub fn title(app: &App, id: window::Id) -> String {
         .privacy
         .covers(crate::privacy::Detail::DisplayNames)
     {
-        return "Yapfast".to_owned();
+        return "Accord".to_owned();
     }
     let voice = &app.client.state().voice;
     let name_of =
@@ -250,7 +250,7 @@ pub fn title(app: &App, id: window::Id) -> String {
             .map(|name| i18n::fill(tr("{}'s Stream"), &[&name])),
         Focus::Person(user) => name_of(voice.participants.iter().find(|person| &person.id == user)),
     });
-    named.unwrap_or_else(|| "Yapfast".to_owned())
+    named.unwrap_or_else(|| "Accord".to_owned())
 }
 
 /// The window's view: its tile filling it, and a menu opened in it.
@@ -447,7 +447,7 @@ fn tile_view<'a>(app: &'a App, popout: &'a Popout, size: Size) -> Element<'a, Me
                 tile::glass_button(
                     look,
                     Icon::WindowReturn,
-                    tr("Return to Yapfast"),
+                    tr("Return to Accord"),
                     Message::Call(Event::PopoutReturn(id)),
                 ),
             ]

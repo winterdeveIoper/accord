@@ -1,8 +1,8 @@
-//! What plugins change in Yapfast's interface, as data: the `ui` section of
-//! a manifest and the rows it adds to menus, checked against what Yapfast
+//! What plugins change in Accord's interface, as data: the `ui` section of
+//! a manifest and the rows it adds to menus, checked against what Accord
 //! lets a plugin name, and the widget trees a plugin draws in its slots.
 //!
-//! A plugin can only name a change Yapfast lists here. Each list is closed,
+//! A plugin can only name a change Accord lists here. Each list is closed,
 //! so whatever isn't on one, such as a permission dialog, the composer's send
 //! button or a call's mute, has no name to address. The enabled plugins'
 //! changes come together in one [`UiOverrides`], which is `None` while no
@@ -42,7 +42,7 @@ pub const TABS: usize = 8;
 /// The most columns a grid lays its cells in, and a table has.
 pub const COLUMNS: usize = 8;
 
-/// The icons a button may name, which Yapfast draws from its own set so a
+/// The icons a button may name, which Accord draws from its own set so a
 /// plugin's button looks like the ones beside it.
 pub const ICONS: [&str; 76] = [
     "previous",
@@ -132,7 +132,7 @@ pub const NODE_TEXT: usize = 4096;
 /// The capability a manifest declares to use its `ui` section.
 pub const MODIFY: &str = "ui.modify";
 
-/// The menus a plugin can name: a closed list, of which Yapfast applies
+/// The menus a plugin can name: a closed list, of which Accord applies
 /// changes to those it has.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, Deserialize)]
 #[serde(rename_all = "snake_case")]
@@ -540,7 +540,7 @@ pub const COLOURS: [&str; 37] = [
     "avatar",
 ];
 
-/// Yapfast's warnings are drawn in these, so no plugin sets them.
+/// Accord's warnings are drawn in these, so no plugin sets them.
 pub const LOCKED_COLOURS: [&str; 3] = ["danger", "danger-hover", "on-danger"];
 
 /// The surfaces most text is drawn on.
@@ -761,7 +761,7 @@ pub struct MenuItem {
     pub when: When,
 }
 
-/// A button a plugin adds where Yapfast already draws a row of its own, from
+/// A button a plugin adds where Accord already draws a row of its own, from
 /// its manifest, so it shows without the plugin running: `rail_items` at the
 /// bottom of the server rail, and `header_buttons` in a conversation's header.
 #[derive(Clone, Debug, PartialEq, Eq, Deserialize)]
@@ -861,7 +861,7 @@ pub struct AddedRow {
     pub icon: Option<&'static str>,
 }
 
-/// Something in a manifest Yapfast won't apply, and why, as the plugin's
+/// Something in a manifest Accord won't apply, and why, as the plugin's
 /// page says it.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Refusal {
@@ -908,7 +908,7 @@ fn plain_id(id: &str) -> bool {
         })
 }
 
-/// Checks a plugin's interface changes and menu rows against what Yapfast
+/// Checks a plugin's interface changes and menu rows against what Accord
 /// lets a plugin name.
 pub fn check(manifest: &Manifest) -> Checked {
     let mut checked = Checked {
@@ -1057,11 +1057,11 @@ pub fn check(manifest: &Manifest) -> Checked {
     for (name, value) in ui.colors.iter().filter(|_| allowed) {
         let what = format!("colour {name}");
         if LOCKED_COLOURS.contains(&name.as_str()) {
-            refuse(what, "Yapfast's warnings use it, so no plugin can set it");
+            refuse(what, "Accord's warnings use it, so no plugin can set it");
             continue;
         }
         let Some(token) = COLOURS.into_iter().find(|token| token == name) else {
-            refuse(what, "Yapfast has no colour by this name");
+            refuse(what, "Accord has no colour by this name");
             continue;
         };
         let Some(colour) = parse_colour(value) else {
@@ -1077,7 +1077,7 @@ pub fn check(manifest: &Manifest) -> Checked {
     for (name, &value) in ui.sizes.iter().filter(|_| allowed) {
         let what = format!("size {name}");
         let Some(size) = Size::from_id(name) else {
-            refuse(what, "Yapfast has no size by this name");
+            refuse(what, "Accord has no size by this name");
             continue;
         };
         if !value.is_finite() {
@@ -1093,7 +1093,7 @@ pub fn check(manifest: &Manifest) -> Checked {
     }
     checked.changes = changes;
     checked.rows = rows;
-    // Buttons the manifest puts where Yapfast already draws rows of its own.
+    // Buttons the manifest puts where Accord already draws rows of its own.
     // They need no capability: they are the plugin's own surface, as a slot is.
     fn buttons(items: &[Button], what: &str, refused: &mut Vec<Refusal>) -> Vec<Button> {
         let mut checked = Vec::new();
@@ -1139,7 +1139,7 @@ pub fn check(manifest: &Manifest) -> Checked {
         if Slot::from_id(&part.slot).is_none() {
             checked.refused.push(Refusal {
                 what: format!("part {}", part.name),
-                why: format!("Yapfast has no slot called `{}`", part.slot),
+                why: format!("Accord has no slot called `{}`", part.slot),
             });
         }
     }
@@ -1314,7 +1314,7 @@ pub enum Kind {
     /// its name (`text`) with `description` under it, and its actions
     /// (`cells`) at the end; pressed as a whole when it has an `id`.
     Item,
-    /// What a list or page shows with nothing in it: one of Yapfast's icons
+    /// What a list or page shows with nothing in it: one of Accord's icons
     /// (`icon`), what isn't there (`text`) and what to do (`description`),
     /// centred.
     Empty,
@@ -1452,7 +1452,7 @@ pub enum Tone {
     StatusDnd,
 }
 
-/// A button's face, as Yapfast's own buttons have them: one main action in
+/// A button's face, as Accord's own buttons have them: one main action in
 /// the accent, the neutral face, a red one for what destroys, one with no
 /// face until it is pointed at, the accent's words, and the green one.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Deserialize)]
@@ -1508,7 +1508,7 @@ pub struct ToastCard {
     pub title: String,
     pub from: String,
     pub avatar: String,
-    /// One of Yapfast's icons by name, which leads a toast with no picture.
+    /// One of Accord's icons by name, which leads a toast with no picture.
     pub icon: String,
     /// The person's own time in milliseconds, `Some(0)` until it's closed,
     /// or `None` for the time the person chose.
@@ -1640,7 +1640,7 @@ pub struct Cell {
     /// Said when the pointer rests on it, plain text.
     #[serde(default)]
     pub tooltip: String,
-    /// A button's icon, one of Yapfast's own by name ([`ICONS`]); the text
+    /// A button's icon, one of Accord's own by name ([`ICONS`]); the text
     /// is then what the tooltip and a screen reader say. A name this build
     /// doesn't have draws the text instead.
     #[serde(default)]
@@ -1857,7 +1857,7 @@ const PICTURES: [&str; 5] = ["png", "jpg", "jpeg", "gif", "webp"];
 impl Source<'_> {
     /// A picture on Discord's own CDN (`cdn.discordapp.com`,
     /// `media.discordapp.net`): an avatar, an icon, an emoji. The window shows
-    /// it through Yapfast's own picture store, as it shows avatars, so it
+    /// it through Accord's own picture store, as it shows avatars, so it
     /// needs no `images.web` and no host in the manifest.
     pub fn discord_cdn(&self) -> bool {
         matches!(self, Source::Web { host, .. }
@@ -2343,7 +2343,7 @@ mod tests {
         );
         assert_eq!(
             refusals(&check(&elsewhere)),
-            ["Yapfast has no slot called `panel`"]
+            ["Accord has no slot called `panel`"]
         );
         assert!(
             Manifest::parse(
@@ -2554,7 +2554,7 @@ mod tests {
                 Change::Size(Size::TextSize, 20.0),
             ]
         );
-        assert_eq!(refusals(&checked), ["Yapfast has no size by this name"]);
+        assert_eq!(refusals(&checked), ["Accord has no size by this name"]);
     }
 
     #[test]
@@ -2755,7 +2755,7 @@ mod tests {
                 r#"{ "rows": [{ "cells": [{ "kind": "button", "id": "x", "variant": "loud" }] }] }"#
             )
             .is_err(),
-            "a face Yapfast doesn't have is refused"
+            "a face Accord doesn't have is refused"
         );
     }
 
@@ -2915,7 +2915,7 @@ mod tests {
         assert_eq!(tree.rows[0].cells[0].icon, "inbox");
         assert_eq!(
             tree.rows[0].cells[1].icon, "",
-            "an icon Yapfast doesn't have is dropped"
+            "an icon Accord doesn't have is dropped"
         );
     }
 

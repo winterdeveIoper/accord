@@ -856,7 +856,7 @@ impl App {
             layers = layers.push(self.popup(L(Layer::Forwarding), forward));
         }
         // Plugins' toasts float in a corner over the window, under the
-        // dialogs plugins ask and Yapfast's own questions.
+        // dialogs plugins ask and Accord's own questions.
         // Streamer mode's own card stands in their stack, or alone.
         #[cfg(feature = "plugins")]
         let toasts = crate::plugin_toasts::layer(self.ctx());
@@ -865,7 +865,7 @@ impl App {
         if let Some(toasts) = toasts.or_else(|| crate::privacy_notice::layer(self.ctx())) {
             layers = layers.push(toasts);
         }
-        // The dialogs plugins ask, over the window, under Yapfast's own
+        // The dialogs plugins ask, over the window, under Accord's own
         // questions (the leaving dialog, MFA, a plugin's site question), so
         // a plugin's drawing can never cover one.
         #[cfg(feature = "plugins")]
@@ -880,7 +880,7 @@ impl App {
             }
         }
         // Plugins' overlays, over everything a plugin draws and under
-        // Yapfast's own questions; a click goes through them.
+        // Accord's own questions; a click goes through them.
         #[cfg(feature = "plugins")]
         if let Some(overlay) = crate::plugin_overlay::layer(self) {
             layers = layers.push(overlay);
@@ -954,7 +954,7 @@ impl App {
         self.frame_layers(content)
     }
 
-    /// The window's content under the title bar, when Yapfast draws one,
+    /// The window's content under the title bar, when Accord draws one,
     /// where it takes the window's place (`self.window` is its size), and
     /// over it the zoom level's note, the inbox, the bar and the edges that
     /// resize the window. Ctrl and the wheel zoom over all of it.

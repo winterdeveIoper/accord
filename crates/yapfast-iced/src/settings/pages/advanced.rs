@@ -216,13 +216,13 @@ impl<'a> Page<'a> {
                 let ink = crate::theme::rgb(theme.text);
                 let restart = action(
                     theme,
-                    tr("Restart Yapfast"),
+                    tr("Restart Accord"),
                     Kind::Plain,
                     Some(crate::app::settings(Event::Restart)),
                 )
                 .icon(look.icon(Icon::Refresh, 18, ink));
                 proxy = proxy.push(form::beside(
-                    text("The proxy changes when Yapfast restarts. Restarting leaves any call.")
+                    text("The proxy changes when Accord restarts. Restarting leaves any call.")
                         .size(14)
                         .color(theme.text),
                     restart,
@@ -231,7 +231,7 @@ impl<'a> Page<'a> {
         }
         card.push(form::padded(form::note(
             theme,
-            "For places where Discord or its calls are blocked. These change how Yapfast talks to Discord in ways Discord's own app doesn't, so leave them off unless you need them.",
+            "For places where Discord or its calls are blocked. These change how Accord talks to Discord in ways Discord's own app doesn't, so leave them off unless you need them.",
         )))
         .push(prime.view(look))
         .push(self.row(Key::Proxy).below(proxy).view(look))
@@ -239,7 +239,7 @@ impl<'a> Page<'a> {
     }
 
     /// While the GPU setting differs from what draws now: when it takes
-    /// effect, and Restart Yapfast. The renderer is chosen once as Yapfast
+    /// effect, and Restart Accord. The renderer is chosen once as Accord
     /// starts (`graphics::plan`).
     fn restart_row(self) -> Option<Element<'a, Message>> {
         let gpu = self.cx.layout.prefs.gpu_rendering;
@@ -248,14 +248,14 @@ impl<'a> Page<'a> {
         }
         let theme = self.cx.look.theme;
         let words = if gpu {
-            tr("Yapfast switches to the GPU when it restarts. Restarting leaves any call.")
+            tr("Accord switches to the GPU when it restarts. Restarting leaves any call.")
         } else {
-            tr("Yapfast switches to the processor when it restarts. Restarting leaves any call.")
+            tr("Accord switches to the processor when it restarts. Restarting leaves any call.")
         };
         let ink = crate::theme::rgb(theme.text);
         let restart = action(
             theme,
-            tr("Restart Yapfast"),
+            tr("Restart Accord"),
             Kind::Plain,
             Some(crate::app::settings(Event::Restart)),
         )

@@ -16,7 +16,7 @@ impl Badge {
     pub fn start() -> Self {
         let (counts, pending) = mpsc::channel();
         let worker = thread::Builder::new()
-            .name("yapfast-taskbar".into())
+            .name("accord-taskbar".into())
             .spawn(move || {
                 // Keep the same sender alive between updates. Some docks clear
                 // the badge as soon as that sender leaves the session bus.
@@ -67,7 +67,7 @@ fn update(bus: &Connection, launcher: &str, count: i64) -> zbus::Result<()> {
     ]);
     bus.emit_signal(
         None::<()>,
-        "/io/github/yapfast/Yapfast/LauncherEntry",
+        "/local/accord/Accord/LauncherEntry",
         "com.canonical.Unity.LauncherEntry",
         "Update",
         &(launcher, properties),

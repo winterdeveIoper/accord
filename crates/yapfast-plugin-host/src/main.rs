@@ -20,7 +20,7 @@ use yapfast_plugin_host::{fetch, host, sandbox};
 
 /// Prints what this build can do, and exits.
 const HELP: &str = "\
-yapfast-plugins — the process Yapfast runs plugins in
+yapfast-plugins — the process Accord runs plugins in
 
 Usage:
   yapfast-plugins run [--store DIR] [--dev DIR]

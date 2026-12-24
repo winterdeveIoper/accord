@@ -179,7 +179,7 @@ pub fn voice_view(state: &crate::voice::State) -> Option<yapfast_plugin_api::cal
     })
 }
 
-/// The picture store as Yapfast keeps it: the Discord client's disk cache,
+/// The picture store as Accord keeps it: the Discord client's disk cache,
 /// which holds what a conversation, a member list or a profile has already
 /// shown. It is read and never filled: a URL the store doesn't hold is a miss
 /// and not a request, because asking Discord for it would be a fetch the
@@ -254,7 +254,7 @@ pub struct World {
 }
 
 impl World {
-    /// A world with the version this Yapfast is, which never changes.
+    /// A world with the version this Accord is, which never changes.
     pub fn new(version: impl Into<String>) -> Self {
         World {
             held: RwLock::new(Held {
@@ -413,8 +413,8 @@ impl World {
 
     /// `app.version`, `app.locale` and `app.theme_mode`.
     ///
-    /// Yapfast has one language and one window, so all three name the same
-    /// answer. The language is the system's: Yapfast reads `LC_ALL`, then
+    /// Accord has one language and one window, so all three name the same
+    /// answer. The language is the system's: Accord reads `LC_ALL`, then
     /// `LANG`, and answers `en-GB` when neither says, which is what it shows.
     pub fn app(&self) -> AppInfo {
         let held = self.read();
@@ -762,7 +762,7 @@ fn person(member: &ChatMember) -> PersonView {
 }
 
 /// An avatar's address as a plugin is given it: an `https` one only (a
-/// Discord CDN address, which an image cell shows through Yapfast's own
+/// Discord CDN address, which an image cell shows through Accord's own
 /// session), never a Matrix `mxc://` or a local path.
 pub fn web_avatar(avatar: Option<&str>) -> Option<String> {
     avatar
@@ -845,7 +845,7 @@ fn message_view(message: &ChatMessage, room: &str) -> MessageView {
 /// its mention notes, and each custom emoji it shows as `:name:` as
 /// `<:name:id>` or `<a:name:id>`. `@everyone` and `@here` read the same
 /// either way, and a Matrix room's body is what it is. A `<t:…>` time is the
-/// date the timeline shows: Yapfast keeps no other. A picture's link that is
+/// date the timeline shows: Accord keeps no other. A picture's link that is
 /// all the text there is, which the timeline leaves out, is the body.
 pub fn raw_body(message: &ChatMessage, room: &str) -> String {
     use crate::mention::Target;

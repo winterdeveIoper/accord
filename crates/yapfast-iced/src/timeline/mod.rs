@@ -207,7 +207,7 @@ pub struct Timeline {
     pub edge: Edge,
     /// Heights the timeline's last layout found, not yet taken in.
     pub found: crate::widgets::Found,
-    /// Spoilers clicked, as `item/index`, while Yapfast runs.
+    /// Spoilers clicked, as `item/index`, while Accord runs.
     pub revealed: std::collections::HashSet<String>,
     /// The core's last jump and jump to the first unread message that the
     /// timeline went to, and the message tinted for it.
@@ -243,7 +243,7 @@ pub struct Timeline {
     /// banner, a forum post's bar, a DM's call). Empty until either.
     pub place: std::cell::Cell<iced::Rectangle>,
     /// The height a plugin's welcome (`timeline.intro` replaced) took at its
-    /// last layout; none while Yapfast's own is drawn.
+    /// last layout; none while Accord's own is drawn.
     pub intro_drawn: std::cell::Cell<f32>,
     /// The window's last press as the keys came onto the messages: a later
     /// one off the list takes them away.

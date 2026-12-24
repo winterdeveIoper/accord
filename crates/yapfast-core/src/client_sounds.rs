@@ -1,6 +1,6 @@
 //! Discord's own sounds, for Settings → Sounds → Discord's sounds: which of
-//! its web client's files each of Yapfast's sounds and call tones is, and
-//! downloading them. Yapfast ships none of them. They come from Discord's own
+//! its web client's files each of Accord's sounds and call tones is, and
+//! downloading them. Accord ships none of them. They come from Discord's own
 //! site, on this device, once the person asks.
 
 use std::sync::Arc;
@@ -58,7 +58,7 @@ pub const SOUNDS: [(SoundSlot, &str, &str); 22] = [
 const EVENT_VOLUME: f32 = 0.4;
 const RING_VOLUME: f32 = 1.0;
 
-/// Where Yapfast's own sounds peak, so that twice the volume still fits.
+/// Where Accord's own sounds peak, so that twice the volume still fits.
 const EVENT_PEAK: f32 = 0.25;
 
 /// The largest file taken; the largest there is is 128 KiB.

@@ -199,7 +199,7 @@ impl<'a> Page<'a> {
         }
         let mut font = self
             .row(Key::Font)
-            .hint(tr("Draw all of Yapfast in your own font. Code and emoji keep their fonts."))
+            .hint(tr("Draw all of Accord in your own font. Code and emoji keep their fonts."))
             .more(
                 tr("Choose its TTF, OTF, TTC or WOFF files, every weight and italic you have. WOFF2 isn't supported."),
                 self.s.more == Some(Key::Font),
@@ -231,13 +231,13 @@ impl<'a> Page<'a> {
             let ink = crate::theme::rgb(theme.text);
             smooth = smooth.below(form::beside(
                 text(tr(
-                    "Font smoothing changes when Yapfast restarts. Restarting leaves any call.",
+                    "Font smoothing changes when Accord restarts. Restarting leaves any call.",
                 ))
                 .size(14)
                 .color(theme.text),
                 action(
                     theme,
-                    tr("Restart Yapfast"),
+                    tr("Restart Accord"),
                     Kind::Plain,
                     Some(crate::app::settings(Event::Restart)),
                 )

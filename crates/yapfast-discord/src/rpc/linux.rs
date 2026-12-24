@@ -21,7 +21,7 @@ pub(super) fn runtime_directory() -> PathBuf {
         .unwrap_or_else(|| PathBuf::from("/tmp"))
 }
 
-/// The lock coordinates Yapfast processes; probing the socket also respects
+/// The lock coordinates Accord processes; probing the socket also respects
 /// Discord and other RPC servers, which do not take our lock.
 pub(super) struct Socket {
     listener: UnixListener,

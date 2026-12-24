@@ -16,7 +16,7 @@ use libpulse_simple_binding::Simple;
 use super::Format;
 use crate::voice::NAMED;
 
-/// Real-time priority for Yapfast's audio threads: above every ordinary
+/// Real-time priority for Accord's audio threads: above every ordinary
 /// thread, and below PipeWire's own, which run at 88 or more. A
 /// microphone's thread runs a step below those that play.
 #[cfg_attr(
@@ -152,7 +152,7 @@ fn open(
         rate: format.rate,
     };
     Simple::new(
-        None, "Yapfast", direction, device, name, &spec, None, attributes,
+        None, "Accord", direction, device, name, &spec, None, attributes,
     )
     .map_err(|error| anyhow!("{error}"))
 }
@@ -220,7 +220,7 @@ struct Listed {
 
 fn connect() -> Result<(Mainloop, Context)> {
     let mut mainloop = Mainloop::new().context("no PulseAudio main loop")?;
-    let mut context = Context::new(&mainloop, "Yapfast").context("no PulseAudio context")?;
+    let mut context = Context::new(&mainloop, "Accord").context("no PulseAudio context")?;
     context
         .connect(None, ContextFlags::NOFLAGS, None)
         .map_err(|error| anyhow!("{error}"))
@@ -230,7 +230,7 @@ fn connect() -> Result<(Mainloop, Context)> {
         match context.get_state() {
             context::State::Ready => break,
             context::State::Failed | context::State::Terminated => {
-                bail!("the sound server refused Yapfast")
+                bail!("the sound server refused Accord")
             }
             _ => {}
         }
@@ -444,7 +444,7 @@ mod others {
             });
         let _ = ready.send(Ok(()));
 
-        // Yapfast's own processes: this worker and the Yapfast that started it.
+        // Accord's own processes: this worker and the Accord that started it.
         let excluded = [std::process::id(), std::os::unix::process::parent_id()];
         let mut streams = Monitors::new();
         let mut pending_sinks = HashMap::new();
@@ -599,7 +599,7 @@ mod others {
             rate: RATE,
             channels: 2,
         };
-        let stream = Stream::new(context, "Yapfast stream sound", &spec, None)
+        let stream = Stream::new(context, "Accord stream sound", &spec, None)
             .context("PulseAudio refused a capture stream")?;
         let stream = Rc::new(RefCell::new(stream));
         stream

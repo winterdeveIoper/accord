@@ -255,7 +255,7 @@ pub(super) fn tab_page<'a>(
         Tab::Board => board_tab(ctx, shown, inks),
         Tab::Wishlist => wishlist_tab(ctx, shown, inks),
         Tab::Friends => {
-            // Yapfast's own: a search over a long list of mutual friends,
+            // Accord's own: a search over a long list of mutual friends,
             // by name; a right click opens someone's menu, as anywhere.
             let search = ctx.profiles.friend_search.trim().to_lowercase();
             let mut list = column![];
@@ -866,7 +866,7 @@ pub(super) fn editor_tab_page<'a>(
     let profile = look.profile();
     let heading = |words: String| text(words).size(13).font(SEMIBOLD).color(inks.ink2);
     let soon = || {
-        text(tr("Adding more from Yapfast is coming soon."))
+        text(tr("Adding more from Accord is coming soon."))
             .size(12)
             .color(inks.ink3)
     };

@@ -2,11 +2,11 @@
 //! disturb or invisible, and a custom status; and its server list's order and
 //! folders.
 //! The settings are a protobuf message, `PreloadedUserSettings`, in base64;
-//! Yapfast reads its `status` and `guild_folders` fields and writes each independently,
+//! Accord reads its `status` and `guild_folders` fields and writes each independently,
 //! by hand, always whole: Discord resets what a write of it leaves out. `status`
 //! also says whether the account shares the game it plays.
 //!
-//! Each session tells the gateway its presence, so Yapfast sends the status the
+//! Each session tells the gateway its presence, so Accord sends the status the
 //! settings hold once connected, and again when they change.
 
 use base64::Engine;
@@ -804,7 +804,7 @@ pub fn presence(status: &str, custom: Option<&CustomStatus>, now_ms: u64, away: 
     })
 }
 
-/// Nobody has used Yapfast for a while: as the web client decides it, from
+/// Nobody has used Accord for a while: as the web client decides it, from
 /// [`Away::after`].
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
 pub struct Away {
@@ -820,7 +820,7 @@ const IDLE_AFTER_MS: u64 = 10 * 60 * 1000;
 pub const AFK_TIMEOUT: u64 = 60;
 
 impl Away {
-    /// How a session is away when nobody has used Yapfast since
+    /// How a session is away when nobody has used Accord since
     /// `inactive_since`, in Unix milliseconds: AFK after the account's AFK
     /// timeout, at most 10 minutes, and idle after 10 minutes unless
     /// `show_idle` is off. A plugin's `idle_after_ms` (`presence.idle_options`)
@@ -1200,7 +1200,7 @@ mod tests {
             ..CustomStatus::default()
         };
         // The account's status: Do Not Disturb, set at 5 for a while, and a
-        // field Yapfast doesn't know.
+        // field Accord doesn't know.
         let mut current = Vec::new();
         put_bytes(&mut current, STATUS_STATUS, b"\x0a\x03dnd");
         put_fixed64(&mut current, STATUS_EXPIRES, 9);

@@ -68,7 +68,7 @@ impl Proxy {
             "socks5" => Kind::Socks5,
             "socks5h" => Kind::Socks5h,
             other => {
-                bail!("Yapfast can't use a {other}:// proxy; use http://, socks5:// or socks5h://")
+                bail!("Accord can't use a {other}:// proxy; use http://, socks5:// or socks5h://")
             }
         };
         let Some(host) = url.host_str().filter(|host| !host.is_empty()) else {
@@ -187,7 +187,7 @@ impl Proxy {
                     bail!("the SOCKS5 proxy refused the login");
                 }
             }
-            ([5, 0xff], _) => bail!("the SOCKS5 proxy accepts none of Yapfast's ways to log in"),
+            ([5, 0xff], _) => bail!("the SOCKS5 proxy accepts none of Accord's ways to log in"),
             (other, _) => bail!("the proxy didn't answer as a SOCKS5 proxy ({other:?})"),
         }
         let mut request = vec![5, 1, 0];

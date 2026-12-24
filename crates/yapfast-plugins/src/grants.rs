@@ -206,7 +206,7 @@ impl Grants {
             runtime.silenced = runtime.silenced.saturating_add(1);
             return Ask::Denied {
                 reason: format!(
-                    "this plugin has had {} requests refused, so Yapfast no longer asks \
+                    "this plugin has had {} requests refused, so Accord no longer asks \
                      about {host} this session; turning the plugin off and on asks again",
                     runtime.denials
                 ),

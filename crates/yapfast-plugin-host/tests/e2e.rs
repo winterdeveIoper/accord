@@ -698,10 +698,10 @@ fn the_showcase_decorates_and_its_new_calls_reach_the_parent() {
     let annotation = yapfast_plugin_api::message::Annotation::check(
         annotation.as_ref().expect("a line under the text"),
     )
-    .expect("a line Yapfast draws");
+    .expect("a line Accord draws");
     assert_eq!(annotation.tone, "accent");
     let marks = yapfast_plugin_api::message::Mark::check_all(marks.as_ref().expect("marks"))
-        .expect("marks Yapfast draws");
+        .expect("marks Accord draws");
     assert_eq!(marks.len(), 2);
 
     for (command, method) in [
@@ -964,7 +964,7 @@ fn a_hung_hook_is_cancelled_and_the_chain_answers_without_it() {
 
 /// Limitless Screenshare on test12, Windows: every Go live faulted the plugin
 /// with "yf_input: timeout". Its input handler calls `voice.go_live`, which
-/// the guest waits for; Yapfast answered late (a person answering the screen
+/// the guest waits for; Accord answered late (a person answering the screen
 /// question, a busy window), so the wait ran to 3 ms before the input's 250 ms
 /// deadline, and a Windows timer wakes a waiting thread on its 15.6 ms tick:
 /// the guest was back in its own code after the deadline, the watchdog
@@ -1006,7 +1006,7 @@ fn a_late_host_answer_never_faults_the_input_waiting_for_it() {
             unreachable!("waited for a call");
         };
         assert_eq!(request.method, "voice.go_live");
-        // Yapfast answers well past the input's deadline. A fault in the
+        // Accord answers well past the input's deadline. A fault in the
         // meantime fails the wait below.
         let answered = Instant::now() + Duration::from_millis(600);
         helper.quiet_until(answered);
@@ -1198,7 +1198,7 @@ impl Helper {
         Helper::start_with_slack(name, 4)
     }
 
-    /// [`Helper::start`] with the budgets stretched by `slack` (1 is as Yapfast
+    /// [`Helper::start`] with the budgets stretched by `slack` (1 is as Accord
     /// runs them), for a test about the budgets themselves.
     fn start_with_slack(name: &str, slack: u32) -> Helper {
         let cache = std::env::temp_dir().join(format!("yapfast-plugins-e2e/{name}"));

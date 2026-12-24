@@ -1,5 +1,5 @@
-//! Yapfast's own sound on this machine, outside LiveKit's calls: Discord voice,
-//! the input meter, ringing, Yapfast's sounds, and a stream's or a video's sound.
+//! Accord's own sound on this machine, outside LiveKit's calls: Discord voice,
+//! the input meter, ringing, Accord's sounds, and a stream's or a video's sound.
 //! A device is named by its id from [`crate::voice::State`], as LiveKit lists
 //! it, and `None` is the system's default. Streams block on the caller's own
 //! thread: [`Input::read`] waits for the microphone, and [`Output::write`] for
@@ -268,7 +268,7 @@ fn bytes_mut<S: Sample>(samples: &mut [S]) -> &mut [u8] {
     bytemuck::cast_slice_mut(samples)
 }
 
-/// Speakers Yapfast plays to, until dropped.
+/// Speakers Accord plays to, until dropped.
 pub struct Output<S: Sample> {
     stream: OutputStream,
     _samples: PhantomData<S>,
@@ -371,7 +371,7 @@ impl<S: Sample> Output<S> {
     }
 }
 
-/// A microphone Yapfast records, until dropped.
+/// A microphone Accord records, until dropped.
 pub struct Input<S: Sample> {
     stream: InputStream,
     _samples: PhantomData<S>,
@@ -453,8 +453,8 @@ pub fn playback_apps(skip: fn(&str) -> bool) -> Vec<crate::voice::PlaybackApp> {
 
 /// Hears the selected application or all other applications, at [`RATE`] in
 /// stereo, on a thread of its own until `stop`. Linux can select one
-/// application and excludes both Yapfast and the clients named by `skip`.
-/// Windows mixes all applications except Yapfast into one stream.
+/// application and excludes both Accord and the clients named by `skip`.
+/// Windows mixes all applications except Accord into one stream.
 /// Returns once it hears, or with why it can't.
 #[cfg(feature = "discord")]
 pub fn others(
@@ -464,7 +464,7 @@ pub fn others(
     stop: Arc<AtomicBool>,
 ) -> Result<JoinHandle<()>> {
     if !devices() {
-        anyhow::bail!("Yapfast hears no other applications in tests");
+        anyhow::bail!("Accord hears no other applications in tests");
     }
     #[cfg(target_os = "linux")]
     {

@@ -95,7 +95,7 @@ pub struct ListedMember {
     /// Their roles' ids, shared with [`Names`]; empty outside a server.
     pub roles: Arc<[String]>,
     /// When their timeout ends, in Unix milliseconds, while they're timed
-    /// out as far as Yapfast knows.
+    /// out as far as Accord knows.
     pub timed_out_until: Option<u64>,
     /// Since when they've boosted the server, in Unix milliseconds, while
     /// they do, as Discord's member list marks them.
@@ -186,10 +186,10 @@ pub struct MemberList {
     /// The rows Discord sent, from the first; rows past them, up to the
     /// list's full count, are ones it hasn't sent.
     rows: Vec<Row>,
-    /// Each group's size, which may exceed the rows Yapfast asked for.
+    /// Each group's size, which may exceed the rows Accord asked for.
     counts: HashMap<String, u64>,
     /// The groups in Discord's order, each a heading row and its members'
-    /// rows; empty in a list saved before Yapfast kept it.
+    /// rows; empty in a list saved before Accord kept it.
     #[serde(default)]
     order: Vec<String>,
     /// How many people can read the channel.
@@ -301,7 +301,7 @@ impl MemberList {
             return false;
         }
         let ops = data["ops"].as_array().map_or(&[][..], Vec::as_slice);
-        // Operations on rows Yapfast doesn't have yet mean nothing.
+        // Operations on rows Accord doesn't have yet mean nothing.
         self.synced |= ops.iter().any(|op| op["op"] == "SYNC");
         if !self.synced {
             return false;
@@ -357,7 +357,7 @@ impl MemberList {
                 }
                 // Discord stops sending these rows, as the view scrolls away
                 // from them: the list on screen lets them go. Another list's,
-                // as when Yapfast subscribes to another channel's, stay as
+                // as when Accord subscribes to another channel's, stay as
                 // last sent, shown when the channel is again, until a sync.
                 (Some("INVALIDATE"), _, Some((start, end))) if on_screen => {
                     let end = (end + 1).min(self.rows.len());
@@ -406,12 +406,12 @@ impl MemberList {
         changed
     }
 
-    /// The members in the rows Yapfast has, in Discord's order.
+    /// The members in the rows Accord has, in Discord's order.
     pub fn members(&self, server: Option<&Server>, names: &Names) -> Vec<ListedMember> {
         self.listing(server, names).0
     }
 
-    /// The members in the rows Yapfast has, in Discord's order, and where
+    /// The members in the rows Accord has, in Discord's order, and where
     /// they fall in the list sized to its full count, once Discord has said
     /// its groups.
     pub fn listing(
@@ -770,7 +770,7 @@ mod tests {
                 ("bob".to_owned(), "Online — 2".to_owned())
             ]
         );
-        // Yapfast subscribes to another channel's list: Discord stops sending
+        // Accord subscribes to another channel's list: Discord stops sending
         // this one, whose rows stay to show it again.
         assert!(list.apply(
             &json!({"guild_id": "10", "id": "everyone", "ops": [{"op": "INVALIDATE", "range": [0, 99]}]}),

@@ -11,7 +11,7 @@ use crate::{
     voice,
 };
 
-/// The text limit Yapfast enforces before queueing a message or an edit.
+/// The text limit Accord enforces before queueing a message or an edit.
 pub const MAX_MESSAGE_BYTES: usize = 16_000;
 /// Larger downloads only get a file card, never an inline preview.
 pub(crate) const MAX_PREVIEW_DOWNLOAD_BYTES: usize = 20 * 1024 * 1024;
@@ -98,7 +98,7 @@ pub struct ChatRoom {
     pub id: String,
     /// The network it's on, which its id names too.
     pub network: Network,
-    /// What its network lets Yapfast do here.
+    /// What its network lets Accord do here.
     pub capabilities: Capabilities,
     pub name: String,
     pub direct: bool,
@@ -375,7 +375,7 @@ impl Staged {
         let metadata = std::fs::metadata(&path)
             .ok()
             .filter(std::fs::Metadata::is_file)
-            .ok_or_else(|| format!("Yapfast could not read {name}."))?;
+            .ok_or_else(|| format!("Accord could not read {name}."))?;
         if metadata.len() > limit {
             return Err(format!(
                 "{name} is {}; files here can be up to {}.",
@@ -574,7 +574,7 @@ pub struct VoicePerson {
     /// This account, in the call on another client, as Discord shows it:
     /// dimmed, without its icons.
     pub elsewhere: bool,
-    /// When Yapfast saw them join the call, in Unix seconds; none for those
+    /// When Accord saw them join the call, in Unix seconds; none for those
     /// already in it when it started.
     pub joined: Option<u64>,
     /// How they draw their name in the call's server, or everywhere, and
@@ -1175,7 +1175,7 @@ pub struct WishlistItem {
     pub picture: Option<String>,
 }
 
-/// A Discord wishlist, as far as Yapfast has asked for it.
+/// A Discord wishlist, as far as Accord has asked for it.
 #[derive(Clone, Debug, Default, PartialEq, Eq)]
 pub enum Wishlist {
     /// Nobody opened it yet.
@@ -1305,7 +1305,7 @@ pub struct ChatMember {
     /// learned them; empty for Matrix. See [`crate::application::Application::server_roles`].
     pub roles: Arc<[String]>,
     /// When their Discord timeout ends, in Unix milliseconds, while they're
-    /// timed out as far as Yapfast knows.
+    /// timed out as far as Accord knows.
     pub timed_out_until: Option<u64>,
     /// The server tag they wear by their name, on Discord.
     pub tag: Option<ServerTag>,
@@ -1405,7 +1405,7 @@ pub enum Delivery {
     Sending,
     /// Percentage of attachment bytes supplied to the upload requests.
     Uploading(u8),
-    /// A connection problem paused the queue; Yapfast sends it when the connection returns.
+    /// A connection problem paused the queue; Accord sends it when the connection returns.
     Waiting,
     /// The server refused it; it stays until the user retries or cancels it.
     Failed,
@@ -1460,10 +1460,10 @@ pub struct ThreadLink {
     /// The thread's room id, which [`crate::application::Action::Open`] opens.
     pub room: String,
     pub name: String,
-    /// Its messages after the first, when Yapfast knows.
+    /// Its messages after the first, when Accord knows.
     pub messages: Option<u64>,
     pub archived: bool,
-    /// Its newest message, while Yapfast knows it.
+    /// Its newest message, while Accord knows it.
     pub recent: Option<RecentMessage>,
     /// When it was last active, in Unix milliseconds: its newest message's
     /// time, else its own start.
@@ -1732,7 +1732,7 @@ pub struct Reactor {
     pub me: bool,
 }
 
-/// A decoded, size-limited preview. Yapfast never hands undecoded media to the UI.
+/// A decoded, size-limited preview. Accord never hands undecoded media to the UI.
 #[derive(Debug, Default, PartialEq, Eq)]
 pub struct Picture {
     pub width: u32,
@@ -1746,7 +1746,7 @@ pub struct Picture {
 /// A picture's pixels. Once the UI has said how to make its own buffers
 /// ([`set_pixel_buffers`]), they're made in one, in its format, which it shows
 /// without a copy; until then, and without a UI, they're a plain vector of
-/// straight RGBA. Anything leaving Yapfast takes [`Pixels::straight_rgba`].
+/// straight RGBA. Anything leaving Accord takes [`Pixels::straight_rgba`].
 pub struct Pixels(Storage);
 
 enum Storage {
@@ -1891,7 +1891,7 @@ pub struct Animation {
     format: AnimationFormat,
 }
 
-/// Where an animation's file is: in memory, or on disk, where Yapfast keeps
+/// Where an animation's file is: in memory, or on disk, where Accord keeps
 /// the pictures it downloaded, and where it takes no memory.
 #[derive(Debug, PartialEq, Eq)]
 enum AnimationFile {
@@ -2162,7 +2162,7 @@ pub struct VoicePlayback {
 }
 
 /// How fast and loud voice messages play, as the person last chose while
-/// Yapfast runs.
+/// Accord runs.
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub struct VoiceTuning {
     /// 1, 1.5 or 2 times as fast, at the same pitch.
@@ -2270,7 +2270,7 @@ pub enum CardRow {
         min_values: u64,
         max_values: u64,
     },
-    /// Components of a kind Yapfast can't show.
+    /// Components of a kind Accord can't show.
     Unknown,
 }
 
@@ -2282,8 +2282,8 @@ pub enum Beside {
     Button(CardButton),
 }
 
-/// An app's button. Only a link's does anything in Yapfast: the others
-/// would ask the app, which Yapfast can't yet.
+/// An app's button. Only a link's does anything in Accord: the others
+/// would ask the app, which Accord can't yet.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct CardButton {
     /// Its emoji, a custom one by `:name:`, then its label.
@@ -2841,7 +2841,7 @@ pub enum Command {
         typing: bool,
     },
     /// Mark a room read up to its newest message. Matrix sends a read
-    /// receipt; Discord marks it read in Yapfast, and on Discord with `sync`.
+    /// receipt; Discord marks it read in Accord, and on Discord with `sync`.
     MarkRead {
         room: String,
         sync: bool,
@@ -3045,7 +3045,7 @@ pub struct InvitePreview {
 }
 
 /// What the card of a Discord server's emoji shows of it beyond the name and
-/// icon Yapfast already has, as `GET /guilds/{guild.id}/preview` answers.
+/// icon Accord already has, as `GET /guilds/{guild.id}/preview` answers.
 #[derive(Clone, Debug, Default, PartialEq, Eq)]
 pub struct ServerPreview {
     /// How many of its members are online, when Discord counts them.
@@ -3259,7 +3259,7 @@ pub struct GiftPreview {
     /// Every use of the gift has been redeemed, by anyone.
     pub spent: bool,
     /// Only Discord can redeem the gift: it needs a payment source, or
-    /// it's from a promotion. Yapfast offers its link in the browser.
+    /// it's from a promotion. Accord offers its link in the browser.
     pub in_discord: bool,
 }
 
@@ -3585,7 +3585,7 @@ pub enum DiscordCommand {
     },
     /// Discord's default sticker packs, as its own client offers them;
     /// [`Event::StickerPacks`] follows, and [`Event::KeptStickerPacks`] first
-    /// when Yapfast kept them.
+    /// when Accord kept them.
     StickerPacks,
     /// Download a sticker's picture and decode it for the picker's tile, a
     /// Lottie one drawn as it animates; [`Event::StickerPicture`] follows.
@@ -3878,7 +3878,7 @@ pub enum DiscordCommand {
     },
     /// Mark a Discord channel, by its room id, unread after the message
     /// `last`, a snowflake, with `mentions` of the messages after it calling
-    /// on this account, in Yapfast and with `sync` on Discord, as Mark
+    /// on this account, in Accord and with `sync` on Discord, as Mark
     /// Unread in a message's menu does.
     MarkUnread {
         room: String,
@@ -4129,7 +4129,7 @@ pub enum DiscordCommand {
         server: Option<String>,
         sound: Option<(String, Option<String>)>,
     },
-    /// Nobody has used Yapfast since then, in Unix milliseconds, or someone is
+    /// Nobody has used Accord since then, in Unix milliseconds, or someone is
     /// using it again; Discord goes AFK, and idle if `show_idle`, as its web
     /// client does, after `idle_after_ms` when a plugin set one
     /// (`presence.idle_options`; 0 never shows idle).
@@ -4151,14 +4151,14 @@ pub enum DiscordCommand {
     /// can't.
     SwitchAccount(String),
     /// Forget the linked Discord account with this id on this device, ending
-    /// its session on Discord if Yapfast's QR login made it.
+    /// its session on Discord if Accord's QR login made it.
     /// [`Event::DiscordAccounts`] follows; so does [`Event::DiscordSwitched`]
     /// when it was the active one and another takes its place, or
     /// [`Event::DiscordUnlinked`] when it was the last, then
     /// [`Event::DiscordSessionKept`] for a pasted token.
     RemoveAccount(String),
     /// Forget every linked Discord account on this device, ending the
-    /// running one's session on Discord if Yapfast's QR login made it;
+    /// running one's session on Discord if Accord's QR login made it;
     /// [`Event::DiscordUnlinked`] follows, then [`Event::DiscordSessionKept`]
     /// for a pasted token.
     Unlink,
@@ -4739,7 +4739,7 @@ pub struct RoleDetail {
     pub permissions: u64,
     /// Higher roles list first; @everyone is 0.
     pub position: i64,
-    /// Its colour, 0 for none, and a gradient's others, which Yapfast
+    /// Its colour, 0 for none, and a gradient's others, which Accord
     /// keeps as they are.
     pub color: u32,
     pub secondary_color: Option<u32>,
@@ -5247,7 +5247,7 @@ pub enum Event {
     /// The account's favourite GIFs, all of them, as fetched or as another
     /// client changed them; or why they couldn't be fetched.
     FavoriteGifs(Result<Vec<FavoriteGif>, String>),
-    /// The favourite GIFs as Yapfast last saw them, to show until Discord's
+    /// The favourite GIFs as Accord last saw them, to show until Discord's
     /// come.
     KeptFavoriteGifs(Vec<FavoriteGif>),
     /// The Discord servers and channels the account used, by id, as fetched
@@ -5263,7 +5263,7 @@ pub enum Event {
     },
     /// Discord's default sticker packs, or why they couldn't be fetched.
     StickerPacks(Result<Vec<StickerCollection>, String>),
-    /// The default sticker packs Yapfast kept, to show until Discord's come.
+    /// The default sticker packs Accord kept, to show until Discord's come.
     KeptStickerPacks(Vec<StickerCollection>),
     /// A sticker's picture for the picker's tile, or none when it failed.
     StickerPicture {
@@ -5339,7 +5339,7 @@ pub enum Event {
         application: String,
         result: Result<Vec<Option<String>>, String>,
     },
-    /// The profile Yapfast kept of someone [`DiscordCommand::Profile`] asked
+    /// The profile Accord kept of someone [`DiscordCommand::Profile`] asked
     /// for, to show until [`Event::Profile`] comes.
     KeptProfile {
         user: String,
@@ -5450,17 +5450,17 @@ pub enum Event {
     /// [`DiscordCommand::RemoveAccount`] forgot the last one.
     DiscordUnlinked,
     /// The Discord accounts linked on this device, and which is active. Sent
-    /// when Yapfast starts with any, and after each change to them.
+    /// when Accord starts with any, and after each change to them.
     DiscordAccounts {
         accounts: Vec<DiscordAccount>,
         /// The active account's id; empty when none is linked.
         active: String,
     },
-    /// The active Discord account is another now: what Yapfast showed of the
+    /// The active Discord account is another now: what Accord showed of the
     /// one before belongs to it no longer.
     DiscordSwitched,
     /// The account just unlinked, or signed out of, with none left, was
-    /// linked with a pasted token, or before Yapfast kept how, so its session
+    /// linked with a pasted token, or before Accord kept how, so its session
     /// was left alone to avoid signing the original app out.
     DiscordSessionKept,
     /// [`DiscordCommand::Peek`]'s messages, oldest first, or why they didn't
@@ -6057,7 +6057,7 @@ pub fn decode_picture(data: &[u8], width: u32, height: u32) -> Option<Picture> {
 /// the file as they show.
 pub fn decode_picture_at(file: &std::path::Path, width: u32, height: u32) -> Option<Picture> {
     let opened = std::fs::File::open(file).ok()?;
-    // SAFETY: Yapfast's own files, which nothing changes while they're read.
+    // SAFETY: Accord's own files, which nothing changes while they're read.
     let data = unsafe { memmap2::Mmap::map(&opened) }.ok()?;
     decode_kept_picture((&data[..]).into(), width, height, Some(file))
 }
@@ -6066,7 +6066,7 @@ pub fn decode_picture_at(file: &std::path::Path, width: u32, height: u32) -> Opt
 /// Only what [`yapfast_discord::ready::lottie_sticker`] names comes here:
 /// ThorVG's parser never sees pictures from anyone else.
 #[cfg(feature = "discord")]
-pub(crate) fn decode_lottie(data: &[u8], width: u32, height: u32) -> Option<Picture> {
+pub fn decode_lottie(data: &[u8], width: u32, height: u32) -> Option<Picture> {
     decode_kept_lottie(data, width, height, None)
 }
 
@@ -6596,7 +6596,7 @@ pub fn notification_text(markdown: &str) -> String {
     }
 }
 
-/// Whether Yapfast can start without the sign-in screen: with a saved Matrix
+/// Whether Accord can start without the sign-in screen: with a saved Matrix
 /// session, or always in a build without Matrix, where Discord uses the
 /// account linked on this device.
 pub fn can_restore(root: &std::path::Path) -> bool {
@@ -6619,7 +6619,7 @@ pub fn can_restore(root: &std::path::Path) -> bool {
 pub struct DiscordAccount {
     /// Discord rejected the saved credential. Only a new login can activate it.
     pub needs_login: bool,
-    /// Discord's id for the account, or an id of Yapfast's own for a login
+    /// Discord's id for the account, or an id of Accord's own for a login
     /// that hasn't said whose it is yet.
     pub id: String,
     /// The account's username, which is empty until it has connected once.
@@ -6673,7 +6673,7 @@ pub struct Notification {
 }
 
 /// A notification ready to show: its conversation, a title naming who wrote where, the
-/// message, and the author's picture when Yapfast has it.
+/// message, and the author's picture when Accord has it.
 #[derive(Clone, Debug)]
 pub struct Alert {
     pub room: String,
@@ -6707,9 +6707,9 @@ pub struct PluginAlert {
     /// Its buttons, by id and words, as the system draws them; a press hands
     /// the plugin `clicked` with the button's id.
     pub buttons: Vec<(String, String)>,
-    /// It is Yapfast's own notification about a message, carrying a gating
+    /// It is Accord's own notification about a message, carrying a gating
     /// plugin's buttons (`notification_pre_show`): a click on it opens its
-    /// room as Yapfast's own does, and only a button's press is the plugin's.
+    /// room as Accord's own does, and only a button's press is the plugin's.
     pub own: bool,
 }
 
@@ -6761,7 +6761,7 @@ pub async fn run(
     #[cfg(not(feature = "matrix"))]
     {
         let refused = match start {
-            Start::Login { .. } => Some("This build of Yapfast has no Matrix sign-in."),
+            Start::Login { .. } => Some("This build of Accord has no Matrix sign-in."),
             #[cfg(feature = "discord")]
             Start::Restore | Start::Discord(_) if discord.is_none() => Some(
                 discord_error
@@ -6769,7 +6769,7 @@ pub async fn run(
                     .unwrap_or("Link your Discord account to sign in."),
             ),
             #[cfg(not(feature = "discord"))]
-            Start::Restore => Some("This build of Yapfast has no networks."),
+            Start::Restore => Some("This build of Accord has no networks."),
             #[allow(
                 unreachable_patterns,
                 reason = "reached in builds without one of the networks"
@@ -6789,7 +6789,7 @@ pub async fn run(
     };
     let Ok(mut voice) = voice::Controller::start_remembering(calls, Some(remembered)) else {
         let _ = events.send(Event::Error(
-            "Could not start the voice worker. Restart Yapfast and retry.".into(),
+            "Could not start the voice worker. Restart Accord and retry.".into(),
         ));
         return;
     };
@@ -6897,7 +6897,7 @@ pub async fn run(
                             .ok()
                             .and_then(|listing| listing.active);
                         if active.as_deref() == Some(id.as_str()) {
-                            // Its session ends, if Yapfast's QR login made it, and
+                            // Its session ends, if Accord's QR login made it, and
                             // the next account, if any, takes its place.
                             let kept = stop_discord(&mut discord, &linked, &voice, true);
                             let remaining = yapfast_discord::token::forget_account(&id);
@@ -7097,8 +7097,8 @@ fn send_discord_accounts(events: &UnboundedSender<Event>) {
 }
 
 /// Stops the running Discord account, the active one: leaves its call and,
-/// with `log_out`, ends its session on Discord if Yapfast's QR login made
-/// it. Returns whether Yapfast skipped logout to protect the original app's
+/// with `log_out`, ends its session on Discord if Accord's QR login made
+/// it. Returns whether Accord skipped logout to protect the original app's
 /// session. Called before the account is
 /// forgotten, which takes how it was linked.
 #[cfg(feature = "discord")]
@@ -7138,7 +7138,7 @@ fn stop_discord(
 }
 
 /// Ends the session on Discord of a linked account that isn't running, if
-/// Yapfast's QR login made it; a pasted token's stays, as the running one's
+/// Accord's QR login made it; a pasted token's stays, as the running one's
 /// does.
 #[cfg(feature = "discord")]
 fn end_other_session(id: &str) {
@@ -7163,7 +7163,7 @@ fn end_other_session(id: &str) {
 }
 
 /// Forgets every linked Discord account on this device: leaves the call,
-/// ends the running session on Discord if Yapfast's QR login made it, and
+/// ends the running session on Discord if Accord's QR login made it, and
 /// stops it; says whether that session stays, as [`stop_discord`] does.
 #[cfg(feature = "discord")]
 fn unlink_discord(
@@ -7507,9 +7507,9 @@ mod tests {
     fn reply_snippets_are_the_first_line_without_markdown() {
         assert_eq!(
             plain_snippet(
-                "Welcome to **Yapfast**, with `code` and a [link](https://matrix.org)\nsecond line"
+                "Welcome to **Accord**, with `code` and a [link](https://matrix.org)\nsecond line"
             ),
-            "Welcome to Yapfast, with code and a link"
+            "Welcome to Accord, with code and a link"
         );
         assert_eq!(plain_snippet("plain"), "plain");
         assert_eq!(plain_snippet(""), "");

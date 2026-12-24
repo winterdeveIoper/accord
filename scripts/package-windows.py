@@ -168,7 +168,7 @@ def package_installer_from_zip(archive_path, output, flavour):
         expected = f"Yapfast-{version}{FLAVOURS[flavour]['suffix']}-windows-x64.zip"
         if build["target"] != WINDOWS_TARGETS["x64"] or archive_path.name != expected:
             raise SystemExit("Expected the x64 portable ZIP for this version and flavour")
-        executable = payload / "yapfast.exe"
+        executable = payload / "accord.exe"
         check_windows_executable(executable, "x64")
         if digest(executable) != build["executable_sha256"]:
             raise SystemExit("Windows executable does not match BUILD.json")
@@ -199,7 +199,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     binary = parser.add_mutually_exclusive_group()
     binary.add_argument(
-        "--exe", type=Path, help="default: target/<MSVC target>/release/yapfast.exe"
+        "--exe", type=Path, help="default: target/<MSVC target>/release/accord.exe"
     )
     binary.add_argument(
         "--installer-from-zip",
@@ -229,7 +229,7 @@ def main():
     target = WINDOWS_TARGETS[arch]
     flavour = FLAVOURS[args.flavour]
     output = args.output or ROOT / "target/dist" / args.flavour
-    executable = (args.exe or ROOT / "target" / target / "release/yapfast.exe").resolve()
+    executable = (args.exe or ROOT / "target" / target / "release/accord.exe").resolve()
     newest_input = max(
         path.stat().st_mtime
         for path in [
@@ -292,7 +292,7 @@ def main():
 
         package = temporary / archive_path.stem
         package.mkdir()
-        shutil.copy2(executable, package / "yapfast.exe")
+        shutil.copy2(executable, package / "accord.exe")
         # The plugin system's helper: the app starts it, and a package without
         # it has the feature and nothing to run a plugin with.
         # Every flavour has the plugins feature, so a package without its
@@ -349,7 +349,7 @@ def main():
         (package / "README.txt").write_text(
             f"Yapfast{edition} for Windows 10/11 ({arch})\n\n"
             "1. Extract the entire ZIP to a folder.\n"
-            "2. Double-click yapfast.exe.\n"
+            "2. Double-click accord.exe.\n"
             + first_steps
             + "No Rust, Visual Studio, or separate app installation is required.\n"
             "Yapfast writes diagnostics to yapfast.log in its data folder,\n"

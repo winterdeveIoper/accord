@@ -357,7 +357,7 @@ pub(super) fn input_level<'a>(ctx: crate::ctx::Ctx<'a>) -> Element<'a, Message> 
         Some(tr("The level meter isn't available on this system yet."))
     } else if ctx.call.meter.as_ref().is_some_and(InputMeter::failed) {
         Some(tr(
-            "Yapfast can't read this microphone. Check that it's connected, or choose another.",
+            "Accord can't read this microphone. Check that it's connected, or choose another.",
         ))
     } else if muted {
         Some(tr("Muted. Nothing you say is sent."))

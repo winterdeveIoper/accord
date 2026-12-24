@@ -145,7 +145,7 @@ fn record_loop(
 ) -> Result<Option<RecordedVoice>> {
     let mut input = match Input::<f32>::open(
         device.as_deref(),
-        "Yapfast Voice Message",
+        "Accord Voice Message",
         RATE,
         1,
         Duration::from_millis(20),
@@ -155,7 +155,7 @@ fn record_loop(
             tracing::warn!(%error, "falling back to default microphone for voice message");
             Input::<f32>::open(
                 None,
-                "Yapfast Voice Message",
+                "Accord Voice Message",
                 RATE,
                 1,
                 Duration::from_millis(20),

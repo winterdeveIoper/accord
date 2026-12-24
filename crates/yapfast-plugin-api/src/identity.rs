@@ -33,7 +33,7 @@ pub struct IdentityRequest {
     /// server holds have none.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub server: Option<String>,
-    /// Their name, as Yapfast already shows it.
+    /// Their name, as Accord already shows it.
     pub name: String,
     /// Their Discord username, when the account has one.
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -50,7 +50,7 @@ impl IdentityRequest {
     }
 }
 
-/// Where Yapfast draws a person, for an answer that applies in some places
+/// Where Accord draws a person, for an answer that applies in some places
 /// and not others.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
@@ -75,7 +75,7 @@ pub const MAX_PLACES: usize = 6;
 /// How one person should look, as a plugin answers.
 ///
 /// Every field is optional: a plugin that only changes the name answers only
-/// the name, and the rest stays as Yapfast had it.
+/// the name, and the rest stays as Accord had it.
 #[derive(Clone, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Identity {
     /// The name to show in place of theirs.
@@ -179,13 +179,13 @@ impl Identity {
             && self.badges.is_empty()
     }
 
-    /// The answer with everything Yapfast won't draw dropped.
+    /// The answer with everything Accord won't draw dropped.
     ///
     /// A field is dropped rather than the whole answer refused: a plugin that
     /// gets one field wrong still changes the others, and the reason is a
     /// plugin's own to find in its log. A name, a pronoun line or a badge that
     /// is empty, over [`MAX_TEXT`], or on more than one line is not a name a
-    /// row can draw; a picture address that isn't `https` isn't one Yapfast
+    /// row can draw; a picture address that isn't `https` isn't one Accord
     /// will ask for.
     pub fn sanitized(mut self) -> Self {
         self.display_name = self.display_name.and_then(text);
@@ -230,8 +230,8 @@ fn text(field: String) -> Option<String> {
     Some(field.to_owned())
 }
 
-/// An address Yapfast will fetch, which is `https` and nothing else: a plugin
-/// that answered `http`, a `file:` path or a `data:` blob would have Yapfast
+/// An address Accord will fetch, which is `https` and nothing else: a plugin
+/// that answered `http`, a `file:` path or a `data:` blob would have Accord
 /// read something it shouldn't.
 fn address(url: &str) -> bool {
     url.len() <= MAX_URL

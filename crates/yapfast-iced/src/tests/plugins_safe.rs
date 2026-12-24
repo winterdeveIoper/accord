@@ -10,7 +10,7 @@ const STORED: &str = "local.crashy";
 
 /// What the question's dialog says after `crashed_folder`'s run: its title,
 /// the plugin the evidence names, and that plugins stay off until answered.
-const TITLE: &str = "Yapfast didn't close properly";
+const TITLE: &str = "Accord didn't close properly";
 const ASKED: &str = "The last plugin you turned on was Crashy.";
 const HELD: &str = "Plugins stay off until you choose.";
 

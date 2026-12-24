@@ -10,7 +10,7 @@
 # distribution it runs on.
 { pkgs, yapfast }:
 let
-  id = "io.github.yapfast.Yapfast";
+  id = "local.accord.Accord";
   native = import ./native.nix { inherit pkgs; };
   arch = pkgs.stdenv.hostPlatform.parsed.cpu.name;
   interpreter = {
@@ -59,14 +59,14 @@ pkgs.runCommand "yapfast-appdir-${yapfast.version}" {
   printf '%s\n' "$build" > "$out/build.json"
   mkdir -p "$appdir/usr/bin"
   # wrapProgram's wrapper sets Nix's library path; the binary itself is beside it.
-  cp ${yapfast}/bin/.yapfast-wrapped "$appdir/usr/bin/yapfast"
+  cp ${yapfast}/bin/.accord-wrapped "$appdir/usr/bin/accord"
   # The plugin system's helper: an AppDir with only the app has the feature and
   # no way to run a plugin.
   cp ${yapfast}/bin/.yapfast-plugins-wrapped "$appdir/usr/bin/yapfast-plugins"
-  chmod u+w "$appdir/usr/bin/yapfast" "$appdir/usr/bin/yapfast-plugins"
-  patchelf --set-interpreter ${interpreter} --remove-rpath "$appdir/usr/bin/yapfast" "$appdir/usr/bin/yapfast-plugins"
+  chmod u+w "$appdir/usr/bin/accord" "$appdir/usr/bin/yapfast-plugins"
+  patchelf --set-interpreter ${interpreter} --remove-rpath "$appdir/usr/bin/accord" "$appdir/usr/bin/yapfast-plugins"
 
-  needed=$(readelf -d "$appdir/usr/bin/yapfast" | sed -n 's/.*(NEEDED).*\[\(.*\)\]/\1/p')
+  needed=$(readelf -d "$appdir/usr/bin/accord" | sed -n 's/.*(NEEDED).*\[\(.*\)\]/\1/p')
   for library in $needed; do
     case " ${toString hostLibraries} " in
       *" $library "*) ;;
@@ -74,13 +74,13 @@ pkgs.runCommand "yapfast-appdir-${yapfast.version}" {
     esac
   done
   newest() {
-    readelf -V "$appdir/usr/bin/yapfast" | grep -o "Name: $1_[0-9.]*" | sed "s/Name: $1_//" | sort -uV | tail -1
+    readelf -V "$appdir/usr/bin/accord" | grep -o "Name: $1_[0-9.]*" | sed "s/Name: $1_//" | sort -uV | tail -1
   }
   for pair in GLIBC:${glibcFloor} GLIBCXX:${libstdcxxFloor}; do
     name=''${pair%%:*} floor=''${pair#*:} asked=$(newest "''${pair%%:*}")
     if [ "$(printf '%s\n' "$asked" "$floor" | sort -V | tail -1)" != "$floor" ]; then
       echo "yapfast asks for $name $asked, newer than the $floor the AppImage promises" >&2
-      readelf --dyn-syms --wide "$appdir/usr/bin/yapfast" | grep -F "@''${name}_$asked " >&2
+      readelf --dyn-syms --wide "$appdir/usr/bin/accord" | grep -F "@''${name}_$asked " >&2
       exit 1
     fi
   done
@@ -88,7 +88,7 @@ pkgs.runCommand "yapfast-appdir-${yapfast.version}" {
   share=${yapfast}/share
   cp -r "$share" "$appdir/usr/share"
   chmod -R u+w "$appdir/usr/share"
-  ln -s usr/bin/yapfast "$appdir/AppRun"
+  ln -s usr/bin/accord "$appdir/AppRun"
   ln -s usr/share/applications/${id}.desktop "$appdir/${id}.desktop"
   ln -s usr/share/icons/hicolor/scalable/apps/${id}.svg "$appdir/${id}.svg"
   # File managers show .DirIcon as the AppImage's thumbnail, and want a PNG.

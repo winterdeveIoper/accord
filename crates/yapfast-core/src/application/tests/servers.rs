@@ -788,7 +788,7 @@ fn leaving_a_discord_server_asks_first_and_is_not_for_its_owner() {
         result: Ok(()),
     });
     assert!(app.state.leave.is_none());
-    // Its GUILD_DELETE takes it out of the list, and Yapfast back to the DMs.
+    // Its GUILD_DELETE takes it out of the list, and Accord back to the DMs.
     app.apply(discord_event(yapfast_discord::service::Snapshot {
         servers: vec![],
         ..yapfast_discord::service::Snapshot::clone(app.discord.as_ref().unwrap())

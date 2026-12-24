@@ -1,12 +1,12 @@
 //! The plugin system's knowledge: what a manifest may say ([`ui`]), its own
-//! settings ([`settings`]), the points it switches in Yapfast's behaviour
+//! settings ([`settings`]), the points it switches in Accord's behaviour
 //! ([`tweaks`]), the marketplace and the store that hold what is installed
 //! ([`marketplace`], [`store`], [`registry`]), what a plugin may do and reach
 //! ([`permissions`], [`grants`], [`network`]), and what the Plugins page in
 //! settings shows ([`page`]).
 //!
 //! This crate is the half of the plugin system that knows about plugins and
-//! nothing about Yapfast. It never names the application's state, a message, a
+//! nothing about Accord. It never names the application's state, a message, a
 //! window or a Discord route: the application hands it values and takes back
 //! decisions, and the tap points — the send path, the event path and the menus
 //! — live in `yapfast-core`, in `plugins`. Keeping that line is what makes this
@@ -60,7 +60,7 @@ use std::path::{Path, PathBuf};
 
 use serde::Deserialize;
 
-/// The plugin API version this Yapfast speaks; a manifest names it as `api`.
+/// The plugin API version this Accord speaks; a manifest names it as `api`.
 pub const API: u32 = yapfast_plugin_api::API_VERSION;
 
 /// What a plugin's folder names its manifest.
@@ -195,7 +195,7 @@ pub struct Manifest {
     /// Buttons it adds to a conversation's header, the same way.
     #[serde(default, deserialize_with = "wire::buttons")]
     pub header_buttons: Vec<ui::Button>,
-    /// Changes to Yapfast's own interface.
+    /// Changes to Accord's own interface.
     #[serde(default, deserialize_with = "wire::ui_section")]
     pub ui: Option<ui::Ui>,
     /// The names it gives what it draws in its slots.
@@ -219,7 +219,7 @@ pub struct Permissions {
 }
 
 impl Manifest {
-    /// Whether a menu row of its own, or a change to one of Yapfast's,
+    /// Whether a menu row of its own, or a change to one of Accord's,
     /// follows one of its settings: then a change to its settings builds the
     /// window's plugin changes again.
     pub fn menus_follow_settings(&self) -> bool {
@@ -240,7 +240,7 @@ impl Manifest {
     }
 
     /// A manifest from its file's text, refused with the reason when it
-    /// isn't one this Yapfast can use.
+    /// isn't one this Accord can use.
     pub fn parse(text: &str) -> Result<Self, String> {
         let manifest: Self = serde_json::from_str(text).map_err(|error| error.to_string())?;
         if manifest.api == 1 {
@@ -248,7 +248,7 @@ impl Manifest {
         }
         if manifest.api != API {
             return Err(format!(
-                "it needs plugin API {}, and this Yapfast has {API}",
+                "it needs plugin API {}, and this Accord has {API}",
                 manifest.api
             ));
         }

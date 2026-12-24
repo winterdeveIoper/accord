@@ -466,7 +466,7 @@ impl Detector {
             self.next_steam = Instant::now() + STEAM_INTERVAL;
         }
         // A table of every process for this scan only: what lasts between
-        // scans is what Yapfast learned of each, in `known`.
+        // scans is what Accord learned of each, in `known`.
         let mut system = System::new().ok()?;
         system.refresh_processes_specifics(
             ProcessesToUpdate::All,

@@ -465,7 +465,7 @@ pub struct RowIcon {
 }
 
 /// A list's mention count: its ground, its number's colour and its corner.
-/// Destructive red stays Yapfast's own (`danger` can't be themed); a list's
+/// Destructive red stays Accord's own (`danger` can't be themed); a list's
 /// count may take the theme's colours instead.
 #[derive(Clone, Copy, Debug, Default, PartialEq)]
 pub struct MentionBadge {

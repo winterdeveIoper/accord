@@ -144,7 +144,7 @@ impl HookKind {
                 per_plugin_ms: 50,
                 chain_ms: Some(150),
             },
-            // The list shows at once in Yapfast's own order, and a ranking
+            // The list shows at once in Accord's own order, and a ranking
             // that comes later than this is let go rather than moving rows
             // under the person's keys.
             HookKind::SwitcherRank => Budget {
@@ -229,7 +229,7 @@ pub struct VoiceLeavePending {
 }
 
 /// A notification about a message, before it shows: who wrote where, what
-/// Yapfast would title and say, and whether Do Not Disturb holds it back.
+/// Accord would title and say, and whether Do Not Disturb holds it back.
 ///
 /// A plugin answers `changed` with the same notification and its own `title`,
 /// `body`, `show` (`true` shows it through Do Not Disturb, `false` keeps it
@@ -263,11 +263,11 @@ pub struct NotificationPending {
     /// It came in a DM or a group DM.
     #[serde(default)]
     pub direct: bool,
-    /// Do Not Disturb is on, so Yapfast wouldn't show it.
+    /// Do Not Disturb is on, so Accord wouldn't show it.
     #[serde(default)]
     pub dnd: bool,
     /// The account's status on Discord: `online`, `idle`, `dnd` or
-    /// `invisible`; empty when Yapfast doesn't know it.
+    /// `invisible`; empty when Accord doesn't know it.
     #[serde(default)]
     pub status: String,
     /// It was sent @silent: Discord's client tells of it without a sound.
@@ -285,16 +285,16 @@ pub struct NotificationPending {
     /// It shows without its sound; a plugin's answer may turn it either way.
     #[serde(default)]
     pub quiet: bool,
-    /// How loud its sound plays, in percent of how loud Yapfast's settings
+    /// How loud its sound plays, in percent of how loud Accord's settings
     /// would play it, 0 to 100; none is as loud as they say.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub volume: Option<u8>,
-    /// In an answer, buttons the notification shows after Yapfast's own Open,
+    /// In an answer, buttons the notification shows after Accord's own Open,
     /// as `notify.send`'s: at most [`NotifySend::BUTTONS`], their words up to
     /// [`NotifySend::LABEL_CHARS`] characters. A press hands the answering
     /// plugin `clicked { from: "notification", id }`, its gesture, and opens
     /// no room; a click on the notification itself still opens its room, as
-    /// Yapfast's own does. Drawn where the system draws buttons (Linux);
+    /// Accord's own does. Drawn where the system draws buttons (Linux);
     /// Windows' toasts keep Open alone.
     ///
     /// [`NotifySend::BUTTONS`]: crate::call::NotifySend::BUTTONS
@@ -342,7 +342,7 @@ pub struct ToastPending {
     /// A toast's picture, by address; empty for none.
     #[serde(default)]
     pub avatar: String,
-    /// One of Yapfast's icons by name, which leads a toast with no picture.
+    /// One of Accord's icons by name, which leads a toast with no picture.
     #[serde(default)]
     pub icon: String,
     /// The room a click on it opens, and the message there it jumps to; empty
@@ -396,7 +396,7 @@ impl LinkOffer {
     pub const MAX_URI: usize = 2048;
 }
 
-/// The quick switcher's search and what it found, in Yapfast's order.
+/// The quick switcher's search and what it found, in Accord's order.
 ///
 /// A plugin answers with `places` in its own order, and may leave some out;
 /// a place it adds, or one named twice, makes the whole answer ignored.
@@ -468,19 +468,19 @@ pub struct Draft {
     /// boosts no longer cover. Only while a plugin asked the picker to offer
     /// them (`ui.picker_options` `locked_emoji`); each is written in `body`
     /// as Discord's `<:name:id>` (`<a:name:id>` animated) for the plugin to
-    /// replace. Yapfast's, not the plugin's: an answer can't change it.
+    /// replace. Accord's, not the plugin's: an answer can't change it.
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub locked_emoji: Vec<LockedEmoji>,
     /// Of `stickers`, those this account can't send where it is: another
     /// server's without Nitro (or without Use External Stickers there), or
     /// one its server's boosts no longer cover. Only while a plugin asked
-    /// the picker to offer them (`locked_stickers`). Yapfast's: an answer
+    /// the picker to offer them (`locked_stickers`). Accord's: an answer
     /// can't change it.
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub locked_stickers: Vec<LockedSticker>,
     /// With `locked_emoji` or `locked_stickers`: whether links sent where it
     /// goes show their previews (Discord's Embed Links, always in a DM), and
-    /// whether files may go with a message there (Attach Files). Yapfast's:
+    /// whether files may go with a message there (Attach Files). Accord's:
     /// an answer can't change them.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub embed_links: Option<bool>,
@@ -520,7 +520,7 @@ impl Draft {
     /// The most locked emoji or stickers a draft names.
     pub const MAX_LOCKED: usize = 200;
 
-    /// `self`, a plugin's answer to `asked`, with what Yapfast said of the
+    /// `self`, a plugin's answer to `asked`, with what Accord said of the
     /// draft kept as it said it: the locked emoji and stickers, the
     /// permissions, and the stickers, which an answer may leave out but
     /// not add to, nor bring to a draft that had none.

@@ -1,4 +1,4 @@
-//! How long this start of Yapfast took: three moments, each kept once, read by
+//! How long this start of Accord took: three moments, each kept once, read by
 //! the plugins that hold `app.timing` as one `startup_timing` event.
 //!
 //! Nothing here costs more than an `Instant` per moment, and nothing is kept

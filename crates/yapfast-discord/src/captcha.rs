@@ -1,6 +1,6 @@
 //! Discord's captchas, which it asks for before a risky request such as
 //! trading a QR login's ticket: hCaptcha, with a site key and request data
-//! that change each time. Yapfast has no web view, so it serves a page with
+//! that change each time. Accord has no web view, so it serves a page with
 //! the challenge on this machine's loopback address and opens it in the
 //! browser. The page tells hCaptcha it's on discord.com, as hCaptcha's
 //! mobile SDKs name their host, and posts the solution back. The request is
@@ -380,7 +380,7 @@ fn page(captcha: &Captcha, relayed: Option<&str>) -> String {
 <html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width">
-<title>Discord Captcha — Yapfast</title>
+<title>Discord Captcha — Accord</title>
 <style>
   body {{ margin: 0; min-height: 100vh; display: flex; flex-direction: column;
     align-items: center; justify-content: center; gap: 16px;
@@ -400,14 +400,14 @@ fn page(captcha: &Captcha, relayed: Option<&str>) -> String {
     if (rqdata) hcaptcha.setData(id, {{ rqdata }});
   }}
   async function solved(solution) {{
-    note.textContent = "Sending it to Yapfast...";
+    note.textContent = "Sending it to Accord...";
     try {{
       const answer = await fetch(location.pathname, {{ method: "POST", body: solution }});
       note.textContent = answer.ok
-        ? "Done. You can close this page and go back to Yapfast."
-        : "Yapfast didn't take it. Try again in Yapfast.";
+        ? "Done. You can close this page and go back to Accord."
+        : "Accord didn't take it. Try again in Accord.";
     }} catch {{
-      note.textContent = "Yapfast stopped waiting. Try again in Yapfast.";
+      note.textContent = "Accord stopped waiting. Try again in Accord.";
     }}
   }}
 </script>

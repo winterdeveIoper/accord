@@ -110,7 +110,7 @@ pub struct Call {
     /// The large tile over the whole window.
     pub full: bool,
     /// The voice channels whose strip of members under a large tile is
-    /// hidden: kept for each channel while Yapfast runs, through leaving
+    /// hidden: kept for each channel while Accord runs, through leaving
     /// and joining again, as Discord's client keeps it.
     pub members_hidden: HashSet<String>,
     pub hide_own_camera: bool,
@@ -678,7 +678,7 @@ pub fn call_sync(app: &mut App) -> Task<Message> {
         }
         app.call.watched = watching;
     }
-    // Yapfast joins calls muted and hearing; these preferences deafen,
+    // Accord joins calls muted and hearing; these preferences deafen,
     // or turn the microphone on, once connected. Deafened, the microphone
     // waits for the undeafening.
     let ready = voice_ready(voice);
@@ -791,7 +791,7 @@ pub fn talk_key(app: &mut App, key: yapfast_core::push_to_talk::Key) {
     }
 }
 
-/// One of Yapfast's sounds, as loud as Voice's settings say, unless a
+/// One of Accord's sounds, as loud as Voice's settings say, unless a
 /// call is deafened.
 pub(crate) fn play(app: &App, sound: Sound) {
     play_at(app, sound, 1.0);
@@ -806,12 +806,12 @@ pub(crate) fn play_at(app: &App, sound: Sound, share: f32) {
     if voice.active() && voice.deafened && !always {
         return;
     }
-    // Streamer mode's Disable Sounds, as Discord's: none of Yapfast's cues.
+    // Streamer mode's Disable Sounds, as Discord's: none of Accord's cues.
     if crate::privacy::sounds_silenced(app) {
         return;
     }
     // A plugin with `sounds.replace` plays its own for the events it names,
-    // or another of Yapfast's, as loud and on the speakers Yapfast's own
+    // or another of Accord's, as loud and on the speakers Accord's own
     // would be, at the share of that its replacement asks; else the sound
     // plays as Settings → Sounds has it ([`heard`]).
     #[cfg(feature = "plugins")]
@@ -842,11 +842,11 @@ pub(crate) fn play_at(app: &App, sound: Sound, share: f32) {
         .play_sound_at(sound, voice.speaker.as_deref(), share);
 }
 
-/// What plays for one of Yapfast's sounds. A plugin's replacement
+/// What plays for one of Accord's sounds. A plugin's replacement
 /// (`sounds.replace`, its manifest's `sounds`) comes before the person's
 /// Custom sound set (Settings → Sounds): its file plays even where the
 /// person chose a file of their own for that sound. A replacement that names
-/// another of Yapfast's sounds plays that sound as the person set it, their
+/// another of Accord's sounds plays that sound as the person set it, their
 /// own file for it included. With no plugin's, the person's own file plays
 /// while the Custom set has it, else the theme's or the sound set's.
 #[cfg(feature = "plugins")]
@@ -1046,7 +1046,7 @@ pub fn signal_ink(theme: &crate::theme::Theme, quality: voice::Quality) -> iced:
 
 /// The person's Custom sounds (Settings → Sounds) and a plugin's
 /// `sounds.replace` for the same sound: the plugin's file plays over the
-/// person's; a plugin naming another of Yapfast's sounds plays that one as
+/// person's; a plugin naming another of Accord's sounds plays that one as
 /// the person set it; with no plugin's, the person's file plays.
 #[cfg(all(test, feature = "plugins"))]
 mod custom_and_plugin_sounds {

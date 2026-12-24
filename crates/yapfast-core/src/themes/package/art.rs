@@ -135,14 +135,14 @@ closed! {
 }
 
 closed! {
-    /// How a picture mixes with the ground under it. Yapfast mixes it with
+    /// How a picture mixes with the ground under it. Accord mixes it with
     /// the surface's own colour once, as it decodes the picture, so a blend
     /// costs nothing to draw; over a gradient the first stop stands in.
     Blend { Normal = "normal", Multiply = "multiply", Screen = "screen", Overlay = "overlay" }
 }
 
 closed! {
-    /// Textures Yapfast makes itself, tiled, in the layer's colour.
+    /// Textures Accord makes itself, tiled, in the layer's colour.
     Texture { Grain = "grain", Paper = "paper", Kraft = "kraft", Noise = "noise", Halftone = "halftone" }
 }
 

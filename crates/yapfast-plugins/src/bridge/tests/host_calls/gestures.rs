@@ -181,7 +181,7 @@ fn a_clipboard_write_needs_a_click_and_at_most_1_mib() {
     );
 }
 
-/// `ui.open_page` names one of Yapfast's pages, or a Settings section, and
+/// `ui.open_page` names one of Accord's pages, or a Settings section, and
 /// is a navigation: no capability, a click (or `startup.open` at start).
 #[test]
 fn opening_a_page_names_one_yapfast_has() {

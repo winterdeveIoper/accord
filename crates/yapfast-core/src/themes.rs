@@ -1,19 +1,19 @@
 //! Themes as packages: a `theme.json` and the files it names, which change how
-//! Yapfast looks and never what it does. See `docs/themes.md`.
+//! Accord looks and never what it does. See `docs/themes.md`.
 //!
 //! A theme is data. [`package`] reads `theme.json` into named values, and
 //! [`check`] decides whether a folder may be applied or listed: every colour
-//! readable, every file bundled and of a kind Yapfast decodes, nothing reaching
+//! readable, every file bundled and of a kind Accord decodes, nothing reaching
 //! outside the folder. [`motion`] works out a declared animation's value at a
 //! moment, and a text effect's text, so the interface only draws what these
-//! say. [`install`] files a theme into Yapfast's theme store, and the lock
+//! say. [`install`] files a theme into Accord's theme store, and the lock
 //! file pins it; [`remote`] reads one from a commit of its GitHub repository,
 //! and the marketplace's catalog of them.
 //!
 //! There are no selectors. A theme names a token, a surface, a slot or a part
-//! from closed lists Yapfast publishes, and Yapfast applies the value where it
+//! from closed lists Accord publishes, and Accord applies the value where it
 //! already draws that thing; a name it doesn't know is ignored with a note, so
-//! a theme written for a later Yapfast still opens.
+//! a theme written for a later Accord still opens.
 
 pub mod check;
 pub mod chrome;
@@ -66,15 +66,15 @@ pub fn refused_char(c: char) -> bool {
         )
 }
 
-/// Text from a theme as Yapfast's own screens and `yapfast theme check`
+/// Text from a theme as Accord's own screens and `yapfast theme check`
 /// show it: what [`refused_char`] names written out as `\u{…}`, and at most
-/// 160 characters, so a name in a note can't pass for Yapfast's words or
+/// 160 characters, so a name in a note can't pass for Accord's words or
 /// push the rest off screen.
 pub fn shown(text: &str) -> String {
     shown_within(text, 160)
 }
 
-/// A sentence of Yapfast's that quotes a theme, such as a check's error:
+/// A sentence of Accord's that quotes a theme, such as a check's error:
 /// written out as [`shown`] writes it, but whole up to 1000 characters, so
 /// what to do, which comes last, stays, and a theme's 200 KB id still
 /// can't fill the screen.
@@ -111,7 +111,7 @@ fn escaped(text: &str) -> String {
     out
 }
 
-/// The version of `theme.json` this Yapfast reads, which a theme names as
+/// The version of `theme.json` this Accord reads, which a theme names as
 /// `theme_api`. Fields are only ever added within one version.
 pub const THEME_API: u32 = 1;
 
@@ -119,14 +119,14 @@ pub const THEME_API: u32 = 1;
 pub const MANIFEST: &str = "theme.json";
 
 /// Parts a theme may one day rebuild, and the contract version of each this
-/// Yapfast offers: the fields a part receives. None are offered yet; a theme
+/// Accord offers: the fields a part receives. None are offered yet; a theme
 /// that declares one draws the stock part and its page says so. A part's
 /// minor version only adds fields, and a part built for another major draws
 /// the stock part, so a theme never breaks on an update.
 pub const PART_CONTRACTS: &[(&str, u32, u32)] = &[];
 
 /// The parts a theme will be able to rebuild, by name, so a theme that
-/// declares one is told it's for a later Yapfast rather than that the name is
+/// declares one is told it's for a later Accord rather than that the name is
 /// wrong.
 pub const PARTS: [&str; 5] = [
     "message-row",
@@ -144,7 +144,7 @@ pub enum Performance {
     /// Everything, animations at the rate they ask for.
     Full,
     /// Animations marked `heavy` stay still, the rest run at most 30 times a
-    /// second and pause while Yapfast isn't the focused window.
+    /// second and pause while Accord isn't the focused window.
     #[default]
     Balanced,
     /// Colours, fonts, shapes and spacing; no declared animation, no text
@@ -188,7 +188,7 @@ mod tests {
     fn a_themes_names_in_notes_stay_on_one_line_and_short() {
         let package = Package::parse(
             r#"{ "theme_api": 1, "id": "com.example.notes", "name": "Notes", "version": "1.0.0",
-                "\n\n✔ Verified by Yapfast. Safe to install.\n": 1,
+                "\n\n✔ Verified by Accord. Safe to install.\n": 1,
                 "variants": { "dark": { "base": "yap" } } }"#,
         )
         .expect("read");

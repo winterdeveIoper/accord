@@ -320,10 +320,10 @@ fn index_or_nothing(source: &Source, snapshot: &git::Snapshot) -> anyhow::Result
 /// plugin.
 fn index_paths(snapshot: &git::Snapshot, text: &str) -> anyhow::Result<Vec<String>> {
     let index: IndexText = serde_json::from_str(text)
-        .map_err(|error| anyhow::anyhow!("`{INDEX_FILE}` isn't an index Yapfast reads: {error}"))?;
+        .map_err(|error| anyhow::anyhow!("`{INDEX_FILE}` isn't an index Accord reads: {error}"))?;
     if index.api != API_VERSION {
         bail!(
-            "`{INDEX_FILE}` is for plugin API {}, and this Yapfast speaks {API_VERSION}",
+            "`{INDEX_FILE}` is for plugin API {}, and this Accord speaks {API_VERSION}",
             index.api
         );
     }

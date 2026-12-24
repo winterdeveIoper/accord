@@ -44,7 +44,7 @@ pub const NO_PLUGINS_HELP: &str = "--no-plugins starts without the plugin system
 #[cfg(feature = "plugins")]
 static ASKED_OFF: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(false);
 
-/// Takes `--no-plugins` out of the arguments Yapfast was started with, and
+/// Takes `--no-plugins` out of the arguments Accord was started with, and
 /// records it: a flag read before anything else is opened can't be left for the
 /// window to find, since the window isn't there yet.
 ///
@@ -70,7 +70,7 @@ pub fn plugins_allowed() -> bool {
 pub async fn session(arguments: &[String]) -> Result<()> {
     let (command, arguments) = arguments
         .split_first()
-        .context("choose a session command; run yapfast --help")?;
+        .context("choose a session command; run accord --help")?;
     let mut options = BTreeMap::new();
     let mut flags = Vec::new();
     let mut arguments = arguments.iter();
@@ -92,7 +92,7 @@ pub async fn session(arguments: &[String]) -> Result<()> {
                     bail!("invalid or duplicate session option")
                 }
             }
-            _ => bail!("unknown session option; run yapfast --help"),
+            _ => bail!("unknown session option; run accord --help"),
         }
     }
     let root = match options.remove("--data-dir") {
@@ -106,7 +106,7 @@ pub async fn session(arguments: &[String]) -> Result<()> {
                 .context("sign-in needs --homeserver")?;
             let user = options.remove("--user").context("sign-in needs --user")?;
             if !options.is_empty() || flags != ["--password-stdin"] {
-                bail!("sign-in needs --password-stdin; run yapfast --help")
+                bail!("sign-in needs --password-stdin; run accord --help")
             }
             let password = read_secret()?;
             let session = Session::login(root, &homeserver, &user, &password).await?;
@@ -120,7 +120,7 @@ pub async fn session(arguments: &[String]) -> Result<()> {
                 vec![]
             };
             if !options.is_empty() || flags != expected {
-                bail!("invalid options for this session command; run yapfast --help")
+                bail!("invalid options for this session command; run accord --help")
             }
             let session = Session::restore(root).await?;
             match command.as_str() {
@@ -139,7 +139,7 @@ pub async fn session(arguments: &[String]) -> Result<()> {
                 }
             }
         }
-        _ => bail!("unknown session command; run yapfast --help"),
+        _ => bail!("unknown session command; run accord --help"),
     }
 }
 

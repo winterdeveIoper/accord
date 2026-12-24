@@ -1,4 +1,4 @@
-//! A Discord text channel in Yapfast's conversation view. Yapfast keeps the open
+//! A Discord text channel in Accord's conversation view. Accord keeps the open
 //! channel's loaded messages in memory, and those of channels open lately,
 //! so going back to one shows it at once; history loads from Discord and
 //! live changes arrive through the gateway. See docs/discord/README.md.
@@ -39,7 +39,7 @@ use crate::{
 
 mod account;
 mod app_commands;
-mod audit_log;
+pub(crate) mod audit_log;
 mod channels;
 mod commands;
 mod connected_apps;
@@ -47,6 +47,7 @@ mod connected_apps;
 /// `pub(crate)` for `discord.add_emoji` and `discord.add_sticker`: a plugin's
 /// picture takes the reader a person's does.
 pub(crate) mod expressions;
+pub use expressions::emoji_image;
 mod gifs;
 mod interactions;
 mod open_channel;
@@ -220,7 +221,7 @@ pub(crate) struct Chat {
 }
 
 impl Drop for Chat {
-    /// What changed since the last save goes to disk before Yapfast closes.
+    /// What changed since the last save goes to disk before Accord closes.
     fn drop(&mut self) {
         for channel in self
             .channels
@@ -556,9 +557,9 @@ impl Chat {
                 tracing::warn!(error = format!("{error:#}"), "could not play a video");
                 video.loading = false;
                 video.error = Some(if audio {
-                    "Yapfast couldn't play this file.".into()
+                    "Accord couldn't play this file.".into()
                 } else {
-                    "Yapfast couldn't play this video.".into()
+                    "Accord couldn't play this video.".into()
                 });
                 let _ = events.send(Event::Video(Some(video)));
             }
@@ -836,7 +837,7 @@ pub fn plugins_observed(
             plugin_message(discord, channels, events, EventKind::MessageUpdate, message);
         }
         Live::Deleted { channel, id } if wants(EventKind::MessageDelete) => {
-            // The message as it was, when a conversation Yapfast holds had it
+            // The message as it was, when a conversation Accord holds had it
             // loaded: the event comes before the conversation lets it go, so
             // a logger hears what was deleted, not only its id.
             let room = plugin_room(discord, channels, channel);
@@ -966,9 +967,51 @@ fn plugin_room(discord: &Discord, channels: &Channels, channel: &str) -> String 
         .chain(&channels.recent)
         .find(|held| held.channel == channel)
         .map(|held| held.room.clone());
-    if let Some(room) = held {
-        return room;
+    held.unwrap_or_else(|| listed_room(discord, channel))
+}
+
+/// A message's event for plugins, for a client without [`Channels`].
+#[cfg(feature = "plugins")]
+pub fn plugin_event(
+    discord: &Discord,
+    kind: yapfast_plugin_api::event::EventKind,
+    message: &Message,
+) -> yapfast_plugin_api::event::EventEnvelope {
+    use crate::application::plugins::{envelope, message_view};
+    let room = listed_room(discord, &message.channel_id);
+    let (view, own) = message_view(discord, &room, message);
+    let author = Some(view.author.id.clone());
+    let mut payload = serde_json::to_value(&view).unwrap_or_default();
+    if kind == yapfast_plugin_api::event::EventKind::MessageDelete {
+        payload = serde_json::json!({ "id": view.id, "message": payload });
     }
+    let network = yapfast_plugin_api::event::Network::Discord;
+    envelope(kind, network, Some(room), author, own, payload)
+}
+
+/// What a plugin that draws under messages is asked about one, for the same.
+#[cfg(feature = "plugins")]
+pub fn plugin_row(
+    discord: &Discord,
+    message: &Message,
+) -> yapfast_plugin_api::message::DecorateRequest {
+    let room = listed_room(discord, &message.channel_id);
+    let (view, own) = crate::application::plugins::message_view(discord, &room, message);
+    yapfast_plugin_api::message::DecorateRequest {
+        room,
+        message: view.id,
+        author: view.author.id,
+        author_name: view.author.name,
+        body: view.body,
+        body_raw: view.body_raw,
+        own,
+        pinned: message.pinned,
+        ..Default::default()
+    }
+}
+
+#[cfg(feature = "plugins")]
+fn listed_room(discord: &Discord, channel: &str) -> String {
     let snapshot = discord.snapshots().borrow().clone();
     let guild = snapshot.servers.iter().find_map(|marked| {
         let server = &marked.server;

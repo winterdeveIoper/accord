@@ -159,7 +159,7 @@ fn captures_and_encodes_selected_application_audio_on_windows() {
     let directory = tempfile::tempdir().unwrap();
     let (_first, first) = start_tone(directory.path(), 733);
     let (_second, second) = start_tone(directory.path(), 1511);
-    // All-app capture excludes Yapfast's entire process tree. Put the
+    // All-app capture excludes Accord's entire process tree. Put the
     // capturer in a differently named sibling of the tone processes so its
     // own-process exclusion doesn't intentionally exclude both test tones.
     let capturer = directory.path().join("audio-window-capture.exe");

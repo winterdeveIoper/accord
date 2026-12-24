@@ -1,5 +1,5 @@
 //! The places a plugin puts something in the window: a notice and a toast
-//! over the conversation, as Yapfast's own notices, a dialog over everything, buttons beside
+//! over the conversation, as Accord's own notices, a dialog over everything, buttons beside
 //! the composer, on a message's hover bar, in the voice panel and in a call,
 //! rows in a message's and a person's menu, a section on a person's profile,
 //! a tab in the emoji picker, and badges on a person.
@@ -114,7 +114,7 @@ impl Kept {
                 continue;
             };
             let at = plugin_tree::image_key(&plugin.id, src);
-            // A Discord CDN picture is Yapfast's own: the window asks the
+            // A Discord CDN picture is Accord's own: the window asks the
             // core's picture store for it, as it does avatars
             // ([`cdn_pictures`]), and shows it while the store holds it.
             if source.discord_cdn() {
@@ -187,7 +187,7 @@ impl Kept {
             plugin: &plugin.id,
             slot,
             // A button's tooltip names its plugin only with the credits on:
-            // Yapfast's own buttons say what they do and nothing more.
+            // Accord's own buttons say what they do and nothing more.
             owner: if ctx.layout.plugin_credits {
                 &plugin.name
             } else {
@@ -344,7 +344,7 @@ fn web_sources(slots: &Slots) -> impl Iterator<Item = (&PluginName, &str)> {
 
 /// The Discord CDN pictures plugins' cells show (an avatar `people.get`
 /// gave, a server's icon), which the window asks the core's picture store
-/// for with the avatars on screen, through Yapfast's own session.
+/// for with the avatars on screen, through Accord's own session.
 pub fn cdn_pictures(slots: &Slots) -> Vec<String> {
     slots.discord_pictures()
 }
@@ -638,8 +638,8 @@ fn shown<'a>(ctx: Ctx<'a>, slot: Slot) -> Vec<(&'a Drawn, &'a PluginName)> {
         .collect()
 }
 
-/// What plugins say over the conversation, as the strips Yapfast's own
-/// notices are (`banners::strip`): Yapfast's warning about a plugin and
+/// What plugins say over the conversation, as the strips Accord's own
+/// notices are (`banners::strip`): Accord's warning about a plugin and
 /// Discord's limits first, then each plugin's notice (`ui.notice`, about the
 /// open conversation), which stays until it's dismissed or its plugin takes
 /// it back. Their toasts float in a corner instead (`plugin_toasts`).
@@ -740,7 +740,7 @@ fn plugin_strip<'a>(
 }
 
 /// Whether a drawing leads itself rather than taking the notice's mark: it
-/// starts with a mark of its own (a text with one of Yapfast's icons, a
+/// starts with a mark of its own (a text with one of Accord's icons, a
 /// picture, a list row with one), or it is more than one line of words (a
 /// notification with its picture and lines), which the mark would only
 /// stand beside.
@@ -757,7 +757,7 @@ fn leads_itself(tree: &Tree) -> bool {
     }
 }
 
-/// The dialog a plugin asks, drawn as Yapfast's own dialogs are
+/// The dialog a plugin asks, drawn as Accord's own dialogs are
 /// (`theme_art::framed_dialog`): its title on the first line with the close
 /// button beside it, which names the plugin on hover, then the plugin's
 /// drawing, 12 px apart in 20 px of padding, scrolling in the kit's scroller
@@ -901,7 +901,7 @@ pub fn rate_act(app: &mut App, act: RateAct) -> iced::Task<Message> {
     }
 }
 
-/// Yapfast's own warning that a plugin's Discord requests came close to
+/// Accord's own warning that a plugin's Discord requests came close to
 /// Discord's rate limits, reached them or went over: a strip over the
 /// conversation as its other notices are, its mark in the warning tone, with
 /// the plugin's page a click away.
@@ -953,7 +953,7 @@ fn rate_strip<'a>(ctx: Ctx<'a>) -> Option<Element<'a, Message>> {
     ))
 }
 
-/// The buttons plugins add to a row of Yapfast's own (`slot` is one of
+/// The buttons plugins add to a row of Accord's own (`slot` is one of
 /// buttons), drawn as that row's own buttons and as far apart, each saying
 /// in its tooltip what it does and whose it is.
 pub fn buttons<'a>(ctx: Ctx<'a>, slot: Slot, subject: &'a str) -> Option<Element<'a, Message>> {
@@ -1074,7 +1074,7 @@ pub fn hover_bar<'a>(ctx: Ctx<'a>, item: &'a str) -> Option<Element<'a, Message>
 }
 
 /// The rows plugins add to a menu from their `menu.message` or `menu.user`
-/// drawing, as Yapfast's own rows: each button a row with its icon (the
+/// drawing, as Accord's own rows: each button a row with its icon (the
 /// Plugins glyph without one), choosing it what pressing the button would
 /// be, and each toggle a row with a checkbox at its end, choosing it what
 /// flipping the toggle would be, about `subject`.
@@ -1123,10 +1123,10 @@ pub fn menu_rows(
                         .unwrap_or(crate::pictures::Icon::Plugins),
                 ),
                 danger: cell.variant == ui::Variant::Danger,
-                // The first of them under a line, after Yapfast's own.
+                // The first of them under a line, after Accord's own.
                 separated: rows.is_empty(),
                 disabled: false,
-                // Whose row it is, so no plugin's row passes for Yapfast's own.
+                // Whose row it is, so no plugin's row passes for Accord's own.
                 subtitle: Some(plugin.name.clone().into()),
                 check: if toggle {
                     crate::controls::Check::Box(cell.checked)
@@ -1266,7 +1266,7 @@ fn badge_tip(words: &str, plugin: &str) -> String {
     }
 }
 
-/// A plugin's small badge, as one of Yapfast's own after a name
+/// A plugin's small badge, as one of Accord's own after a name
 /// ([`plugin_tree::badge_face`]), with whose it is on hover.
 fn badge_chip<'a>(
     look: crate::look::Look<'a>,
@@ -1825,7 +1825,7 @@ pub fn under_message<'a>(
     any.then(|| container(shown).padding(Padding::ZERO.top(4)).into())
 }
 
-/// A plugin's drawing under a message: its framed rows each Yapfast's embed
+/// A plugin's drawing under a message: its framed rows each Accord's embed
 /// card (`message::card_frame`, the bar in the row's `colour`), the rest
 /// as they are, in order.
 fn decoration_drawing<'a>(
@@ -1888,7 +1888,7 @@ fn reads_as_card(tree: &Tree) -> bool {
 
 /// What the plugin that replaces a built-in part (`ui.parts.replace`) draws in
 /// its place, named in a tooltip, or with `plugin_credits` on and room for
-/// it (`line`), by a small line over it; `None` while it hasn't drawn, and Yapfast's own
+/// it (`line`), by a small line over it; `None` while it hasn't drawn, and Accord's own
 /// part shows.
 pub fn replaced<'a>(
     ctx: Ctx<'a>,
@@ -1921,7 +1921,7 @@ pub fn replaced<'a>(
 
 /// How a plugin's part is credited: one small line, `Translator plugin`, with
 /// the plugin's id in a tooltip. The word "plugin" is what keeps it from
-/// passing for Yapfast's own; the id tells two plugins of one name apart.
+/// passing for Accord's own; the id tells two plugins of one name apart.
 pub fn credit<'a>(theme: &'a Theme, plugin: &PluginName) -> Element<'a, Message> {
     credited(theme, plugin, credit_line(&plugin.name))
 }
@@ -2192,7 +2192,7 @@ fn titled<'a>(tree: &'a Tree, name: &'a str, captions: bool) -> (&'a str, &'a [u
 /// (`account.panel`), the subject the open conversation: each plugin's tree
 /// 12 px in with a line under it, as the players Vencord puts there are
 /// drawn, and its plugin named in a tooltip beside it (to the right, clear
-/// of its own buttons' tooltips), so it never passes for Yapfast's own.
+/// of its own buttons' tooltips), so it never passes for Accord's own.
 pub fn account_panel<'a>(ctx: Ctx<'a>, subject: &'a str) -> Option<Element<'a, Message>> {
     let theme = ctx.look.theme;
     let mut panels = column![].width(Length::Fill);
@@ -2308,7 +2308,7 @@ pub fn agent_strip<'a>(cx: crate::ctx::Ctx<'a>) -> Option<Element<'a, Message>> 
 
 /// The bar at the top of the window while a plugin records the microphone:
 /// a red dot, whose recording it is, how long it has run, and Stop. It is
-/// Yapfast's own, drawn over everything a plugin draws, and no part a plugin
+/// Accord's own, drawn over everything a plugin draws, and no part a plugin
 /// can hide or replace.
 pub fn recording_bar<'a>(cx: crate::ctx::Ctx<'a>) -> Option<Element<'a, Message>> {
     let shown = cx.state.plugin_recording.as_ref()?;
@@ -2647,7 +2647,7 @@ pub fn filter_emoji(
 }
 
 /// The `:` suggestions with what plugins asked: the account's favourites
-/// first, and each plugin's own suggestions for `query` after Yapfast's, as
+/// first, and each plugin's own suggestions for `query` after Accord's, as
 /// (name, what choosing it writes, its line).
 pub fn plugin_suggestions(
     state: &yapfast_core::application::AppState,
@@ -2765,7 +2765,7 @@ pub fn friend_mark<'a>(ctx: Ctx<'a>, person: &str) -> FriendMark<'a> {
 }
 
 /// The friends a list shows, less those plugins hide, in the order plugins
-/// give, the rest after them in Yapfast's.
+/// give, the rest after them in Accord's.
 pub fn order_friends(
     state: &yapfast_core::application::AppState,
     shown: &mut Vec<&yapfast_core::chat::Friend>,

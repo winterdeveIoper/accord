@@ -110,7 +110,7 @@ pub fn rows_here(app: &crate::app::App, target: Target, id: &str) -> Vec<MenuRow
     rows(&overrides, target, &subject, id)
 }
 
-/// Opens a menu of the rows plugins add about `id`, for a target Yapfast has
+/// Opens a menu of the rows plugins add about `id`, for a target Accord has
 /// no menu of its own for (an emoji, a role); nothing when no plugin adds one.
 pub fn open_rows_menu(
     app: &mut crate::app::App,
@@ -163,7 +163,7 @@ pub fn rows(
             act: MenuAct::Plugin(input),
             label: added.label.clone().into(),
             // Without an icon of its own, the Plugins glyph: every row of a
-            // menu has one, as Yapfast's own rows do, so a plugin's stands
+            // menu has one, as Accord's own rows do, so a plugin's stands
             // as tall and starts its words where theirs do.
             icon: Some(
                 added
@@ -174,7 +174,7 @@ pub fn rows(
             danger: false,
             separated: true,
             disabled: false,
-            // Whose row it is, so no plugin's row passes for Yapfast's own.
+            // Whose row it is, so no plugin's row passes for Accord's own.
             subtitle: Some(plugin.name.clone().into()),
             check: Default::default(),
             key: String::new(),
@@ -188,7 +188,7 @@ pub fn rows(
 }
 
 /// Applies the plugins' changes to `target`'s built-in rows: a row hidden,
-/// relabelled (its plugin named under it, so no row passes for Yapfast's own
+/// relabelled (its plugin named under it, so no row passes for Accord's own
 /// words), or moved before or after another. Only the rows in
 /// `ui::EDITABLE_ROWS` are touched: a danger row, a call row or a friend row
 /// has no name here and stays as it is.
@@ -459,7 +459,7 @@ impl Looks {
 }
 
 /// The overrides of the plugins whose looks the person kept on: a plugin's
-/// whose changes to Yapfast's look are off keeps its added rows and buttons,
+/// whose changes to Accord's look are off keeps its added rows and buttons,
 /// and loses its colours, sizes and hidden or moved parts.
 pub fn without_looks(
     manifests: &mut [yapfast_core::plugins::Manifest],
@@ -519,7 +519,7 @@ pub fn hides(overrides: Option<&UiOverrides>, part: ui::Part) -> bool {
 /// (`ui.hide_parts`, `ui.set_colors`) laid over them: a part hidden by
 /// either is hidden, and a colour a manifest sets keeps over a call's. A
 /// plugin that set a colour and declares no `ui` joins the names. A plugin
-/// whose changes to Yapfast's look the person turned off (`looks_off`) asks
+/// whose changes to Accord's look the person turned off (`looks_off`) asks
 /// for nothing here, as its manifest's `ui` is set aside: that switch, and
 /// the plugin's own, always bring the window back.
 pub fn with_asked(

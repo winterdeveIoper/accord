@@ -168,7 +168,7 @@ impl Entry {
 
     fn read(text: &str, file: &str, local_ok: bool) -> anyhow::Result<Entry> {
         let entry: Entry = serde_json::from_str(text)
-            .with_context(|| format!("`{file}` isn't an entry Yapfast reads"))?;
+            .with_context(|| format!("`{file}` isn't an entry Accord reads"))?;
         entry.check(file, local_ok)?;
         Ok(entry)
     }
@@ -177,7 +177,7 @@ impl Entry {
         match self.api {
             Some(api) if api == u64::from(API_VERSION) => {}
             Some(api) => {
-                bail!("`{file}` is for plugin API {api}, and this Yapfast speaks API {API_VERSION}")
+                bail!("`{file}` is for plugin API {api}, and this Accord speaks API {API_VERSION}")
             }
             None => bail!("`{file}` doesn't name its plugin API"),
         }
@@ -197,7 +197,7 @@ impl Entry {
             local_ok && self.repo.starts_with("file://") && self.repo.len() > "file://".len();
         if !fetchable(&self.repo) && !local {
             bail!(
-                "`{}` isn't a repository Yapfast may fetch; use the https:// address",
+                "`{}` isn't a repository Accord may fetch; use the https:// address",
                 self.repo
             );
         }
@@ -284,10 +284,10 @@ pub fn catalog(snapshot: &Snapshot, out: &Scratch) -> anyhow::Result<Catalog> {
     let index =
         String::from_utf8(index).map_err(|_| anyhow::anyhow!("`{INDEX_FILE}` isn't UTF-8 text"))?;
     let listed: Index = serde_json::from_str(&index)
-        .with_context(|| format!("`{INDEX_FILE}` isn't an index Yapfast reads"))?;
+        .with_context(|| format!("`{INDEX_FILE}` isn't an index Accord reads"))?;
     if listed.api != API_VERSION {
         bail!(
-            "`{INDEX_FILE}` is for plugin API {}, and this Yapfast speaks {API_VERSION}",
+            "`{INDEX_FILE}` is for plugin API {}, and this Accord speaks {API_VERSION}",
             listed.api
         );
     }

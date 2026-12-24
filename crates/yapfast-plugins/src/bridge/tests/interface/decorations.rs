@@ -150,7 +150,7 @@ fn a_decoration_that_doesnt_check_out_draws_nothing() {
     );
     assert!(
         notices.try_recv().is_err(),
-        "a tree Yapfast refuses draws nothing at all"
+        "a tree Accord refuses draws nothing at all"
     );
 }
 

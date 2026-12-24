@@ -1,7 +1,7 @@
 //! A Go Live stream's media connection, to the server Discord assigned the
 //! stream: sending this account's stream, or receiving someone else's. It's
 //! a voice connection of its own (`voice_connection.rs`), identifying with
-//! the stream's RTC server and video. Yapfast sends H264 and receives VP8 or
+//! the stream's RTC server and video. Accord sends H264 and receives VP8 or
 //! H264.
 
 use std::{
@@ -112,7 +112,7 @@ pub fn max_bitrate(height: u32) -> u32 {
 /// microphone, as Discord's client marks it.
 const SOUNDSHARE: u8 = 2;
 
-/// The codec every Yapfast sender can stream in, as every other Go Live
+/// The codec every Accord sender can stream in, as every other Go Live
 /// sender known to work does. A GPU that encodes AV1 or H265 offers those
 /// first.
 pub const SEND_CODEC: Codec = Codec::H264;
@@ -136,7 +136,7 @@ pub struct Sound {
 }
 
 /// One Opus frame of a watched stream's sound as it came: its payload, its
-/// place in the sender's numbering, and when it reached Yapfast.
+/// place in the sender's numbering, and when it reached Accord.
 #[derive(Debug)]
 pub struct ReceivedSound {
     pub opus: Vec<u8>,
@@ -689,7 +689,7 @@ async fn send(
         let offers = &offered[withdrawn.len()..];
         let chosen = connection.codec.unwrap_or(offers[0]);
         if !offers.contains(&chosen) {
-            bail!("Discord asked for {chosen:?} video, and Yapfast offered {offers:?}");
+            bail!("Discord asked for {chosen:?} video, and Accord offered {offers:?}");
         }
         *lock(&shared.chosen) = Some(chosen);
         *lock(&shared.link) = Link::Connected;
@@ -863,7 +863,7 @@ async fn send(
                                         shared.keyframe.store(true, Ordering::Relaxed);
                                         *chosen = Some(codec);
                                     } else {
-                                        tracing::warn!(?codec, "Discord asked for a codec Yapfast didn't offer");
+                                        tracing::warn!(?codec, "Discord asked for a codec Accord didn't offer");
                                     }
                                 }
                                 // Tell whoever connected about the video again, in case

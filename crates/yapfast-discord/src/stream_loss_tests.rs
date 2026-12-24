@@ -704,7 +704,7 @@ pub(crate) fn stream_across(
                 let keyframe =
                     sender.take_keyframe_request() || since_keyframe >= u64::from(fps) * 3;
                 // x264 at the target, a keyframe twelve frames' worth, within
-                // the VBV Yapfast gives it (h264.c: the target as the most,
+                // the VBV Accord gives it (h264.c: the target as the most,
                 // half a second's worth as the buffer): a keyframe takes from
                 // the buffer and the frames after it pay it back, down to an
                 // eighth of a frame.
@@ -927,7 +927,7 @@ fn a_stream_fits_a_policed_path() {
 
 /// A measurement, not a check: a stream through a policed path at 1, 2 and 4
 /// Mbit/s, with the viewer's transport-wide feedback and without it, as before
-/// Yapfast sent it. The fake server estimates its leg to the viewer from the
+/// Accord sent it. The fake server estimates its leg to the viewer from the
 /// feedback and sends the streamer a REMB, as an SFU that forwards one layer
 /// can; without feedback it has nothing to estimate from, and the streamer
 /// goes by the viewer's receiver reports alone. Run with `--ignored

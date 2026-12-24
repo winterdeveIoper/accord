@@ -5,7 +5,7 @@ edition = "2024"
 rust-version = "1.100"
 publish = false
 license = "GPL-3.0-or-later"
-description = "Yapfast's window, in iced; see docs/client/README.md"
+description = "Accord's window, in iced; see docs/client/README.md"
 
 [lints]
 workspace = true

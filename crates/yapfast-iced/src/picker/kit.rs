@@ -213,7 +213,7 @@ impl Previews {
     }
 }
 
-/// The tabs over the composer's picker: Yapfast's three, then one for each
+/// The tabs over the composer's picker: Accord's three, then one for each
 /// plugin that draws a `picker.tab`, named by the plugin. `plugin` is the
 /// plugin's tab chosen, when one is.
 pub fn tabs<'a>(
@@ -288,7 +288,7 @@ pub fn tabs<'a>(
     .spacing(8);
     #[cfg(feature = "plugins")]
     for name in crate::plugin_slots::picker_tabs(cx) {
-        // Its name is the tab's, so no plugin's tab passes for Yapfast's.
+        // Its name is the tab's, so no plugin's tab passes for Accord's.
         // Long names end in an ellipsis; the whole name is on hover.
         let label: String = if name.name.chars().count() > 24 {
             let mut cut: String = name.name.chars().take(23).collect();

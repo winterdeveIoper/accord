@@ -301,7 +301,7 @@ impl Bridge {
                 }
             } else {
                 // Nothing is left to run, so the process goes: that is what an idle
-                // Yapfast is. Asking rather than dropping the task lets the helper
+                // Accord is. Asking rather than dropping the task lets the helper
                 // write what the plugin saved on its way out, which the runtime
                 // waits for rather than this thread.
                 self.close_soon();

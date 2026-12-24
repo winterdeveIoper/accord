@@ -596,8 +596,8 @@ msgid "Add:"
 msgstr "Ajouter :"
 
 #: crates/yapfast-iced/src/profile/full.rs
-msgid "Adding more from Yapfast is coming soon."
-msgstr "L'ajout d'autres éléments depuis Yapfast arrive bientôt."
+msgid "Adding more from Accord is coming soon."
+msgstr "L'ajout d'autres éléments depuis Accord arrive bientôt."
 
 #: crates/yapfast-iced/src/header_popovers.rs
 msgid "Adding..."
@@ -636,8 +636,8 @@ msgid "Advanced Permissions"
 msgstr "Permissions avancées"
 
 #: crates/yapfast-iced/src/settings/catalog.rs
-msgid "After 10 minutes without using Yapfast, as in Discord."
-msgstr "Après 10 minutes sans utiliser Yapfast, comme sur Discord."
+msgid "After 10 minutes without using Accord, as in Discord."
+msgstr "Après 10 minutes sans utiliser Accord, comme sur Discord."
 
 #: crates/yapfast-iced/src/channel_settings.rs
 msgid "Age-Restricted Channel"
@@ -1420,8 +1420,8 @@ msgid "Automatically move members to this channel and mute them when they have b
 msgstr "Déplace automatiquement les membres dans ce salon et les met en sourdine lorsqu'ils sont inactifs depuis plus longtemps que le délai d'inactivité. Cela n'affecte pas les navigateurs."
 
 #: crates/yapfast-iced/src/settings/catalog.rs
-msgid "Automatically open Yapfast when your computer starts up"
-msgstr "Ouvrir Yapfast automatiquement au démarrage de l'ordinateur"
+msgid "Automatically open Accord when your computer starts up"
+msgstr "Ouvrir Accord automatiquement au démarrage de l'ordinateur"
 
 #: crates/yapfast-core/src/application/server_settings/audit_log.rs
 msgid "AutoMod Block Message"
@@ -1828,8 +1828,8 @@ msgid "CHANNELS"
 msgstr "SALONS"
 
 #: crates/yapfast-iced/src/settings/catalog.rs
-msgid "Channels you read in Yapfast show as read in the Discord apps too."
-msgstr "Les salons que vous lisez dans Yapfast apparaissent aussi comme lus dans les applications Discord."
+msgid "Channels you read in Accord show as read in the Discord apps too."
+msgstr "Les salons que vous lisez dans Accord apparaissent aussi comme lus dans les applications Discord."
 
 #: crates/yapfast-iced/src/settings/catalog.rs
 msgid "Chat message display"
@@ -2004,8 +2004,8 @@ msgid "Click to see what's new."
 msgstr "Cliquez pour voir les nouveautés."
 
 #: crates/yapfast-iced/src/settings/catalog.rs
-msgid "Clicks, hovers, menus and send. Only while Yapfast is in front, never in Do Not Disturb."
-msgstr "Clics, survols, menus et envoi. Seulement quand Yapfast est au premier plan, jamais en Ne pas déranger."
+msgid "Clicks, hovers, menus and send. Only while Accord is in front, never in Do Not Disturb."
+msgstr "Clics, survols, menus et envoi. Seulement quand Accord est au premier plan, jamais en Ne pas déranger."
 
 #: crates/yapfast-iced/src/bot_modal.rs crates/yapfast-iced/src/forum.rs crates/yapfast-iced/src/header_popovers.rs crates/yapfast-iced/src/image_viewer.rs crates/yapfast-iced/src/link_dialogs.rs crates/yapfast-iced/src/profile/editor/mod.rs crates/yapfast-iced/src/profile/name_style.rs crates/yapfast-iced/src/server_dialogs.rs crates/yapfast-iced/src/sidebar/boosts.rs crates/yapfast-iced/src/thread.rs crates/yapfast-iced-kit/src/dialog.rs
 msgid "Close"
@@ -2044,8 +2044,8 @@ msgid "Close {}"
 msgstr "Fermer {}"
 
 #: crates/yapfast-iced/src/settings/catalog.rs
-msgid "Closing the window keeps Yapfast running in the system tray, with any call."
-msgstr "Fermer la fenêtre garde Yapfast actif dans la zone de notification, appel compris."
+msgid "Closing the window keeps Accord running in the system tray, with any call."
+msgstr "Fermer la fenêtre garde Accord actif dans la zone de notification, appel compris."
 
 #: crates/yapfast-iced/src/unreads.rs
 msgid "Collapse"
@@ -2776,16 +2776,16 @@ msgid "Discord asks for a captcha first. Solve it in your browser."
 msgstr "Discord demande d'abord un captcha. Résolvez-le dans votre navigateur."
 
 #: crates/yapfast-iced/src/mfa.rs
-msgid "Discord asks for a passkey or security key, which Yapfast can't use. Confirm in Discord's app, then try again."
-msgstr "Discord demande une clé d’accès ou une clé de sécurité, que Yapfast ne prend pas en charge. Confirmez la connexion dans l’application Discord, puis réessayez."
+msgid "Discord asks for a passkey or security key, which Accord can't use. Confirm in Discord's app, then try again."
+msgstr "Discord demande une clé d’accès ou une clé de sécurité, que Accord ne prend pas en charge. Confirmez la connexion dans l’application Discord, puis réessayez."
 
 #: crates/yapfast-iced/src/signin.rs
-msgid "Discord doesn't allow apps like Yapfast on personal accounts. Linking puts your account at some risk of being suspended."
-msgstr "Discord interdit l’utilisation d’applications comme Yapfast avec un compte personnel. En associant votre compte, vous risquez sa suspension."
+msgid "Discord doesn't allow apps like Accord on personal accounts. Linking puts your account at some risk of being suspended."
+msgstr "Discord interdit l’utilisation d’applications comme Accord avec un compte personnel. En associant votre compte, vous risquez sa suspension."
 
 #: crates/yapfast-iced/src/composer.rs
-msgid "Discord is disconnected. Yapfast is reconnecting."
-msgstr "Discord est déconnecté. Yapfast se reconnecte."
+msgid "Discord is disconnected. Accord is reconnecting."
+msgstr "Discord est déconnecté. Accord se reconnecte."
 
 #: crates/yapfast-iced/src/mfa.rs
 msgid "Discord is sending a code to your phone."
@@ -2816,8 +2816,8 @@ msgid "Discord voice and its level aren't available on this system yet."
 msgstr "La voix Discord et son niveau ne sont pas encore disponibles sur ce système."
 
 #: crates/yapfast-iced/src/signin.rs
-msgid "Discord wants to check you're a person before it links your account. Yapfast opened the check in your browser; linking finishes once it's solved."
-msgstr "Avant d’associer votre compte, Discord veut vérifier que vous êtes une personne. Yapfast a ouvert la vérification dans votre navigateur. L’association se terminera une fois la vérification réussie."
+msgid "Discord wants to check you're a person before it links your account. Accord opened the check in your browser; linking finishes once it's solved."
+msgstr "Avant d’associer votre compte, Discord veut vérifier que vous êtes une personne. Accord a ouvert la vérification dans votre navigateur. L’association se terminera une fois la vérification réussie."
 
 #: crates/yapfast-iced/src/settings/catalog.rs
 msgid "Discord's own app sends the channel's bitrate, 64 kbps unless the server changes it, and at most 384 kbps on a server with three boosts, which is as far as this goes."
@@ -2916,8 +2916,8 @@ msgid "Drag a handle or use the buttons to change which plugin runs first. Plugi
 msgstr ""
 
 #: crates/yapfast-iced/src/settings/font.rs
-msgid "Draw all of Yapfast in your own font. Code and emoji keep their fonts."
-msgstr "Affichez tout Yapfast dans votre propre police. Le code et les émojis gardent les leurs."
+msgid "Draw all of Accord in your own font. Code and emoji keep their fonts."
+msgstr "Affichez tout Accord dans votre propre police. Le code et les émojis gardent les leurs."
 
 #: crates/yapfast-iced/src/settings/catalog.rs
 msgid "Draw role colour gradients"
@@ -3452,8 +3452,8 @@ msgid "Font smoothing"
 msgstr "Lissage des polices"
 
 #: crates/yapfast-iced/src/settings/font.rs
-msgid "Font smoothing changes when Yapfast restarts. Restarting leaves any call."
-msgstr "Le lissage des polices change au redémarrage de Yapfast. Redémarrer quitte tout appel en cours."
+msgid "Font smoothing changes when Accord restarts. Restarting leaves any call."
+msgstr "Le lissage des polices change au redémarrage de Accord. Redémarrer quitte tout appel en cours."
 
 #: crates/yapfast-iced/src/settings/font.rs
 msgid "Fonts"
@@ -3488,8 +3488,8 @@ msgid "For Discord's messages, pictures, captchas and the connections calls star
 msgstr "Pour les messages, images et captchas de Discord et les connexions qui lancent les appels."
 
 #: crates/yapfast-iced/src/settings/catalog.rs
-msgid "For new messages while Yapfast isn't in front. Clicking one opens the conversation."
-msgstr "Pour les nouveaux messages quand Yapfast n'est pas au premier plan. Un clic ouvre la conversation."
+msgid "For new messages while Accord isn't in front. Clicking one opens the conversation."
+msgstr "Pour les nouveaux messages quand Accord n'est pas au premier plan. Un clic ouvre la conversation."
 
 #: crates/yapfast-iced/src/members.rs
 msgid "for {} d"
@@ -3692,8 +3692,8 @@ msgid "GPU encoding is unavailable for this stream. Using H.264 on the CPU."
 msgstr "L'encodage GPU est indisponible pour ce stream. Utilisation de H.264 sur le processeur."
 
 #: crates/yapfast-iced/src/graphics.rs
-msgid "GPU rendering failed to start, so Yapfast is using software rendering."
-msgstr "Le rendu GPU n'a pas pu démarrer, Yapfast utilise donc le rendu logiciel."
+msgid "GPU rendering failed to start, so Accord is using software rendering."
+msgstr "Le rendu GPU n'a pas pu démarrer, Accord utilise donc le rendu logiciel."
 
 #: crates/yapfast-iced/src/profile/name_style.rs
 msgid "Gradient"
@@ -3728,16 +3728,16 @@ msgid "Happening now"
 msgstr "En ce moment"
 
 #: crates/yapfast-iced/src/settings/catalog.rs
-msgid "Hardware acceleration. Off, Yapfast draws on the processor, which uses about half the memory."
-msgstr "Accélération matérielle. Désactivée, Yapfast dessine avec le processeur, ce qui utilise environ moitié moins de mémoire."
+msgid "Hardware acceleration. Off, Accord draws on the processor, which uses about half the memory."
+msgstr "Accélération matérielle. Désactivée, Accord dessine avec le processeur, ce qui utilise environ moitié moins de mémoire."
 
 #: crates/yapfast-iced/src/looks.rs crates/yapfast-iced/src/profile/name_style.rs
 msgid "Headbang"
 msgstr "Headbang"
 
 #: crates/yapfast-iced/src/settings/theme_page.rs
-msgid "Heavy animations stay still, the rest run at up to 30 frames a second and pause while Yapfast isn't focused."
-msgstr "Les animations lourdes restent figées, les autres tournent jusqu'à 30 images par seconde et se mettent en pause quand Yapfast n'est pas au premier plan."
+msgid "Heavy animations stay still, the rest run at up to 30 frames a second and pause while Accord isn't focused."
+msgstr "Les animations lourdes restent figées, les autres tournent jusqu'à 30 images par seconde et se mettent en pause quand Accord n'est pas au premier plan."
 
 #: crates/yapfast-iced/src/header.rs crates/yapfast-iced/src/window_bar.rs
 msgid "Help"
@@ -3832,8 +3832,8 @@ msgid "How far the mouse wheel or touchpad moves lists and message fields."
 msgstr "La distance parcourue par les listes et champs de message avec la molette ou le pavé tactile."
 
 #: crates/yapfast-iced/src/settings/catalog.rs
-msgid "How letter edges are smoothed. Changes take effect after restarting Yapfast."
-msgstr "La façon de lisser les bords des lettres. Appliqué après redémarrage de Yapfast."
+msgid "How letter edges are smoothed. Changes take effect after restarting Accord."
+msgstr "La façon de lisser les bords des lettres. Appliqué après redémarrage de Accord."
 
 #: crates/yapfast-iced/src/settings/catalog.rs
 msgid "How long your microphone keeps sending after you let go of the key."
@@ -3860,8 +3860,8 @@ msgid "How loud the theme's interface sounds play."
 msgstr "Le volume des sons d'interface du thème."
 
 #: crates/yapfast-iced/src/settings/catalog.rs
-msgid "How much data your voice takes. Yapfast sends 128 kbps unless changed."
-msgstr "La quantité de données de votre voix. Yapfast envoie 128 kbps sauf modification."
+msgid "How much data your voice takes. Accord sends 128 kbps unless changed."
+msgstr "La quantité de données de votre voix. Accord envoie 128 kbps sauf modification."
 
 #: crates/yapfast-iced/src/settings/catalog.rs
 msgid "How much of an installed theme runs: every animation, the light ones, or none."
@@ -3880,8 +3880,8 @@ msgid "How much of your desktop shows through the window's background. Text, men
 msgstr "La part de votre bureau visible à travers le fond de la fenêtre. Le texte, les menus et les fenêtres contextuelles restent opaques. 0 % correspond à la fenêtre opaque."
 
 #: crates/yapfast-iced/src/settings/catalog.rs
-msgid "How much Yapfast writes to its log."
-msgstr "La quantité d'informations que Yapfast écrit dans son journal."
+msgid "How much Accord writes to its log."
+msgstr "La quantité d'informations que Accord écrit dans son journal."
 
 #: crates/yapfast-iced/src/server_settings/ownership.rs
 msgid "I acknowledge that by transferring ownership of this server to {}, it officially belongs to them."
@@ -4120,8 +4120,8 @@ msgid "It holds whatever Performance is set to."
 msgstr "Cela s'applique quel que soit le réglage Performances."
 
 #: crates/yapfast-iced/src/settings/catalog.rs
-msgid "It takes almost no processor time and looks better at low bitrates. Off, or without one, Yapfast encodes on the processor."
-msgstr "Il n'utilise presque pas le processeur et rend mieux à bas débit. Désactivé ou absent, Yapfast encode sur le processeur."
+msgid "It takes almost no processor time and looks better at low bitrates. Off, or without one, Accord encodes on the processor."
+msgstr "Il n'utilise presque pas le processeur et rend mieux à bas débit. Désactivé ou absent, Accord encode sur le processeur."
 
 #: crates/yapfast-iced/src/active_now.rs
 msgid "It's quiet for now..."
@@ -4380,8 +4380,8 @@ msgid "Leaving voice..."
 msgstr "Déconnexion du vocal..."
 
 #: crates/yapfast-iced/src/dialogs.rs
-msgid "Leaving Yapfast"
-msgstr "Quitter Yapfast"
+msgid "Leaving Accord"
+msgstr "Quitter Accord"
 
 #: crates/yapfast-iced/src/settings/pages/connected_apps.rs
 msgid "Less"
@@ -4448,8 +4448,8 @@ msgid "Link again"
 msgstr "Lier à nouveau"
 
 #: crates/yapfast-iced/src/settings/pages/discord.rs
-msgid "Link your Discord account to see its servers and DMs in Yapfast, and join its calls. The login stays on this computer."
-msgstr "Lie ton compte Discord pour voir ses serveurs et ses MP dans Yapfast, et rejoindre ses appels. La connexion reste sur cet ordinateur."
+msgid "Link your Discord account to see its servers and DMs in Accord, and join its calls. The login stays on this computer."
+msgstr "Lie ton compte Discord pour voir ses serveurs et ses MP dans Accord, et rejoindre ses appels. La connexion reste sur cet ordinateur."
 
 #: crates/yapfast-iced/src/accounts.rs crates/yapfast-iced/src/signin.rs
 msgid "Link your Discord account with your phone."
@@ -4932,8 +4932,8 @@ msgid "Messages will not be filtered for sensitive image-based media."
 msgstr "Les messages ne seront pas filtrés pour les contenus d'images sensibles."
 
 #: crates/yapfast-iced/src/settings/catalog.rs
-msgid "Messages, names, channels and what you type use Yapfast's own font in every theme."
-msgstr "Messages, noms, salons et saisie utilisent la police de Yapfast dans tous les thèmes."
+msgid "Messages, names, channels and what you type use Accord's own font in every theme."
+msgstr "Messages, noms, salons et saisie utilisent la police de Accord dans tous les thèmes."
 
 #: crates/yapfast-iced/src/settings/catalog.rs
 msgid "Mic test"
@@ -5152,8 +5152,8 @@ msgid "NAME"
 msgstr "NOM"
 
 #: crates/yapfast-iced/src/settings/pages/games.rs
-msgid "Name a game by its executable, a file name or a full path (Browse finds one), and what to show after Playing. These come before the games Yapfast knows, but a game's Rich Presence comes first."
-msgstr "Nommez un jeu par son exécutable, un nom de fichier ou un chemin complet (Parcourir en trouve un), et ce qu'il faut afficher après Joue à. Ils passent avant les jeux que Yapfast connaît, mais la Rich Presence d'un jeu passe en premier."
+msgid "Name a game by its executable, a file name or a full path (Browse finds one), and what to show after Playing. These come before the games Accord knows, but a game's Rich Presence comes first."
+msgstr "Nommez un jeu par son exécutable, un nom de fichier ou un chemin complet (Parcourir en trouve un), et ce qu'il faut afficher après Joue à. Ils passent avant les jeux que Accord connaît, mais la Rich Presence d'un jeu passe en premier."
 
 #: crates/yapfast-iced/src/profile/editor/styles.rs
 msgid "Nameplate"
@@ -5488,8 +5488,8 @@ msgid "No System Messages"
 msgstr "Aucun message système"
 
 #: crates/yapfast-iced/src/settings/pages/window.rs
-msgid "No system tray is running, so closing the window quits Yapfast."
-msgstr "Aucune zone de notification n'est active, donc fermer la fenêtre quitte Yapfast."
+msgid "No system tray is running, so closing the window quits Accord."
+msgstr "Aucune zone de notification n'est active, donc fermer la fenêtre quitte Accord."
 
 #: crates/yapfast-iced/src/settings/theme_page.rs
 msgid "No themes yet"
@@ -5552,8 +5552,8 @@ msgid "Not sending"
 msgstr "N'envoie pas"
 
 #: crates/yapfast-iced/src/message/mod.rs
-msgid "Not sent yet. Yapfast sends it when the connection returns."
-msgstr "Pas encore envoyé. Yapfast l'envoie quand la connexion revient."
+msgid "Not sent yet. Accord sends it when the connection returns."
+msgstr "Pas encore envoyé. Accord l'envoie quand la connexion revient."
 
 #: crates/yapfast-iced/src/message/mod.rs
 msgid "Not sent."
@@ -5820,8 +5820,8 @@ msgid "Open chat"
 msgstr "Ouvrir le chat"
 
 #: crates/yapfast-iced/src/settings/catalog.rs
-msgid "Open Discord links in Yapfast"
-msgstr "Ouvrir les liens Discord dans Yapfast"
+msgid "Open Discord links in Accord"
+msgstr "Ouvrir les liens Discord dans Accord"
 
 #: crates/yapfast-iced/src/composer.rs
 msgid "Open GIF picker"
@@ -5876,8 +5876,8 @@ msgid "Open Voice"
 msgstr "Ouvrir le vocal"
 
 #: src/tray.rs
-msgid "Open Yapfast"
-msgstr "Ouvrir Yapfast"
+msgid "Open Accord"
+msgstr "Ouvrir Accord"
 
 #: crates/yapfast-iced/src/server_settings/soundboard.rs
 msgid "Optional emoji"
@@ -5892,8 +5892,8 @@ msgid "Other people's profiles"
 msgstr "Profils des autres"
 
 #: crates/yapfast-iced/src/settings/catalog.rs
-msgid "Other sounds are sent when they're 18 dB louder still. The bar is your microphone after noise suppression and at its volume, as Yapfast hears it to decide."
-msgstr "Les autres sons sont envoyés quand ils sont encore 18 dB plus forts. La barre montre votre micro après réduction du bruit et à son volume, tel que Yapfast l'entend pour décider."
+msgid "Other sounds are sent when they're 18 dB louder still. The bar is your microphone after noise suppression and at its volume, as Accord hears it to decide."
+msgstr "Les autres sons sont envoyés quand ils sont encore 18 dB plus forts. La barre montre votre micro après réduction du bruit et à son volume, tel que Accord l'entend pour décider."
 
 #: crates/yapfast-iced/src/settings/catalog.rs
 msgid "Others still show here when they type."
@@ -6014,8 +6014,8 @@ msgstr[0] "Autorisations : {n} autorisation activée"
 msgstr[1] "Autorisations : {n} autorisations activées"
 
 #: crates/yapfast-iced/src/settings/theme_page.rs
-msgid "Pick a colour or a picture and Yapfast works out the rest, keeping text readable. Then shape it: message style, corners, fonts, glass. It's saved with your themes, and Export makes it a package you can share."
-msgstr "Choisissez une couleur ou une image et Yapfast s'occupe du reste, en gardant le texte lisible. Puis façonnez-le : style des messages, coins, polices, verre. Il est enregistré avec vos thèmes, et Exporter en fait un paquet à partager."
+msgid "Pick a colour or a picture and Accord works out the rest, keeping text readable. Then shape it: message style, corners, fonts, glass. It's saved with your themes, and Export makes it a package you can share."
+msgstr "Choisissez une couleur ou une image et Accord s'occupe du reste, en gardant le texte lisible. Puis façonnez-le : style des messages, coins, polices, verre. Il est enregistré avec vos thèmes, et Exporter en fait un paquet à partager."
 
 #: crates/yapfast-iced/src/picker/emoji.rs
 msgid "Pick an emoji for your message."
@@ -6690,8 +6690,8 @@ msgid "RESOLVING INVITE"
 msgstr "VÉRIFICATION DE L'INVITATION"
 
 #: src/tray.rs crates/yapfast-iced/src/settings/font.rs crates/yapfast-iced/src/settings/pages/advanced.rs
-msgid "Restart Yapfast"
-msgstr "Redémarrer Yapfast"
+msgid "Restart Accord"
+msgstr "Redémarrer Accord"
 
 #: src/desktop.rs
 msgid "Restarting…"
@@ -6710,8 +6710,8 @@ msgid "Retry saved session"
 msgstr "Réessayer la session enregistrée"
 
 #: crates/yapfast-iced/src/call/popout.rs
-msgid "Return to Yapfast"
-msgstr "Retourner sur Yapfast"
+msgid "Return to Accord"
+msgstr "Retourner sur Accord"
 
 #: crates/yapfast-iced/src/settings/theme_page.rs
 msgid "Revert"
@@ -7442,8 +7442,8 @@ msgid "Sign in"
 msgstr "Se connecter"
 
 #: crates/yapfast-iced/src/signin.rs
-msgid "Sign in to Yapfast"
-msgstr "Se connecter à Yapfast"
+msgid "Sign in to Accord"
+msgstr "Se connecter à Accord"
 
 #: crates/yapfast-iced/src/signin.rs
 msgid "Sign in with your Matrix password. Single sign-on isn't available yet."
@@ -7454,16 +7454,16 @@ msgid "Sign out"
 msgstr "Se déconnecter"
 
 #: crates/yapfast-iced/src/settings/pages/account.rs
-msgid "Sign out of Yapfast"
-msgstr "Se déconnecter de Yapfast"
+msgid "Sign out of Accord"
+msgstr "Se déconnecter de Accord"
 
 #: crates/yapfast-iced/src/server_settings/people.rs
 msgid "SIGNALS"
 msgstr "SIGNAUX"
 
 #: crates/yapfast-iced/src/settings/pages/discord.rs
-msgid "Signs Yapfast out of Discord on this computer."
-msgstr "Déconnecte Yapfast de Discord sur cet ordinateur."
+msgid "Signs Accord out of Discord on this computer."
+msgstr "Déconnecte Accord de Discord sur cet ordinateur."
 
 #: crates/yapfast-iced/src/onboarding.rs
 msgid "Skip"
@@ -7518,8 +7518,8 @@ msgid "Some networks that block calls let them through after a few small packets
 msgstr "Certains réseaux qui bloquent les appels les laissent passer après quelques petits paquets."
 
 #: crates/yapfast-iced/src/settings/pages/games.rs
-msgid "Some programs Yapfast takes for games aren't. Name one by its executable, a file name or a full path (Browse finds one), or by the name shown after Playing, and it isn't shown as the game you play."
-msgstr "Certains programmes que Yapfast prend pour des jeux n'en sont pas. Indiquez-en un par son exécutable, un nom de fichier ou un chemin complet (Parcourir en trouve un), ou par le nom affiché après Joue à, et il ne sera plus affiché comme votre jeu."
+msgid "Some programs Accord takes for games aren't. Name one by its executable, a file name or a full path (Browse finds one), or by the name shown after Playing, and it isn't shown as the game you play."
+msgstr "Certains programmes que Accord prend pour des jeux n'en sont pas. Indiquez-en un par son exécutable, un nom de fichier ou un chemin complet (Parcourir en trouve un), ou par le nom affiché après Joue à, et il ne sera plus affiché comme votre jeu."
 
 #: crates/yapfast-iced/src/settings/catalog.rs
 msgid "Some routers or internet service providers may misbehave when this is set. Takes effect when you rejoin the call."
@@ -7694,12 +7694,12 @@ msgid "Start watching multiple streams"
 msgstr "Regarder plusieurs streams"
 
 #: crates/yapfast-iced/src/settings/catalog.rs
-msgid "Start Yapfast in the background, out of your way."
-msgstr "Démarrer Yapfast en arrière-plan, sans vous déranger."
+msgid "Start Accord in the background, out of your way."
+msgstr "Démarrer Accord en arrière-plan, sans vous déranger."
 
 #: crates/yapfast-iced/src/settings/catalog.rs
-msgid "Start Yapfast minimized"
-msgstr "Démarrer Yapfast réduit"
+msgid "Start Accord minimized"
+msgstr "Démarrer Accord réduit"
 
 #: crates/yapfast-iced/src/header_popovers.rs
 msgid "Started by "
@@ -7718,8 +7718,8 @@ msgid "Starting the conversation..."
 msgstr "Démarrage de la conversation..."
 
 #: crates/yapfast-iced/src/settings/catalog.rs
-msgid "Starting Yapfast while it runs opens another Yapfast, with its own window and tray icon."
-msgstr "Lancer Yapfast quand il tourne déjà en ouvre un autre, avec sa fenêtre et son icône."
+msgid "Starting Accord while it runs opens another Accord, with its own window and tray icon."
+msgstr "Lancer Accord quand il tourne déjà en ouvre un autre, avec sa fenêtre et son icône."
 
 #: crates/yapfast-iced/src/settings/voice.rs
 msgid "Starting your camera..."
@@ -7846,8 +7846,8 @@ msgid "Such as avatars and profile banners."
 msgstr "Comme les avatars et bannières de profil."
 
 #: crates/yapfast-iced/src/settings/catalog.rs
-msgid "Such as their own noise suppression. Off, Yapfast skips them, as they can muffle your voice on top of Yapfast's. Turn it on if your microphone sounds worse without them, as some laptop microphones can."
-msgstr "Comme leur propre réduction du bruit. Désactivé, Yapfast les ignore car ils peuvent étouffer votre voix. Activez-le si votre micro sonne moins bien sans eux, comme certains micros d'ordinateur portable."
+msgid "Such as their own noise suppression. Off, Accord skips them, as they can muffle your voice on top of Accord's. Turn it on if your microphone sounds worse without them, as some laptop microphones can."
+msgstr "Comme leur propre réduction du bruit. Désactivé, Accord les ignore car ils peuvent étouffer votre voix. Activez-le si votre micro sonne moins bien sans eux, comme certains micros d'ordinateur portable."
 
 #: crates/yapfast-iced/src/place_menus.rs
 msgid "Suppress @everyone and @here"
@@ -8070,8 +8070,8 @@ msgid "The frost's light wash over the blur."
 msgstr "Le voile clair du givre sur le flou."
 
 #: crates/yapfast-iced/src/settings/catalog.rs
-msgid "The instrument Yapfast's sounds play on."
-msgstr "L'instrument qui joue les sons de Yapfast."
+msgid "The instrument Accord's sounds play on."
+msgstr "L'instrument qui joue les sons de Accord."
 
 #: crates/yapfast-iced/src/settings/catalog.rs
 msgid "The keys you hold while you talk."
@@ -8194,8 +8194,8 @@ msgid "The theme's art, colours and layout stay."
 msgstr "Les illustrations, couleurs et la mise en page du thème restent."
 
 #: crates/yapfast-iced/src/settings/catalog.rs
-msgid "The theme's sounds for messages, mentions and calls, in place of Yapfast's."
-msgstr "Les sons du thème pour les messages, mentions et appels, à la place de ceux de Yapfast."
+msgid "The theme's sounds for messages, mentions and calls, in place of Accord's."
+msgstr "Les sons du thème pour les messages, mentions et appels, à la place de ceux de Accord."
 
 #: src/update/install.rs
 msgid "The update stopped partway."
@@ -8242,8 +8242,8 @@ msgid "Themes"
 msgstr "Thèmes"
 
 #: crates/yapfast-iced/src/settings/theme_page.rs
-msgid "Themes restyle Yapfast: its colours, fonts, shapes, art and sounds. A theme is data, never code, and you see what one changes before it's installed."
-msgstr "Les thèmes changent l'apparence de Yapfast : couleurs, polices, formes, images et sons. Un thème est fait de données, jamais de code, et vous voyez ce qu'il change avant de l'installer."
+msgid "Themes restyle Accord: its colours, fonts, shapes, art and sounds. A theme is data, never code, and you see what one changes before it's installed."
+msgstr "Les thèmes changent l'apparence de Accord : couleurs, polices, formes, images et sons. Un thème est fait de données, jamais de code, et vous voyez ce qu'il change avant de l'installer."
 
 #: crates/yapfast-iced/src/settings/theme_page.rs
 msgid "THEMES THAT COULDN'T BE OPENED"
@@ -8286,8 +8286,8 @@ msgid "There's no Windows installer for this version yet."
 msgstr "Il n'y a pas encore d'installateur Windows pour cette version."
 
 #: crates/yapfast-iced/src/forward.rs
-msgid "There's nowhere to forward to yet. Yapfast forwards Matrix messages only into encrypted conversations."
-msgstr "Aucune conversation ne convient pour le moment. Yapfast ne transfère les messages Matrix que vers des conversations chiffrées."
+msgid "There's nowhere to forward to yet. Accord forwards Matrix messages only into encrypted conversations."
+msgstr "Aucune conversation ne convient pour le moment. Accord ne transfère les messages Matrix que vers des conversations chiffrées."
 
 #: crates/yapfast-iced/src/settings/pages/connected_apps.rs
 msgid "These are accounts from other platforms. Connecting them here can unlock new features on Discord, like the ability to share what you're currently listening to, get paid safely and securely, and more."
@@ -8314,8 +8314,8 @@ msgid "They play when pointed at, as in Discord. Off, they hold still."
 msgstr "Elles se lancent au survol, comme dans Discord. Désactivées, elles restent immobiles."
 
 #: crates/yapfast-iced/src/settings/theme_page.rs
-msgid "They stay installed, but Yapfast won't use files it can't check."
-msgstr "Ils restent installés, mais Yapfast n'utilise pas les fichiers qu'il ne peut pas vérifier."
+msgid "They stay installed, but Accord won't use files it can't check."
+msgstr "Ils restent installés, mais Accord n'utilise pas les fichiers qu'il ne peut pas vérifier."
 
 #: crates/yapfast-iced/src/server_dialogs.rs
 msgid "They'll land in {}."
@@ -8334,8 +8334,8 @@ msgid "This channel doesn't have any pinned messages yet."
 msgstr "Ce salon n'a pas encore de message épinglé."
 
 #: crates/yapfast-iced/src/call/stage/mod.rs
-msgid "This channel is unencrypted. Yapfast only joins encrypted voice channels."
-msgstr "Ce salon n'est pas chiffré. Yapfast ne rejoint que les salons vocaux chiffrés."
+msgid "This channel is unencrypted. Accord only joins encrypted voice channels."
+msgstr "Ce salon n'est pas chiffré. Accord ne rejoint que les salons vocaux chiffrés."
 
 #: crates/yapfast-iced/src/header_popovers.rs
 msgid "This conversation doesn't have any pinned messages yet."
@@ -8350,8 +8350,8 @@ msgid "This device"
 msgstr "Cet appareil"
 
 #: crates/yapfast-iced/src/bot_modal.rs
-msgid "This form has a part Yapfast can't fill yet. Use it in Discord."
-msgstr "Ce formulaire comporte une partie que Yapfast ne sait pas encore remplir. Utilisez-le dans Discord."
+msgid "This form has a part Accord can't fill yet. Use it in Discord."
+msgstr "Ce formulaire comporte une partie que Accord ne sait pas encore remplir. Utilisez-le dans Discord."
 
 #: crates/yapfast-iced/src/header_popovers.rs
 msgid "This group has no room for more."
@@ -9102,8 +9102,8 @@ msgid "Use your existing Matrix account."
 msgstr "Utilisez votre compte Matrix existant."
 
 #: crates/yapfast-iced/src/signin.rs
-msgid "Use your Matrix recovery key, or verify Yapfast in another client and check again."
-msgstr "Utilisez votre clé de récupération Matrix ou vérifiez Yapfast dans un autre client, puis vérifiez à nouveau son état."
+msgid "Use your Matrix recovery key, or verify Accord in another client and check again."
+msgstr "Utilisez votre clé de récupération Matrix ou vérifiez Accord dans un autre client, puis vérifiez à nouveau son état."
 
 #: crates/yapfast-iced/src/mfa.rs
 msgid "Use your password"
@@ -9474,8 +9474,8 @@ msgid "Which helps when you write apps that use the Discord API."
 msgstr "Utile si vous écrivez des applications qui utilisent l'API Discord."
 
 #: crates/yapfast-iced/src/settings/pages/accessibility.rs
-msgid "While Yapfast is focused"
-msgstr "Quand Yapfast est au premier plan"
+msgid "While Accord is focused"
+msgstr "Quand Accord est au premier plan"
 
 #: crates/yapfast-iced/src/settings/catalog.rs
 msgid "Whispers and shouts still come through as they are."
@@ -9498,8 +9498,8 @@ msgid "With a message's menu open, 1 to 4 add the four reactions at its top."
 msgstr "Avec le menu d'un message ouvert, 1 à 4 ajoutent les quatre réactions du haut."
 
 #: crates/yapfast-iced/src/settings/catalog.rs
-msgid "With a notification, until you come back to Yapfast."
-msgstr "Avec une notification, jusqu'à votre retour sur Yapfast."
+msgid "With a notification, until you come back to Accord."
+msgstr "Avec une notification, jusqu'à votre retour sur Accord."
 
 #: crates/yapfast-iced/src/active_now.rs
 msgid "with {}"
@@ -9518,112 +9518,112 @@ msgid "Write your answer..."
 msgstr "Écrivez votre réponse..."
 
 #: crates/yapfast-iced/src/bot_modal.rs
-msgid "Yapfast can't fill this part yet."
-msgstr "Yapfast ne peut pas encore remplir cette partie."
+msgid "Accord can't fill this part yet."
+msgstr "Accord ne peut pas encore remplir cette partie."
 
 #: crates/yapfast-iced/src/settings/voice.rs
-msgid "Yapfast can't play your voice back."
-msgstr "Yapfast ne peut pas lire votre voix."
+msgid "Accord can't play your voice back."
+msgstr "Accord ne peut pas lire votre voix."
 
 #: crates/yapfast-iced/src/settings/voice.rs
-msgid "Yapfast can't read this microphone."
-msgstr "Yapfast ne peut pas lire ce microphone."
+msgid "Accord can't read this microphone."
+msgstr "Accord ne peut pas lire ce microphone."
 
 #: crates/yapfast-iced/src/call/popups/device.rs crates/yapfast-iced/src/settings/voice.rs
-msgid "Yapfast can't read this microphone. Check that it's connected, or choose another."
-msgstr "Yapfast ne peut pas lire ce micro. Vérifiez qu'il est branché, ou choisissez-en un autre."
+msgid "Accord can't read this microphone. Check that it's connected, or choose another."
+msgstr "Accord ne peut pas lire ce micro. Vérifiez qu'il est branché, ou choisissez-en un autre."
 
 #: crates/yapfast-iced/src/components.rs
-msgid "Yapfast can't show this part of the message yet."
-msgstr "Yapfast ne peut pas encore afficher cette partie du message."
+msgid "Accord can't show this part of the message yet."
+msgstr "Accord ne peut pas encore afficher cette partie du message."
 
 #: src/keybinds.rs
-msgid "Yapfast can't watch keys in other apps on this system yet"
-msgstr "Yapfast ne peut pas encore surveiller les touches dans les autres applications sur ce système"
+msgid "Accord can't watch keys in other apps on this system yet"
+msgstr "Accord ne peut pas encore surveiller les touches dans les autres applications sur ce système"
 
 #: src/update/install.rs
-msgid "Yapfast can't write to its own folder."
-msgstr "Yapfast ne peut pas écrire dans son propre dossier."
+msgid "Accord can't write to its own folder."
+msgstr "Accord ne peut pas écrire dans son propre dossier."
 
 #: src/update/install.rs
-msgid "Yapfast can't write to the AppImage's folder."
-msgstr "Yapfast ne peut pas écrire dans le dossier de l'AppImage."
+msgid "Accord can't write to the AppImage's folder."
+msgstr "Accord ne peut pas écrire dans le dossier de l'AppImage."
 
 #: src/keybinds.rs
-msgid "Yapfast couldn't watch keys in other apps"
-msgstr "Yapfast n'a pas pu surveiller les touches dans les autres applications"
+msgid "Accord couldn't watch keys in other apps"
+msgstr "Accord n'a pas pu surveiller les touches dans les autres applications"
 
 #: crates/yapfast-iced/src/settings/pages/window.rs
-msgid "Yapfast doesn't open when your computer starts."
-msgstr "Yapfast ne s'ouvre pas au démarrage de l'ordinateur."
+msgid "Accord doesn't open when your computer starts."
+msgstr "Accord ne s'ouvre pas au démarrage de l'ordinateur."
 
 #: crates/yapfast-iced/src/signin.rs
-msgid "Yapfast forgot this login locally without asking Discord to sign out the original app."
-msgstr "Yapfast a supprimé ces identifiants de cet appareil sans demander à Discord de vous déconnecter de l’application d’origine."
+msgid "Accord forgot this login locally without asking Discord to sign out the original app."
+msgstr "Accord a supprimé ces identifiants de cet appareil sans demander à Discord de vous déconnecter de l’application d’origine."
 
 #: src/update/install.rs
-msgid "Yapfast has no folder."
-msgstr "Yapfast n'a pas de dossier."
+msgid "Accord has no folder."
+msgstr "Accord n'a pas de dossier."
 
 #: crates/yapfast-iced/src/info_cards.rs
-msgid "Yapfast hasn't seen anyone with this role yet."
-msgstr "Yapfast n'a encore vu personne avec ce rôle."
+msgid "Accord hasn't seen anyone with this role yet."
+msgstr "Accord n'a encore vu personne avec ce rôle."
 
 #: crates/yapfast-iced/src/settings/pages/account.rs
-msgid "Yapfast is offline"
-msgstr "Yapfast est hors ligne"
+msgid "Accord is offline"
+msgstr "Accord est hors ligne"
 
 #: crates/yapfast-iced/src/settings/voice.rs
-msgid "Yapfast isn't detecting any input from your mic."
-msgstr "Yapfast ne détecte aucune entrée de votre micro."
+msgid "Accord isn't detecting any input from your mic."
+msgstr "Accord ne détecte aucune entrée de votre micro."
 
 #: crates/yapfast-iced/src/signin.rs
-msgid "Yapfast keeps your login in the system keyring, and none is running. It can keep it in a file that only your user can read instead."
-msgstr "Yapfast conserve ta connexion dans le trousseau du système, mais aucun n’est actif. Il peut à la place la garder dans un fichier que seul ton utilisateur peut lire."
+msgid "Accord keeps your login in the system keyring, and none is running. It can keep it in a file that only your user can read instead."
+msgstr "Accord conserve ta connexion dans le trousseau du système, mais aucun n’est actif. Il peut à la place la garder dans un fichier que seul ton utilisateur peut lire."
 
 #: crates/yapfast-iced/src/settings/catalog.rs
-msgid "Yapfast looks for games among the programs running, and on Linux takes the Rich Presence games send."
-msgstr "Yapfast cherche les jeux parmi les programmes ouverts et, sous Linux, reçoit la Rich Presence qu'ils envoient."
+msgid "Accord looks for games among the programs running, and on Linux takes the Rich Presence games send."
+msgstr "Accord cherche les jeux parmi les programmes ouverts et, sous Linux, reçoit la Rich Presence qu'ils envoient."
 
 #: src/keybinds.rs
-msgid "Yapfast lost the X server's keys"
-msgstr "Yapfast a perdu les touches du serveur X"
+msgid "Accord lost the X server's keys"
+msgstr "Accord a perdu les touches du serveur X"
 
 #: crates/yapfast-iced/src/settings/voice.rs
-msgid "Yapfast sends your microphone only while you hold a key."
-msgstr "Yapfast n'envoie votre micro que tant que vous maintenez une touche."
+msgid "Accord sends your microphone only while you hold a key."
+msgstr "Accord n'envoie votre micro que tant que vous maintenez une touche."
 
 #: crates/yapfast-iced/src/settings/voice.rs
-msgid "Yapfast sends your voice when it hears you speak."
-msgstr "Yapfast envoie votre voix quand il vous entend parler."
+msgid "Accord sends your voice when it hears you speak."
+msgstr "Accord envoie votre voix quand il vous entend parler."
 
 #: crates/yapfast-iced/src/settings/catalog.rs
-msgid "Yapfast sends your voice when it's louder than the handle."
-msgstr "Yapfast envoie votre voix quand elle dépasse le curseur."
+msgid "Accord sends your voice when it's louder than the handle."
+msgstr "Accord envoie votre voix quand elle dépasse le curseur."
 
 #: crates/yapfast-iced/src/settings/pages/advanced.rs
-msgid "Yapfast switches to the GPU when it restarts. Restarting leaves any call."
-msgstr "Yapfast passe au GPU au redémarrage. Le redémarrage quitte tout appel en cours."
+msgid "Accord switches to the GPU when it restarts. Restarting leaves any call."
+msgstr "Accord passe au GPU au redémarrage. Le redémarrage quitte tout appel en cours."
 
 #: crates/yapfast-iced/src/settings/pages/advanced.rs
-msgid "Yapfast switches to the processor when it restarts. Restarting leaves any call."
-msgstr "Yapfast passe au processeur au redémarrage. Le redémarrage quitte tout appel en cours."
+msgid "Accord switches to the processor when it restarts. Restarting leaves any call."
+msgstr "Accord passe au processeur au redémarrage. Le redémarrage quitte tout appel en cours."
 
 #: crates/yapfast-iced/src/settings/appearance.rs
-msgid "Yapfast theme"
-msgstr "Thème Yapfast"
+msgid "Accord theme"
+msgstr "Thème Accord"
 
 #: crates/yapfast-iced/src/updates.rs
-msgid "Yapfast {} is available"
-msgstr "Yapfast {} est disponible"
+msgid "Accord {} is available"
+msgstr "Accord {} est disponible"
 
 #: crates/yapfast-iced/src/settings/updates.rs
-msgid "Yapfast {} is available."
-msgstr "Yapfast {} est disponible."
+msgid "Accord {} is available."
+msgstr "Accord {} est disponible."
 
 #: crates/yapfast-iced/src/settings/catalog.rs
-msgid "Yapfast's voice processing hears one channel, so stereo goes out raw. Others hear stereo in Discord's desktop app and Yapfast. The browser and phones may play it as mono."
-msgstr "Le traitement vocal de Yapfast n'entend qu'un canal, la stéréo part donc brute. Les autres l'entendent en stéréo dans l'application de bureau Discord et Yapfast. Navigateurs et téléphones peuvent la lire en mono."
+msgid "Accord's voice processing hears one channel, so stereo goes out raw. Others hear stereo in Discord's desktop app and Accord. The browser and phones may play it as mono."
+msgstr "Le traitement vocal de Accord n'entend qu'un canal, la stéréo part donc brute. Les autres l'entendent en stéréo dans l'application de bureau Discord et Accord. Navigateurs et téléphones peuvent la lire en mono."
 
 #: crates/yapfast-iced/src/settings/pages/language_time.rs
 msgid "Year-Month-Day"
@@ -9720,8 +9720,8 @@ msgid "You haven't blocked anyone."
 msgstr "Vous n'avez bloqué personne."
 
 #: crates/yapfast-iced/src/settings/updates.rs
-msgid "You installed Yapfast with {}, so update it there."
-msgstr "Vous avez installé Yapfast avec {}, mettez-le donc à jour là-bas."
+msgid "You installed Accord with {}, so update it there."
+msgstr "Vous avez installé Accord avec {}, mettez-le donc à jour là-bas."
 
 #: crates/yapfast-iced/src/settings/pages/sounds.rs
 msgid "You leave the call"
@@ -9836,12 +9836,12 @@ msgid "YOU'VE BEEN INVITED, BUT"
 msgstr "VOUS AVEZ ÉTÉ INVITÉ, MAIS"
 
 #: src/keybinds.rs
-msgid "Your desktop doesn't offer Yapfast global shortcuts"
-msgstr "Votre bureau ne propose pas de raccourcis globaux à Yapfast"
+msgid "Your desktop doesn't offer Accord global shortcuts"
+msgstr "Votre bureau ne propose pas de raccourcis globaux à Accord"
 
 #: crates/yapfast-iced/src/settings/catalog.rs
-msgid "Your desktop draws the window's title bar and buttons. Off, Yapfast draws its own."
-msgstr "Votre bureau dessine la barre de titre et ses boutons. Désactivé, Yapfast dessine les siens."
+msgid "Your desktop draws the window's title bar and buttons. Off, Accord draws its own."
+msgstr "Votre bureau dessine la barre de titre et ses boutons. Désactivé, Accord dessine les siens."
 
 #: crates/yapfast-iced/src/settings/catalog.rs
 msgid "Your Discord account keeps this setting, so it's the same in Discord's apps."
@@ -10250,8 +10250,8 @@ msgid "{} left"
 msgstr "Reste : {}"
 
 #: src/desktop.rs
-msgid "{} MB. Yapfast restarts when it's done."
-msgstr "{} Mo. Yapfast redémarre une fois terminé."
+msgid "{} MB. Accord restarts when it's done."
+msgstr "{} Mo. Accord redémarre une fois terminé."
 
 #: crates/yapfast-iced/src/message/mod.rs
 msgid "{} Member"

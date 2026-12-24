@@ -4,7 +4,7 @@
 //!
 //! The theme is the one `layout.json` names: a built-in id or one of the
 //! person's own (`custom_themes`), Bonfire when it names none, Yap for an
-//! id Yapfast doesn't know. The window-control command `theme ID` chooses
+//! id Accord doesn't know. The window-control command `theme ID` chooses
 //! another and saves it, as Settings → Appearance and Themes do; their iced
 //! views share `settings/appearance.rs`.
 
@@ -579,7 +579,7 @@ const TRIAL_ID: &str = "trial";
 /// The start of a reviewed trial's temporary folder's name.
 const TRIAL_FOLDER: &str = ".yapfast-theme-trial-";
 
-/// Removes trial folders in `temp` older than `age`, left by a Yapfast that
+/// Removes trial folders in `temp` older than `age`, left by a Accord that
 /// stopped during a trial.
 fn sweep_trials(temp: &Path, age: Duration) {
     let Ok(entries) = std::fs::read_dir(temp) else {
@@ -964,7 +964,7 @@ impl Themes {
     /// offered by Back and kept in `layout.json`.
     pub fn at_start(root: &Path, layout: &Layout, window: (u32, u32)) -> Self {
         // A trial lasts 30 seconds; its folder outlives it only when a
-        // Yapfast stopped without cleaning up.
+        // Accord stopped without cleaning up.
         sweep_trials(&std::env::temp_dir(), Duration::from_secs(60 * 60));
         Self::start_with(
             root,
@@ -1420,7 +1420,7 @@ impl Themes {
             })
     }
 
-    /// `id`'s theme, if it's one Yapfast has or the person made.
+    /// `id`'s theme, if it's one Accord has or the person made.
     pub fn find(&self, id: &str) -> Option<Theme> {
         self.package(id)
             .map(|package| package.shown.clone())
@@ -1894,7 +1894,7 @@ impl Themes {
     }
 
     /// Makes the active package's replacements the ones the core plays.
-    /// Built-in and custom colour themes restore Yapfast's own sounds.
+    /// Built-in and custom colour themes restore Accord's own sounds.
     pub fn apply_sounds(&self, id: &str) {
         let installed = self.package(id);
         let sounds = installed.map(|installed| &installed.sounds);

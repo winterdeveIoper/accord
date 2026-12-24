@@ -64,7 +64,7 @@ pub(super) fn parsed<T: serde::de::DeserializeOwned>(call: &HostCall) -> Result<
 pub(super) fn unknown_room(room: &str, what: &str) -> HostReturn {
     HostReturn::Error {
         message: format!(
-            "{what} of {room} isn't open: Yapfast keeps the conversation on screen, \
+            "{what} of {room} isn't open: Accord keeps the conversation on screen, \
              and `rooms.selected` names it"
         ),
     }

@@ -311,7 +311,7 @@ pub async fn login(
             }
             let result = callback_code(&line, &state);
             let page = match &result {
-                Ok(_) => "Signed in. You can close this tab and go back to Yapfast.",
+                Ok(_) => "Signed in. You can close this tab and go back to Accord.",
                 Err(_) => "The sign-in didn't finish. You can close this tab.",
             };
             let _ = stream

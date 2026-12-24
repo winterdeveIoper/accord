@@ -1,10 +1,10 @@
 //! What the application asks of the plugins about the account's own
 //! surfaces: the keybind actions Settings → Keybinds offers, and the sounds a
-//! plugin plays in place of Yapfast's.
+//! plugin plays in place of Accord's.
 
 use super::*;
 
-/// What an enabled plugin plays for one of Yapfast's sound events, and which
+/// What an enabled plugin plays for one of Accord's sound events, and which
 /// plugin it is.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct ReplacedSound {
@@ -20,7 +20,7 @@ pub struct ReplacedSound {
 pub enum Replacement {
     /// A sound file: the plugin's, its asset, or one the person picked.
     File(Arc<[u8]>),
-    /// Another of Yapfast's own sounds, by its event name (one of
+    /// Another of Accord's own sounds, by its event name (one of
     /// [`yapfast_plugin_api::account::SOUND_EVENTS`]); the event's own name
     /// plays it as it is, at the replacement's volume.
     Builtin(&'static str),
@@ -44,7 +44,7 @@ pub struct KeybindAction {
     /// The keys its manifest suggests, as [`yapfast_plugin_api::keys::parse`]
     /// names them; empty for none.
     pub default: Vec<&'static str>,
-    /// Its keys work only in Yapfast's window (`scope: "window"`), and with
+    /// Its keys work only in Accord's window (`scope: "window"`), and with
     /// `when_split` only while a room shows in split view.
     pub window: bool,
     pub when_split: bool,
@@ -288,7 +288,7 @@ impl Shared {
         use yapfast_plugin_api::call::PlaySound;
         let Some(event) = SOUND_EVENTS.iter().find(|event| **event == asked.event) else {
             return Err(format!(
-                "`{}` isn't a sound Yapfast plays; it plays {}",
+                "`{}` isn't a sound Accord plays; it plays {}",
                 asked.event,
                 SOUND_EVENTS.join(", ")
             ));
@@ -300,7 +300,7 @@ impl Shared {
             (None, None, None, None) => Replacement::Builtin(event),
             (None, None, None, Some(name)) => Replacement::Builtin(
                 builtin_sound(&name)
-                    .ok_or_else(|| format!("`{name}` isn't one of the sounds Yapfast plays"))?,
+                    .ok_or_else(|| format!("`{name}` isn't one of the sounds Accord plays"))?,
             ),
             (Some(encoded), None, None, None) => {
                 Replacement::File(super::helpers::brought(&encoded, MAX_PLAYED_SOUND_BYTES)?.into())

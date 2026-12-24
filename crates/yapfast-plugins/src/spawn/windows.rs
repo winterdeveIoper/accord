@@ -1,4 +1,4 @@
-//! The walls Yapfast builds around the helper on Windows, before its first
+//! The walls Accord builds around the helper on Windows, before its first
 //! instruction runs.
 //!
 //! Windows has no Landlock: a process can't confine its own files
@@ -6,13 +6,13 @@
 //! parent chooses at `CreateProcess`:
 //!
 //! * An **AppContainer** token. The helper runs as a SID of its own
-//!   (`Yapfast.PluginHelper`, one profile per Windows user). Such a token
+//!   (`Accord.PluginHelper`, one profile per Windows user). Such a token
 //!   reaches only objects whose ACL names its SID or `ALL APPLICATION
 //!   PACKAGES`: the parent grants the store (read) and the helper's own folder
 //!   (read, execute, so the image and any DLL beside it load) to ALL
 //!   APPLICATION PACKAGES, the container's own sandbox scratch folder (read, write,
 //!   delete) to its package alone, and nothing else ([`Who`] says why). The user's profile, the
-//!   Discord token on disk, the other data of Yapfast's: unreadable. The token
+//!   Discord token on disk, the other data of Accord's: unreadable. The token
 //!   is Low integrity, so the cache is also labelled Low to stay writable. The
 //!   label is put on here, at Medium, before the helper exists
 //!   (`prepare_low_folder`): a Low process can't label anything, and
@@ -22,8 +22,8 @@
 //!   right.
 //!   Network needs a capability (`internetClient` and the like), and the helper
 //!   is given none, which refuses every socket, loopback included.
-//! * A **job object**, with `KILL_ON_JOB_CLOSE` (Yapfast's handle to it is the
-//!   helper's lease: a Yapfast that crashes, or is killed, takes the helper
+//! * A **job object**, with `KILL_ON_JOB_CLOSE` (Accord's handle to it is the
+//!   helper's lease: a Accord that crashes, or is killed, takes the helper
 //!   with it), one active process (no child, however it is started),
 //!   `DIE_ON_UNHANDLED_EXCEPTION` (no Windows Error Reporting dialog holding a
 //!   dead helper open), the eight classic UI restrictions (no clipboard, no windows of
@@ -35,7 +35,7 @@
 //! The process is created suspended, put in the job, then resumed, so the job
 //! holds it from its first instruction. The pipes are made here and handed over
 //! in a `PROC_THREAD_ATTRIBUTE_HANDLE_LIST`, so the helper inherits exactly its
-//! three standard handles and none of Yapfast's other inheritable ones.
+//! three standard handles and none of Accord's other inheritable ones.
 //!
 //! What the helper then does to itself (privileges, mitigation policies) is in
 //! `yapfast-plugin-host`'s `sandbox/windows.rs`, and it reads the job and the
@@ -73,14 +73,14 @@ pub const DETACHED_PROCESS: u32 = 0x0000_0008;
 pub const CREATE_BREAKAWAY_FROM_JOB: u32 = 0x0100_0000;
 
 /// The AppContainer profile's name: one per Windows user, shared by every
-/// Yapfast on it (a preview and the real one grant their own folders to the
+/// Accord on it (a preview and the real one grant their own folders to the
 /// same SID). Letters, digits and dots only, under 64 characters, as the
 /// profile API wants.
-pub const CONTAINER_NAME: &str = "Yapfast.PluginHelper";
+pub const CONTAINER_NAME: &str = "Accord.PluginHelper";
 
 /// What the profile shows in the system's lists.
-pub const CONTAINER_DISPLAY: &str = "Yapfast plugin helper";
-pub const CONTAINER_DESCRIPTION: &str = "The process Yapfast runs plugins in";
+pub const CONTAINER_DISPLAY: &str = "Accord plugin helper";
+pub const CONTAINER_DESCRIPTION: &str = "The process Accord runs plugins in";
 
 /// A command line for `CreateProcessW`, quoted the way Windows' `CommandLineToArgvW`
 /// (and Rust's own argument parser) reads it back: an argument with a space, a
@@ -233,7 +233,7 @@ pub struct Grant {
     pub access: Access,
     /// Whose ACE it is.
     pub who: Who,
-    /// Whether the folder's DACL is replaced by Yapfast's own, protected from
+    /// Whether the folder's DACL is replaced by Accord's own, protected from
     /// what the folders above it hold ([`own_dacl_sddl`]): the person,
     /// SYSTEM and Administrators, and this grant. Otherwise the grant is added
     /// to what the folder has.
@@ -257,7 +257,7 @@ pub struct Grant {
 pub enum Who {
     /// `S-1-15-2-1`, ALL APPLICATION PACKAGES.
     AllPackages,
-    /// The `Yapfast.PluginHelper` profile's SID.
+    /// The `Accord.PluginHelper` profile's SID.
     Package,
 }
 
@@ -297,7 +297,7 @@ impl Access {
 
 /// The folders the AppContainer needs: its own folder to load from, the store
 /// to read, the cache to write. Nothing else in the data directory, so the
-/// grants' settings, the token and the rest of Yapfast's files stay out of
+/// grants' settings, the token and the rest of Accord's files stay out of
 /// reach. `confine.cache` is the container's own cache ([`container_cache`]).
 pub fn grants(program: &Path, confine: &Confine) -> Vec<Grant> {
     let mut grants = Vec::new();
@@ -357,7 +357,7 @@ pub fn container_cache(cache: &Path) -> PathBuf {
     cache.join("appcontainer")
 }
 
-/// Yapfast's own DACL for a folder, protected (`P`: nothing inherited from
+/// Accord's own DACL for a folder, protected (`P`: nothing inherited from
 /// the folders above, whose ACEs this PC can't vouch for: another app's
 /// package SID there denies a Low token), inherited by what it holds: the
 /// person (`user`, a SID string), SYSTEM and Administrators with full
@@ -467,10 +467,10 @@ impl LowFolder {
     pub fn describe(self) -> &'static str {
         match self {
             LowFolder::AlreadyLow => "labelled Low (it already was)",
-            LowFolder::Created => "labelled Low (made with the label by Yapfast)",
-            LowFolder::Labelled => "labelled Low (labelled in place by Yapfast)",
+            LowFolder::Created => "labelled Low (made with the label by Accord)",
+            LowFolder::Labelled => "labelled Low (labelled in place by Accord)",
             LowFolder::Replaced => {
-                "labelled Low (the old cache could not be relabelled, so Yapfast made a new one with the label)"
+                "labelled Low (the old cache could not be relabelled, so Accord made a new one with the label)"
             }
         }
     }
@@ -619,7 +619,7 @@ mod live {
             })?;
             // The desktop walls are worth a warning, not the job: without the
             // job the helper has no memory ceiling and outlives a crashed
-            // Yapfast. The helper reports what the kernel holds either way.
+            // Accord. The helper reports what the kernel holds either way.
             if let Err(error) = job.set_ui(super::UILIMIT_ALL) {
                 tracing::warn!(%error, "the plugin helper's job refused its UI restrictions");
             }
@@ -787,7 +787,7 @@ mod live {
 
         /// Labels the folder Low where the grant says so (first, since a
         /// folder that can't be labelled is made again), then gives it its
-        /// DACL: Yapfast's own with this grant ([`super::own_dacl_sddl`]),
+        /// DACL: Accord's own with this grant ([`super::own_dacl_sddl`]),
         /// or this grant added to what it has, with any ACE an older build
         /// gave the helper's package there taken away (that ACE alone keeps
         /// a Low token out).
@@ -892,7 +892,7 @@ mod live {
         Ok(utf16_z(text.0.cast()))
     }
 
-    /// Gives `path` Yapfast's own protected DACL ([`super::own_dacl_sddl`]),
+    /// Gives `path` Accord's own protected DACL ([`super::own_dacl_sddl`]),
     /// with `extras` granted, unless it has it already. What the folder holds
     /// inherits it, so nothing the folders above hold reaches a file here.
     /// Writing a DACL takes `WRITE_DAC`, which the folder's owner holds.
@@ -948,7 +948,7 @@ mod live {
             || present == 0
         {
             return Err(format!(
-                "Yapfast's DACL for `{}` could not be made",
+                "Accord's DACL for `{}` could not be made",
                 path.display()
             ));
         }
@@ -966,16 +966,16 @@ mod live {
         };
         if written != ERROR_SUCCESS {
             return Err(format!(
-                "`{}` could not be given Yapfast's own DACL (error {written})",
+                "`{}` could not be given Accord's own DACL (error {written})",
                 path.display()
             ));
         }
         Ok(())
     }
 
-    /// The store and the cache as every start needs them, made by Yapfast at
+    /// The store and the cache as every start needs them, made by Accord at
     /// Medium before the self-test: the cache labelled Low
-    /// ([`prepare_low_folder`]), and both with Yapfast's own DACL, the store
+    /// ([`prepare_low_folder`]), and both with Accord's own DACL, the store
     /// also readable by ALL APPLICATION PACKAGES (the AppContainer reads it;
     /// a Low token outside it still can, which one package's ACE would
     /// prevent). The container's cache gets its grant at launch.
@@ -1253,7 +1253,7 @@ mod live {
     /// Makes the folder `path` with the Low label in its security descriptor
     /// (the DACL is inherited as for any folder). A process may give an
     /// object it creates a label up to its own level without `WRITE_OWNER`,
-    /// which is how a Medium Yapfast makes a Low folder anywhere it may make a
+    /// which is how a Medium Accord makes a Low folder anywhere it may make a
     /// folder at all.
     fn create_low_folder(path: &Path) -> std::result::Result<(), String> {
         let descriptor = descriptor(LOW_LABEL_SDDL)?;
@@ -1279,7 +1279,7 @@ mod live {
         if is_low(path) {
             return Ok(());
         }
-        // Made, but without the label: Yapfast owns the new, empty folder,
+        // Made, but without the label: Accord owns the new, empty folder,
         // and an owner may write its DACL whatever it says, so it grants
         // itself WRITE_OWNER there, which is what labelling takes.
         let user = UserSid::current()?;
@@ -1308,7 +1308,7 @@ mod live {
             // success and owned below.
             if unsafe { OpenProcessToken(GetCurrentProcess(), TOKEN_QUERY, &raw mut token) } == 0 {
                 return Err(format!(
-                    "Yapfast's token could not be read ({})",
+                    "Accord's token could not be read ({})",
                     last_error()
                 ));
             }
@@ -1339,7 +1339,7 @@ mod live {
             } == 0
             {
                 return Err(format!(
-                    "Yapfast's user could not be read ({})",
+                    "Accord's user could not be read ({})",
                     last_error()
                 ));
             }
@@ -1354,12 +1354,12 @@ mod live {
 
     /// Makes sure `path`, the helper's sandbox scratch folder, is a folder labelled Low
     /// (inherited by what it holds), so a Low-integrity helper, an
-    /// AppContainer's included, may write it. Run by Yapfast at Medium before
+    /// AppContainer's included, may write it. Run by Accord at Medium before
     /// the helper starts: a Low process can relabel nothing.
     ///
     /// A folder labelled Low already is left alone, so a later start needs no
     /// right beyond reading its security. A missing one is made with the label.
-    /// An existing one is labelled in place where Yapfast holds `WRITE_OWNER`
+    /// An existing one is labelled in place where Accord holds `WRITE_OWNER`
     /// (a profile folder, where the person has Full control); elsewhere (a
     /// folder under `C:\`, where the person has Modify) it is moved aside, a
     /// labelled one is made in its place, and the old one is deleted: it holds
@@ -1525,7 +1525,7 @@ mod live {
                 // SAFETY: a query for the process's own standard handle.
                 let own = unsafe { GetStdHandle(STD_ERROR_HANDLE) };
                 if own.is_null() || own == INVALID_HANDLE_VALUE {
-                    // A windowed Yapfast started from Explorer has none.
+                    // A windowed Accord started from Explorer has none.
                     return null_device();
                 }
                 inheritable_copy(own)
@@ -1618,7 +1618,7 @@ mod live {
         // The strongest start first, then the same with one thing taken off at
         // a time that some Windows refuses: the creation-time mitigation
         // policies (the helper sets what it can on itself afterwards), and
-        // breaking away from the job Yapfast was started in. A container with
+        // breaking away from the job Accord was started in. A container with
         // less is far better than none, and every reason is kept for the
         // sandbox check.
         let mut reasons = Vec::new();
@@ -1812,7 +1812,7 @@ mod live {
         drop(child_stderr);
         // A helper that can't be put in the job still runs, in its container:
         // without the job it has no memory ceiling and doesn't end with
-        // Yapfast by itself (it ends when its pipe does), which the sandbox
+        // Accord by itself (it ends when its pipe does), which the sandbox
         // check says.
         let job = match job.assign(process.as_raw_handle()) {
             Ok(()) => Job(Some(job)),
@@ -1855,18 +1855,15 @@ mod tests {
     #[test]
     fn the_command_line_quotes_what_windows_would_split() {
         assert_eq!(
-            command_line(
-                Path::new(r"C:\Yapfast\yapfast-plugins.exe"),
-                &args(&["run"])
-            ),
-            r"C:\Yapfast\yapfast-plugins.exe run"
+            command_line(Path::new(r"C:\Accord\yapfast-plugins.exe"), &args(&["run"])),
+            r"C:\Accord\yapfast-plugins.exe run"
         );
         assert_eq!(
             command_line(
-                Path::new(r"C:\Program Files\Yapfast\yapfast-plugins.exe"),
+                Path::new(r"C:\Program Files\Accord\yapfast-plugins.exe"),
                 &args(&["--store", r"C:\Users\a b\plugins\store\"])
             ),
-            r#""C:\Program Files\Yapfast\yapfast-plugins.exe" --store "C:\Users\a b\plugins\store\\""#,
+            r#""C:\Program Files\Accord\yapfast-plugins.exe" --store "C:\Users\a b\plugins\store\\""#,
             "a trailing backslash inside quotes is doubled"
         );
         assert_eq!(
@@ -1919,7 +1916,7 @@ mod tests {
             cache: container_cache(&plugins.join("cache")),
             memory_bytes: 1,
         };
-        let install = PathBuf::from("Program Files").join("Yapfast");
+        let install = PathBuf::from("Program Files").join("Accord");
         let list = grants(&install.join("yapfast-plugins.exe"), &confine);
         let paths: Vec<&PathBuf> = list.iter().map(|grant| &grant.path).collect();
         assert_eq!(
@@ -1952,7 +1949,7 @@ mod tests {
         );
         assert_eq!(list[3].access, Access::Read);
         assert_eq!(list[3].who, Who::AllPackages);
-        assert!(list[3].own, "the store's DACL is Yapfast's own");
+        assert!(list[3].own, "the store's DACL is Accord's own");
         assert!(!list[3].label_low, "the store stays Medium: only read");
         assert_eq!(list[4].access, Access::ReadWrite);
         // Writable cache: only this package, never every AppContainer app.

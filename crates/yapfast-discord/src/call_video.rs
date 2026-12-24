@@ -211,7 +211,7 @@ struct Incoming {
     orientation: Orientation,
 }
 
-/// Everyone else's cameras: who films on which SSRC, what Yapfast asked for,
+/// Everyone else's cameras: who films on which SSRC, what Accord asked for,
 /// and the frames on their way.
 pub(crate) struct Receiving {
     /// By video SSRC.

@@ -3,11 +3,11 @@
 //!
 //! The bridge answers a guest's reads through this trait, so it never names the
 //! application's model. The application implements it over whatever it holds —
-//! [`World`](../../yapfast-core/src/plugins/world.rs) is Yapfast's — and pushes
+//! [`World`](../../yapfast-core/src/plugins/world.rs) is Accord's — and pushes
 //! the values it published before the helper is asked anything.
 //!
 //! Every method is a read of what was already published: nothing here waits on
-//! the network, and nothing asks Yapfast to fetch.
+//! the network, and nothing asks Accord to fetch.
 
 use yapfast_plugin_api::call::{AccountView, AppInfo, MemberView};
 use yapfast_plugin_api::event::{MessageView, PersonView, RoomView};
@@ -45,7 +45,7 @@ pub trait World: Send + Sync {
     /// `people.member`: one person as one server sees them.
     fn member(&self, server: &str, id: &str) -> MemberAnswer;
 
-    /// The open conversation's member list, as Yapfast made it; none when no
+    /// The open conversation's member list, as Accord made it; none when no
     /// member list is open.
     fn members(&self) -> Option<Vec<MemberView>> {
         None

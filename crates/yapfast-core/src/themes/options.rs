@@ -62,7 +62,7 @@ pub enum Kind {
         choices: Vec<Choice>,
     },
     /// A number between `min` and `max`, by `step`, written to every path.
-    /// Yapfast's own [`SOUNDS`] has no paths: the app applies it.
+    /// Accord's own [`SOUNDS`] has no paths: the app applies it.
     Slider {
         default: f64,
         min: f64,
@@ -89,10 +89,10 @@ pub struct HueColour {
     pub alpha: f64,
 }
 
-/// The id of the slider Yapfast adds to a theme that ships sounds: how loud
-/// they play, 0 (off) to 100%, beside Yapfast's own volumes.
+/// The id of the slider Accord adds to a theme that ships sounds: how loud
+/// they play, 0 (off) to 100%, beside Accord's own volumes.
 pub const SOUNDS: &str = "theme-sounds";
-/// The id of the choice Yapfast adds to a theme that ships both a dark and
+/// The id of the choice Accord adds to a theme that ships both a dark and
 /// a light variant: follow the system, or pin one.
 pub const MODE: &str = "mode";
 /// What a hue option's slider steps by while `theme check` tries it.
@@ -289,12 +289,12 @@ pub fn oklch(lightness: f64, chroma: f64, hue: f64) -> [u8; 3] {
     })
 }
 
-/// The slider Yapfast adds to a theme with sounds; see [`SOUNDS`].
+/// The slider Accord adds to a theme with sounds; see [`SOUNDS`].
 pub fn sounds_option() -> ThemeOption {
     ThemeOption {
         id: SOUNDS.to_owned(),
         label: "Theme sounds".to_owned(),
-        description: "How loud the theme's own sounds play; all the way down is off. Yapfast's own sounds keep their volume."
+        description: "How loud the theme's own sounds play; all the way down is off. Accord's own sounds keep their volume."
             .to_owned(),
         kind: Kind::Slider {
             default: 100.0,
@@ -307,7 +307,7 @@ pub fn sounds_option() -> ThemeOption {
     }
 }
 
-/// The choice Yapfast adds to a theme with both variants; see [`MODE`].
+/// The choice Accord adds to a theme with both variants; see [`MODE`].
 pub fn mode_option() -> ThemeOption {
     let choice = |value: &str, label: &str| Choice {
         value: value.to_owned(),
@@ -363,7 +363,7 @@ pub fn overrides(options: &[ThemeOption], choices: &Choices) -> Overrides {
 pub fn combinations(options: &[ThemeOption]) -> Vec<(String, Choices)> {
     let mut combinations = vec![(String::new(), Choices::new())];
     for option in options {
-        // An option that changes no field (Yapfast's own) has nothing to try.
+        // An option that changes no field (Accord's own) has nothing to try.
         if option.overrides(&option.default_value()).is_empty()
             && option
                 .alternatives()

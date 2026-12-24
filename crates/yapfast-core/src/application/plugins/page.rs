@@ -1144,7 +1144,7 @@ impl Application {
         match result {
             Ok(registry) => {
                 for refused in &registry.refused {
-                    tracing::warn!(%source, %refused, "the marketplace lists an entry Yapfast refused");
+                    tracing::warn!(%source, %refused, "the marketplace lists an entry Accord refused");
                 }
                 let installed = self.plugins_page().installed;
                 if let Some(warning) = registry.warnings(&installed).into_iter().next() {

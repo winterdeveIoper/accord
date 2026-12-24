@@ -134,7 +134,7 @@ fn pin_pane_needs_ui_modify_and_a_click() {
     );
 }
 
-/// A keybind may work only in Yapfast's window, and only while a room shows
+/// A keybind may work only in Accord's window, and only while a room shows
 /// in split view, so Ctrl+Tab is a safe default; `when` needs the window's
 /// scope, and the lists are closed. The bridge offers which are which.
 #[test]

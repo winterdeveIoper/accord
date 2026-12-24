@@ -10,7 +10,7 @@ use anyhow::{Result, anyhow, bail};
 use super::LONGEST_SECONDS;
 use crate::audio_io::RATE;
 
-const BAD: &str = "this isn't a WAV file Yapfast can read";
+const BAD: &str = "this isn't a WAV file Accord can read";
 
 /// How a sample is stored.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -227,7 +227,7 @@ fn wave(stored: &[u8], coding: Coding, channels: usize, rate: u32) -> Vec<i16> {
             .flat_map(|frame| frame.map(quantise))
             .collect();
     }
-    // Frames between stored ones by a straight line, as Yapfast resamples a
+    // Frames between stored ones by a straight line, as Accord resamples a
     // video's sound: a plugin's sound is short, and the step is small.
     let step = f64::from(rate) / f64::from(RATE);
     let length = ((frames.len() as f64) / step).ceil() as usize;

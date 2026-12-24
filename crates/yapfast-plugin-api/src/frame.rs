@@ -1,4 +1,4 @@
-//! Framing for the pipe between Yapfast and the plugin helper.
+//! Framing for the pipe between Accord and the plugin helper.
 //!
 //! One frame is a fixed header and a payload:
 //!

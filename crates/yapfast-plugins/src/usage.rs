@@ -6,7 +6,7 @@
 //! parent each plugin's totals at most once a second, with one more report
 //! within a second of the last call. What is kept here is those totals and,
 //! for the last ten seconds, what each report added, so the page can say what
-//! a plugin is doing now and not only what it did since Yapfast started.
+//! a plugin is doing now and not only what it did since Accord started.
 //!
 //! Nothing here is per call: one report a second per running plugin, a few
 //! numbers each, and a ring of at most [`RING`] of them.
@@ -30,13 +30,13 @@ pub struct Usage {
     /// difference from: they start again at zero when the helper does.
     told_cpu: Duration,
     told_calls: u64,
-    /// Everything since Yapfast started, across helper restarts.
+    /// Everything since Accord started, across helper restarts.
     pub cpu: Duration,
     pub calls: u64,
     /// What its instances hold in heap memory, as last told; `None` where
     /// the helper can't measure it, or before it said.
     pub memory: Option<u64>,
-    /// The most it held at once since Yapfast started.
+    /// The most it held at once since Accord started.
     pub peak_memory: Option<u64>,
 }
 

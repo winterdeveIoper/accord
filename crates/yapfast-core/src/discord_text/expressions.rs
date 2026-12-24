@@ -33,7 +33,7 @@ const EMOJI_LIMIT: usize = 256 * 1024;
 const STICKER: u32 = 320;
 const STICKER_PREVIEW: u32 = 160;
 const STICKER_LIMIT: usize = 512 * 1024;
-/// The largest file Yapfast reads for a sticker before it shrinks it.
+/// The largest file Accord reads for a sticker before it shrinks it.
 const STICKER_FILE: u64 = 10 * 1024 * 1024;
 /// Discord accepts soundboard audio up to 512 KiB (MP3 or OGG).
 const SOUND_LIMIT: usize = 512 * 1024;
@@ -358,7 +358,7 @@ fn read_sound(path: &Path) -> Result<PickedSound, String> {
         .file_name()
         .map(|name| name.to_string_lossy().into_owned())
         .unwrap_or_default();
-    let unreadable = || format!("Yapfast could not read {name}.");
+    let unreadable = || format!("Accord could not read {name}.");
     let size = std::fs::metadata(path)
         .ok()
         .filter(std::fs::Metadata::is_file)
@@ -467,6 +467,12 @@ pub(crate) fn read_emoji(path: &Path) -> Result<PickedPicture, String> {
     Ok(picked)
 }
 
+/// The picture at `path` as Discord takes a new emoji's, or why it can't.
+pub fn emoji_image(path: &Path) -> Result<String, String> {
+    let image = picture(&Some(read_emoji(path)?));
+    Ok(image.as_str().unwrap_or_default().to_owned())
+}
+
 /// The file at `path` as a new sticker, as Discord's client prepares one:
 /// a GIF or an animated PNG goes as it is; a JPEG, or a PNG over 512 KB,
 /// becomes a PNG within 320 pixels, keeping its shape. Over 512 KB after
@@ -476,7 +482,7 @@ pub(crate) fn read_sticker(path: &Path) -> Result<PickedPicture, String> {
         .file_name()
         .map(|name| name.to_string_lossy().into_owned())
         .unwrap_or_default();
-    let unreadable = || format!("Yapfast could not read {name}.");
+    let unreadable = || format!("Accord could not read {name}.");
     let size = std::fs::metadata(path)
         .ok()
         .filter(std::fs::Metadata::is_file)

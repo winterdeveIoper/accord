@@ -1,7 +1,7 @@
 //! Pictures in the UI's own buffers, and the pictures the client makes.
 //!
 //! The core decodes every picture into the format of the renderer chosen as
-//! Yapfast starts (`renderer::choose`): on the CPU tiny-skia's premultiplied
+//! Accord starts (`renderer::choose`): on the CPU tiny-skia's premultiplied
 //! BGRA ([`install`]), which the patched
 //! renderer copies onto the frame as it is (patch 1 in
 //! `vendor/iced_tiny_skia`), on the GPU the straight RGBA iced_wgpu
@@ -462,7 +462,7 @@ pub use crate::icons::Icon;
 
 /// Whether moving pictures play, as Accessibility's Animate choice (or
 /// reduced motion stilling them) and the window's focus say, and not while
-/// nobody is using Yapfast, whatever Animate says (`crate::away`); while
+/// nobody is using Accord, whatever Animate says (`crate::away`); while
 /// they don't, each shows its first frame and nothing asks for frames.
 pub fn plays(app: &App) -> bool {
     if app.away.inactive {

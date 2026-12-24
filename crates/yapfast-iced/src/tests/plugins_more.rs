@@ -135,7 +135,7 @@ fn a_plugins_suggestions_follow_the_emoji() {
     assert_eq!(
         names.last(),
         Some(&":shrugging-ascii:"),
-        "after Yapfast's own emoji"
+        "after Accord's own emoji"
     );
 }
 

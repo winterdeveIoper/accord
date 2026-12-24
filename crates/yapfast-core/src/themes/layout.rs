@@ -3,7 +3,7 @@
 //!
 //! `layout` moves what the stock window already has: the server rail to the
 //! left, right or top, the member list to either side or away, the composer
-//! above or below the messages, and messages as Yapfast draws them (`flat`),
+//! above or below the messages, and messages as Accord draws them (`flat`),
 //! as a phone's messenger does (`bubbles`), as a terminal's chat log does
 //! (`irc`) or as cards. It also sets the width of every hairline and which
 //! outlines are dashed or dotted, and may cut people's names from a set of
@@ -897,7 +897,7 @@ pub(super) fn read_outlines(
         for (name, value) in object(borders, &here)? {
             let at = format!("{here}.{name}");
             let Some(place) = BorderPlace::named(name) else {
-                notes.push(format!("\"{at}\" isn't an outline Yapfast dashes; ignored"));
+                notes.push(format!("\"{at}\" isn't an outline Accord dashes; ignored"));
                 continue;
             };
             layout

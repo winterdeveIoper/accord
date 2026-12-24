@@ -1,12 +1,12 @@
 [Desktop Entry]
 Type=Application
-Name=Yapfast
+Name=Accord
 GenericName=Chat
 Comment=Chat and voice for Matrix and Discord
-Exec=yapfast --open-link %u
-Icon=io.github.yapfast.Yapfast
+Exec=accord --open-link %u
+Icon=local.accord.Accord
 Terminal=false
 Categories=Network;InstantMessaging;Chat;
-MimeType=x-scheme-handler/yapfast;
+MimeType=x-scheme-handler/accord;
 Keywords=Matrix;Discord;Voice;
-StartupWMClass=io.github.yapfast.Yapfast
+StartupWMClass=local.accord.Accord

@@ -41,14 +41,14 @@ pub enum Slot {
     ProfileSection,
     /// Buttons in the voice panel over the account, while in a call.
     VoicePanel,
-    /// Buttons in a call's own controls, apart from Yapfast's.
+    /// Buttons in a call's own controls, apart from Accord's.
     CallActions,
     /// A tab of its own in the emoji and sticker picker.
     PickerTab,
     /// The plugin's own page under Settings → Plugins.
     SettingsPage,
     /// What a plugin draws in place of the sidebar's banner, which its
-    /// manifest replaces (`ui.parts.replace`). Until it draws, Yapfast's own
+    /// manifest replaces (`ui.parts.replace`). Until it draws, Accord's own
     /// shows.
     SidebarBanner,
     /// In place of the account's name and picture over the voice panel.
@@ -183,7 +183,7 @@ impl Slot {
         }
     }
 
-    /// It draws only a plugin's buttons, in a row (or a menu) of Yapfast's
+    /// It draws only a plugin's buttons, in a row (or a menu) of Accord's
     /// own.
     pub const fn buttons_only(self) -> bool {
         matches!(
@@ -214,7 +214,7 @@ impl Slot {
     }
 
     /// The most buttons one plugin keeps in a slot of buttons: the rest of a
-    /// tree is dropped, so no plugin crowds out Yapfast's own or another's.
+    /// tree is dropped, so no plugin crowds out Accord's own or another's.
     pub const fn buttons_each(self) -> usize {
         match self {
             Self::MenuMessage | Self::MenuUser => 4,
@@ -302,7 +302,7 @@ pub enum Output {
         kind: Option<crate::places::PlaceKind>,
         id: Option<String>,
     },
-    /// What a plugin asks of Yapfast's own surfaces (`prefs.rs`).
+    /// What a plugin asks of Accord's own surfaces (`prefs.rs`).
     Pref {
         plugin: String,
         pref: crate::prefs::Pref,
@@ -338,7 +338,7 @@ pub struct RowMark {
     pub hidden: bool,
     pub buttons: Vec<RowButton>,
     /// Where a DM's row sorts on the DM home, lowest first; DMs no plugin
-    /// orders keep Yapfast's order after them.
+    /// orders keep Accord's order after them.
     pub order: Option<i32>,
     /// The name shown in place of the room's, or a category's.
     pub name: Option<String>,
@@ -541,7 +541,7 @@ pub struct Decoration {
 
 /// What a plugin adds to a message's own text, checked where it arrived: a
 /// line under it, and styles over words it already says. Neither reaches the
-/// author, the time or Yapfast's own badges, and the interface draws both with
+/// author, the time or Accord's own badges, and the interface draws both with
 /// the plugin's name.
 #[derive(Clone, Debug, Default, PartialEq, Eq)]
 pub struct Inline {
@@ -731,7 +731,7 @@ impl Slots {
             for row in &mut tree.rows {
                 row.cells.retain(|cell| {
                     // A menu's rows may be toggles too: a row with a
-                    // checkbox, as Yapfast's own menus have.
+                    // checkbox, as Accord's own menus have.
                     let button = cell.kind == super::ui::Kind::Button
                         || (matches!(slot, Slot::MenuMessage | Slot::MenuUser)
                             && cell.kind == super::ui::Kind::Toggle);
@@ -1597,7 +1597,7 @@ impl Slots {
         self.prefs.take_folder_acts()
     }
 
-    /// How many times what plugins ask of Yapfast's surfaces changed.
+    /// How many times what plugins ask of Accord's surfaces changed.
     pub fn pref_changes(&self) -> u64 {
         self.prefs.changes()
     }
@@ -2249,7 +2249,7 @@ mod tests {
     }
 
     /// A slot shows its first plugins and keeps the rest waiting, so a
-    /// crowd of plugins can't push Yapfast's own controls away.
+    /// crowd of plugins can't push Accord's own controls away.
     #[test]
     fn a_slot_shows_so_many_plugins() {
         let names: Vec<PluginName> = (0..6)

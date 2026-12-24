@@ -1,4 +1,4 @@
-//! Which network a room is on, and what that network lets Yapfast do there.
+//! Which network a room is on, and what that network lets Accord do there.
 //! A room's id names its network: Discord's ids are built in
 //! [`crate::discord`], and every other id is a Matrix room's. Code that has
 //! only an id reads it with [`Network::of`]; a [`crate::chat::ChatRoom`]
@@ -22,7 +22,7 @@ impl Network {
         }
     }
 
-    /// What Yapfast can do in this network's rooms.
+    /// What Accord can do in this network's rooms.
     pub const fn capabilities(self) -> Capabilities {
         match self {
             Self::Matrix => Capabilities {
@@ -49,7 +49,7 @@ impl Network {
     }
 }
 
-/// What a room's network lets Yapfast do there, for the UI to follow rather
+/// What a room's network lets Accord do there, for the UI to follow rather
 /// than asking which network the room is on.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash)]
 pub struct Capabilities {

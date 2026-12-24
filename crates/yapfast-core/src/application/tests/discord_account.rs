@@ -8,7 +8,7 @@ use super::*;
 fn links_discord_by_qr_code_and_unlinks_it() {
     use crate::discord_link::Progress;
     use yapfast_discord::service::{Snapshot, Status};
-    // Signed in to Matrix, Yapfast links Discord from settings and connects it.
+    // Signed in to Matrix, Accord links Discord from settings and connects it.
     let mut app = connected();
     assert!(matches!(
         app.dispatch(Action::LinkDiscord).as_slice(),

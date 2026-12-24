@@ -252,7 +252,7 @@ pub fn app_card<'a>(
             CardRow::Unknown => {
                 let accent = theme.accent;
                 container(
-                    text(tr("Yapfast can't show this part of the message yet."))
+                    text(tr("Accord can't show this part of the message yet."))
                         .size(14)
                         .color(theme.secondary),
                 )

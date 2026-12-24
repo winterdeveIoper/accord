@@ -381,7 +381,7 @@ pub struct Settings {
     pub plugins: pages::PluginPage,
     /// The keybind being recorded, and the keys pressed so far.
     pub record: Option<keybinds::Recording>,
-    /// A plugin keybind's row whose keys were refused, because Yapfast uses
+    /// A plugin keybind's row whose keys were refused, because Accord uses
     /// them already.
     pub keybind_taken: Option<usize>,
     /// Connected Apps' search and the app opened there.
@@ -476,7 +476,7 @@ pub enum Event {
     /// recorded.
     Heard(keybinds::Heard),
     Keybind(keybinds::Event),
-    /// Advanced's Restart Yapfast, after the GPU setting changed.
+    /// Advanced's Restart Accord, after the GPU setting changed.
     Restart,
     /// Tab, Shift+Tab, Enter or Space on Settings → Themes.
     ThemeKey(ThemeKey),
@@ -897,7 +897,7 @@ impl Settings {
 
     /// Reads what the desktop says of starting at sign-in and Discord's
     /// links, for Advanced. A Discord build only offers the links. A startup
-    /// entry that's on says whether Yapfast starts minimized, which is kept
+    /// entry that's on says whether Accord starts minimized, which is kept
     /// for when it's turned on again, after Task Manager or the installer
     /// changed it too.
     fn read_platform_choices(&mut self, cx: &mut Cx<'_>) {

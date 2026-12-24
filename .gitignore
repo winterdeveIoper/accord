@@ -23,3 +23,7 @@ target/
 /experiments/
 /inspirations/
 /result
+
+# Built programs, to hand to someone.
+/Accord for Windows/
+/Accord for Windows.zip

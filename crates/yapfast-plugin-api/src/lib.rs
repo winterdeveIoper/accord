@@ -1,4 +1,4 @@
-//! The wire types shared by Yapfast and its plugin helper.
+//! The wire types shared by Accord and its plugin helper.
 //!
 //! Nothing here runs: this crate is the contract between the parent
 //! (`yapfast-core`) and `yapfast-plugins`, and between a guest and the host

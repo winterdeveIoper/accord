@@ -58,7 +58,7 @@ pub enum Layer {
     Leaving,
     /// The question before removing a message's embeds.
     Suppress,
-    /// The dialogs plugins draw, under every question of Yapfast's own.
+    /// The dialogs plugins draw, under every question of Accord's own.
     PluginDialog,
     Menu,
     CallPopup,

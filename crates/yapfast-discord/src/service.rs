@@ -1,4 +1,4 @@
-//! Yapfast's Discord connection: one gateway session kept open while Yapfast runs.
+//! Accord's Discord connection: one gateway session kept open while Accord runs.
 //! It tracks the account's servers, their channels and who is in voice,
 //! passes on live message events, and hands the voice server details for a
 //! join to the voice worker.
@@ -53,7 +53,7 @@ pub enum Status {
     #[default]
     Connecting,
     Online,
-    /// Disconnected, with a reason a person can act on; Yapfast reconnects.
+    /// Disconnected, with a reason a person can act on; Accord reconnects.
     Offline(String),
     /// Disconnected for good, as reconnecting can't help, with what to do.
     /// `relink`: Discord refused the saved login, so only linking the
@@ -573,7 +573,7 @@ pub enum Live {
     /// sends it, with the interaction's `nonce`.
     InteractionModal(Value),
     /// INTERACTION_IFRAME_MODAL_CREATE: an app answered with a web page to
-    /// show in a window, as Discord sends it. Yapfast doesn't show those.
+    /// show in a window, as Discord sends it. Accord doesn't show those.
     InteractionPage(Value),
     /// INTERACTION_FAILURE, with Discord's `reason_code`; see
     /// [`interactions::failure_reason`].
@@ -691,7 +691,7 @@ pub enum Live {
     },
     /// This account joined voice in `guild`, or with [`PRIVATE`] a DM call,
     /// on another client, such as Discord's app on a phone. That takes over
-    /// from a call Yapfast has, which ends without leaving: leaving would end
+    /// from a call Accord has, which ends without leaving: leaving would end
     /// the other client's call too.
     VoiceElsewhere {
         guild: String,
@@ -922,7 +922,7 @@ enum Request {
     PluginActivity(Option<Arc<Value>>),
     /// What the session asks before it publishes activities, or none.
     PresenceFilter(Option<crate::presence_filter::Filter>),
-    /// Nobody has used Yapfast since then, in Unix milliseconds, or someone
+    /// Nobody has used Accord since then, in Unix milliseconds, or someone
     /// is using it again; and whether it may show idle.
     Inactive(Option<u64>, bool, Option<u64>),
     /// This gateway session's id, from READY.
@@ -1088,7 +1088,7 @@ impl StatusWrites {
 }
 
 /// Discord allows starting 10 new DMs with people in 10 minutes, and treats
-/// many more as spam; Yapfast keeps a margin.
+/// many more as spam; Accord keeps a margin.
 const NEW_DMS: usize = 8;
 const NEW_DM_SPAN: Duration = Duration::from_secs(10 * 60);
 
@@ -1236,7 +1236,7 @@ impl Discord {
             let _ = captcha_live.send(Live::Captcha(page.map(str::to_owned)));
         }));
         let (requests, receiver) = mpsc::unbounded_channel();
-        // The account as last seen shows while Yapfast connects.
+        // The account as last seen shows while Accord connects.
         let key = crate::token::cache_key()
             .inspect_err(|error| tracing::warn!(%error, "Discord's files won't be kept"))
             .ok();
@@ -1471,7 +1471,7 @@ impl Discord {
         });
     }
 
-    /// Marks a channel read in Yapfast, and on Discord too with `sync`.
+    /// Marks a channel read in Accord, and on Discord too with `sync`.
     pub fn mark_read(&self, guild: &str, channel: &str, sync: bool) {
         let _ = self.requests.send(Request::MarkRead {
             guild: guild.into(),
@@ -1480,7 +1480,7 @@ impl Discord {
         });
     }
 
-    /// Marks a channel unread in Yapfast after the message `last`, with
+    /// Marks a channel unread in Accord after the message `last`, with
     /// `mentions` of those after it calling on this account, and on Discord
     /// too with `sync`, as Mark Unread in Discord's client does.
     pub fn mark_unread(&self, channel: &str, last: u64, mentions: u64, sync: bool) {
@@ -1648,7 +1648,7 @@ impl Discord {
         files: Vec<PathBuf>,
     ) -> Result<bool> {
         if files.len() != run.files.len() {
-            bail!("Yapfast lost a file of this command. Choose it again.");
+            bail!("Accord lost a file of this command. Choose it again.");
         }
         let files = run.files.iter().cloned().zip(files).collect();
         self.interact_with_files(&interactions::Interaction::Command(run), files)
@@ -1668,7 +1668,7 @@ impl Discord {
             bail!("Only a form carries files.");
         };
         if files.len() != names.len() {
-            bail!("Yapfast lost a file of this form. Choose it again.");
+            bail!("Accord lost a file of this form. Choose it again.");
         }
         let files = names.iter().cloned().zip(files).collect();
         self.interact_with_files(form, files).await
@@ -1732,7 +1732,7 @@ impl Discord {
         let (reply, answer) = oneshot::channel();
         self.requests
             .send(Request::Session(reply))
-            .map_err(|_| anyhow!("Discord isn't connected. Restart Yapfast and try again."))?;
+            .map_err(|_| anyhow!("Discord isn't connected. Restart Accord and try again."))?;
         answer
             .await
             .ok()
@@ -1937,7 +1937,7 @@ impl Discord {
         let channel = match (in_server, channel) {
             (Some(_), _) => "",
             (None, Some(channel)) => channel,
-            (None, None) => bail!("Yapfast can't tell which DM to search."),
+            (None, None) => bail!("Accord can't tell which DM to search."),
         };
         let params = self.search_query(guild, text).await.params();
         if params.is_empty() {
@@ -2002,9 +2002,9 @@ impl Discord {
         }
     }
 
-    /// Reads a search's text against what Yapfast knows here, as Discord's
+    /// Reads a search's text against what Accord knows here, as Discord's
     /// box checks it: a server's channels and threads by name, and people
-    /// by username, those Yapfast doesn't know looked for among the
+    /// by username, those Accord doesn't know looked for among the
     /// server's members.
     async fn search_query(&self, guild: &str, text: &str) -> search::Query {
         let in_server = server(guild);
@@ -2043,7 +2043,7 @@ impl Discord {
     }
 
     /// The user a search's `from:` or `mentions:` names by username: one
-    /// Yapfast knows, or in a server, a member Discord finds by it.
+    /// Accord knows, or in a server, a member Discord finds by it.
     async fn person_called(&self, guild: &str, who: &search::Who) -> Option<String> {
         let name = match who {
             search::Who::Username(name) | search::Who::Tag(name, _) => name,
@@ -2314,7 +2314,7 @@ impl Discord {
                 .iter()
                 .find(|server| server.id == guild)
                 .and_then(|server| server.channel(forum))
-                .ok_or_else(|| anyhow!("Yapfast doesn't know that forum."))?;
+                .ok_or_else(|| anyhow!("Accord doesn't know that forum."))?;
             match forum.archive_after {
                 0 => DEFAULT_ARCHIVE,
                 minutes => minutes,
@@ -2405,7 +2405,7 @@ impl Discord {
 
     /// A user's profile, in a server or with [`PRIVATE`] outside any. One
     /// fetched in the last few minutes is given again. Otherwise `kept` gets
-    /// the one fetched last, if there's one, even before Yapfast started,
+    /// the one fetched last, if there's one, even before Accord started,
     /// to show while Discord answers.
     pub async fn profile(
         &self,
@@ -3130,7 +3130,7 @@ impl Discord {
         self.ask_members(guild, std::iter::once(user)).await;
         let held = self.roles(guild, user);
         if !held.iter().any(|known| known == role) {
-            bail!("Yapfast doesn't know that member's roles yet. Try again.");
+            bail!("Accord doesn't know that member's roles yet. Try again.");
         }
         let kept: Vec<String> = held.iter().filter(|held| *held != role).cloned().collect();
         self.api.set_member_roles(guild, user, &kept).await?;
@@ -3343,7 +3343,7 @@ impl Discord {
     }
 
     /// Signs this device out, as unlinking does, for a login linked as
-    /// `origin`: ends the session only if it's Yapfast's own, by QR code. A
+    /// `origin`: ends the session only if it's Accord's own, by QR code. A
     /// pasted token's session is the app or browser it came from, which
     /// Discord would sign out too, so it stays. Says whether it ended it.
     pub async fn sign_out(&self, origin: crate::token::Origin) -> Result<bool> {
@@ -3624,7 +3624,7 @@ impl Discord {
         }
     }
 
-    /// Tells the session nobody has used Yapfast since `since`, in Unix
+    /// Tells the session nobody has used Accord since `since`, in Unix
     /// milliseconds, or `None` once someone does. As in the web client, the
     /// session then goes AFK after the account's AFK timeout, so Discord
     /// sends notifications to the phone, and shows idle after 10 minutes
@@ -3671,7 +3671,7 @@ impl Discord {
         self.api.gif_select(id, query).await
     }
 
-    /// Discord's default sticker packs as Yapfast last saw them, to show
+    /// Discord's default sticker packs as Accord last saw them, to show
     /// until [`Self::sticker_packs`] answers.
     pub async fn kept_sticker_packs(&self) -> Option<cache::KeptStickerPacks> {
         tokio::task::spawn_blocking(cache::sticker_packs)
@@ -3717,7 +3717,7 @@ impl Discord {
         Ok(())
     }
 
-    /// The account's favourite GIFs as Yapfast last saw them, to show until
+    /// The account's favourite GIFs as Accord last saw them, to show until
     /// [`Self::favorite_gifs`] answers.
     pub async fn kept_favorite_gifs(&self) -> Option<Vec<crate::gifs::Favorite>> {
         tokio::task::spawn_blocking(cache::favorite_gifs)
@@ -4108,7 +4108,7 @@ impl Discord {
 
     /// What an invite shows before joining by it, by its code; see
     /// [`Api::resolve_invite`]. An invite that isn't to a server, which
-    /// Yapfast doesn't join, is refused.
+    /// Accord doesn't join, is refused.
     pub async fn invite(&self, code: &str, typed: Option<&str>) -> Result<invite::Preview> {
         let invite = self.api.resolve_invite(code, typed).await?;
         invite::Preview::of(&invite).context(invite::NOT_A_SERVER)
@@ -4127,7 +4127,7 @@ impl Discord {
         let (reply, answer) = oneshot::channel();
         self.requests
             .send(Request::Session(reply))
-            .map_err(|_| anyhow!("Discord isn't connected. Restart Yapfast and try again."))?;
+            .map_err(|_| anyhow!("Discord isn't connected. Restart Accord and try again."))?;
         let session = answer
             .await
             .ok()
@@ -4502,7 +4502,7 @@ impl Discord {
     /// channel on screen, or `beside` it: snapshots list it while it's on
     /// screen, as Discord tells a user account only of the threads it
     /// joined. One the server's snapshot or an open list of threads has
-    /// opens from that; Yapfast asks Discord for the rest.
+    /// opens from that; Accord asks Discord for the rest.
     /// `listed` is what [`Self::listed_thread`] gave for it.
     pub async fn open_thread(
         &self,
@@ -4748,13 +4748,13 @@ impl Discord {
     }
 
     /// Learns the names of these members of a server, asking the gateway
-    /// for those Yapfast doesn't know yet.
+    /// for those Accord doesn't know yet.
     pub async fn learn_members(&self, guild: &str, users: &[String]) {
         self.ask_members(guild, users.iter().map(String::as_str))
             .await;
     }
 
-    /// Asks Discord for the server profiles of those of `people` Yapfast
+    /// Asks Discord for the server profiles of those of `people` Accord
     /// doesn't know there, waiting a while for them.
     async fn ask_members<'a>(&self, guild: &str, people: impl Iterator<Item = &'a str>) {
         let unknown: HashSet<String> = {
@@ -4832,7 +4832,7 @@ impl Discord {
                 .iter()
                 .find(|server| server.id == guild)
                 .and_then(|server| server.channel(channel))
-                .ok_or_else(|| anyhow!("Yapfast doesn't know that channel."))?;
+                .ok_or_else(|| anyhow!("Accord doesn't know that channel."))?;
             (parent.announcement, parent.archive_after)
         };
         let kind = match (private, announcement) {
@@ -5088,7 +5088,7 @@ impl Discord {
     }
 
     /// When a member's timeout ends, in Unix milliseconds, if they're timed
-    /// out as far as Yapfast knows; it may have ended already.
+    /// out as far as Accord knows; it may have ended already.
     pub fn timed_out_until(&self, guild: &str, user: &str) -> Option<u64> {
         self.read_names().timed_out_until(guild, user)
     }
@@ -5245,7 +5245,7 @@ impl Discord {
         self.read_names().members_with_role(guild, role)
     }
 
-    /// Discord Markdown for Yapfast, with mentions, custom emoji and times as text.
+    /// Discord Markdown for Accord, with mentions, custom emoji and times as text.
     pub fn render(&self, server: Option<&Server>, content: &str) -> String {
         self.read_names().render(server, content)
     }
@@ -5262,7 +5262,7 @@ impl Discord {
             .unwrap_or_else(|poisoned| poisoned.into_inner())
     }
 
-    /// Asks Discord to join a voice channel, muted like every Yapfast call at
+    /// Asks Discord to join a voice channel, muted like every Accord call at
     /// first, and waits for the voice server it assigns.
     pub async fn join(&self, guild: &str, channel: &str) -> Result<VoiceServer> {
         let (reply, answer) = oneshot::channel();
@@ -5272,7 +5272,7 @@ impl Discord {
                 channel: channel.into(),
                 reply,
             })
-            .map_err(|_| anyhow!("Discord isn't connected. Restart Yapfast and try again."))?;
+            .map_err(|_| anyhow!("Discord isn't connected. Restart Accord and try again."))?;
         answer
             .await
             .map_err(|_| anyhow!("Discord disconnected while joining voice."))?
@@ -5299,7 +5299,7 @@ impl Discord {
 
     /// Shows a note from Clyde in `channel`, as Discord's client's
     /// `sendBotMessage` does: an ephemeral message made here, which Discord
-    /// never hears of. It shows until dismissed or Yapfast closes.
+    /// never hears of. It shows until dismissed or Accord closes.
     pub fn bot_message(&self, channel: &str, content: &str) {
         let data = json!({
             "id": message::nonce(),
@@ -5337,7 +5337,7 @@ impl Discord {
                 channel: channel.into(),
                 reply,
             })
-            .map_err(|_| anyhow!("Discord isn't connected. Restart Yapfast and try again."))?;
+            .map_err(|_| anyhow!("Discord isn't connected. Restart Accord and try again."))?;
         answer
             .await
             .map_err(|_| anyhow!("Discord disconnected while starting the stream."))?
@@ -5351,7 +5351,7 @@ impl Discord {
                 stream_key: stream_key.into(),
                 reply,
             })
-            .map_err(|_| anyhow!("Discord isn't connected. Restart Yapfast and try again."))?;
+            .map_err(|_| anyhow!("Discord isn't connected. Restart Accord and try again."))?;
         answer
             .await
             .map_err(|_| anyhow!("Discord disconnected while opening the stream."))?

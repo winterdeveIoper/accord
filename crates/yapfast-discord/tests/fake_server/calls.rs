@@ -198,7 +198,7 @@ async fn say(microphone: &yapfast_discord::voice::Microphone, frames: usize) {
     }
 }
 
-/// The recordings the fake streams as Bob, as Yapfast should reassemble them.
+/// The recordings the fake streams as Bob, as Accord should reassemble them.
 fn recording(codec: Codec) -> Vec<Vec<u8>> {
     let fixtures = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../testing/fixtures");
     match codec {
@@ -214,7 +214,7 @@ fn recording(codec: Codec) -> Vec<Vec<u8>> {
             }
             frames
         }
-        // OBUs, split into temporal units at their delimiters, as Yapfast
+        // OBUs, split into temporal units at their delimiters, as Accord
         // reassembles them: without the delimiter, each OBU giving its size
         // but the last, as DAVE leaves it.
         Codec::Av1 => {
@@ -344,10 +344,10 @@ fn watch_frames(
     frames
 }
 
-/// Offers `gpu`, AV1 or H265, first, as a GPU encoder lets Yapfast:
+/// Offers `gpu`, AV1 or H265, first, as a GPU encoder lets Accord:
 /// Discord chooses it, and when a viewer whose client decodes only H264 and
 /// VP8 starts watching, it switches the stream to H264 with op 14, and
-/// Yapfast asks for a keyframe to send in it.
+/// Accord asks for a keyframe to send in it.
 async fn streams_gpu_codec_until_a_viewer_cant_decode_it(
     discord: &Discord,
     server: &str,
@@ -485,7 +485,7 @@ const SILENCE: Duration = Duration::from_secs(25);
 /// restarting or draining does: the stream resumes, keeping its SSRC and what
 /// it sent; and when the server refuses the resume, it identifies again; and
 /// when the server goes silent, it resumes too, all while it stays connected
-/// for Yapfast.
+/// for Accord.
 async fn a_stream_comes_back_when_its_server_drops_it(
     discord: &Discord,
     server: &str,
@@ -994,7 +994,7 @@ async fn calls_and_goes_live() {
     };
     snapshot_where(&discord, |snapshot| in_lounge(snapshot).is_some()).await;
 
-    // Discord moves the call to another voice server, which Yapfast hears of
+    // Discord moves the call to another voice server, which Accord hears of
     // and connects to, while the call goes on.
     post_control(server, "/_control/voice-move", "");
     let moved = live_where(&mut live, |event| match event {
@@ -1162,7 +1162,7 @@ async fn calls_and_goes_live() {
         "both reuse the voice session"
     );
     snapshot_where(&discord, |snapshot| in_lounge(snapshot) == Some(true)).await;
-    // The fake starts streams paused, and Yapfast unpauses its own at once.
+    // The fake starts streams paused, and Accord unpauses its own at once.
     live_where(&mut live, |event| match event {
         Live::StreamUpdated {
             stream_key,
@@ -1193,7 +1193,7 @@ async fn calls_and_goes_live() {
         _ => None,
     })
     .await;
-    // Discord moves the stream to another server, which Yapfast hears of.
+    // Discord moves the stream to another server, which Accord hears of.
     post_control(server, "/_control/stream-move", &mine.stream_key);
     let moved = live_where(&mut live, |event| match event {
         Live::StreamMoved(moved) if moved.stream_key == mine.stream_key => Some(moved),
@@ -1206,7 +1206,7 @@ async fn calls_and_goes_live() {
         (&mine.session_id, &mine.token)
     );
 
-    // The stream's video: the recording's first frames in the codec Yapfast
+    // The stream's video: the recording's first frames in the codec Accord
     // sends, a 320x180 keyframe and then deltas, arrive decrypted and whole
     // at the fake.
     let sender = StreamSender::start(mine.clone(), 320, 180, 30, vec![SEND_CODEC]).unwrap();
@@ -1686,7 +1686,7 @@ async fn follows_the_call_across_rooms_and_clients() {
     } = Fixture::start("follows_the_call_across_rooms_and_clients").await;
     let mut live = discord.live();
     // Joining Create Room, a bot moves Alice to a room it makes, which puts
-    // her call on another voice server; Yapfast hears where, and connects there.
+    // her call on another voice server; Accord hears where, and connects there.
     let voice_channel = |snapshot: &Snapshot, name: &str| {
         snapshot
             .servers
@@ -1756,7 +1756,7 @@ async fn follows_the_call_across_rooms_and_clients() {
         mine(&me, &lounge)(snapshot) == Some(false)
     })
     .await;
-    // The other client takes it back, which Yapfast hears of; leaving then
+    // The other client takes it back, which Accord hears of; leaving then
     // sends Discord nothing, which would take her out of that call too.
     post_control(server, "/_control/elsewhere", "");
     live_where(&mut live, |event| match event {
@@ -1913,7 +1913,7 @@ async fn lists_who_the_voice_server_says_is_in_the_call() {
     );
     let (_, mut call) = join_lounge(&fixture, Arc::new(Dropping::default())).await;
     let connected = call.connected();
-    // Someone the gateway never reported connects, as op 11 says; Yapfast
+    // Someone the gateway never reported connects, as op 11 says; Accord
     // passes who is connected on, as its call does, and they're listed.
     let stranger = 777_000_000_000_000_001_u64;
     post_control(

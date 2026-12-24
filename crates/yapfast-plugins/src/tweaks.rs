@@ -1,10 +1,10 @@
-//! Setting points: behaviours of Yapfast a plugin switches by naming them in
+//! Setting points: behaviours of Accord a plugin switches by naming them in
 //! its manifest's `tweaks`, with no code of its own, so it needs no
 //! JavaScript. Each point is an ordinary field of [`Tweaks`], with a type,
 //! a default and a doc line, read where the behaviour applies.
 //!
 //! [`derive`] lays the enabled plugins' points over the defaults, in order.
-//! It gives `None` while no enabled plugin sets a point, so Yapfast tests one
+//! It gives `None` while no enabled plugin sets a point, so Accord tests one
 //! `Option` where a point could apply and holds nothing otherwise. Two
 //! plugins setting one point differently are a [`Conflict`], which names
 //! both. See `docs/plugins/interface.md`.
@@ -130,7 +130,7 @@ macro_rules! points {
 }
 
 points! {
-    /// Yapfast's setting points, at their defaults unless a plugin sets them.
+    /// Accord's setting points, at their defaults unless a plugin sets them.
     pub struct Tweaks {}
 }
 
@@ -145,7 +145,7 @@ pub struct Checked {
 }
 
 /// A manifest's `tweaks`, checked against the points of `R`: a point
-/// Yapfast doesn't list, perhaps one a newer Yapfast has, or a value of the
+/// Accord doesn't list, perhaps one a newer Accord has, or a value of the
 /// wrong type is refused, and the rest apply.
 pub fn check<R: Registry>(manifest: &Manifest) -> Checked {
     let mut checked = Checked {
@@ -164,7 +164,7 @@ pub fn check<R: Registry>(manifest: &Manifest) -> Checked {
         let Some(point) = R::POINTS.iter().find(|point| point.name == name) else {
             checked
                 .refused
-                .push((name.clone(), "this Yapfast has no such point".into()));
+                .push((name.clone(), "this Accord has no such point".into()));
             continue;
         };
         match point.kind.read(json) {
@@ -268,9 +268,9 @@ mod tests {
         assert_eq!(
             refused,
             [
-                "messages.group.size2: this Yapfast has no such point",
+                "messages.group.size2: this Accord has no such point",
                 "messages.group.size: it takes a whole number from 1 to 20",
-                "messages.nope: this Yapfast has no such point",
+                "messages.nope: this Accord has no such point",
             ]
         );
         let (tweaks, conflicts) = derive::<Sample>(&[checked], &BTreeMap::new());
@@ -287,7 +287,7 @@ mod tests {
             derive::<Sample>(&[plugin("a", "{}")], &BTreeMap::new()).0,
             None
         );
-        // Yapfast lists no points yet, so a manifest's are refused.
+        // Accord lists no points yet, so a manifest's are refused.
         let manifest = Manifest::parse(
             r#"{ "api": 2, "id": "com.example.a", "name": "A", "tweaks": { "messages.attachments.mosaic": false } }"#,
         )

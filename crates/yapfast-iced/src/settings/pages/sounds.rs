@@ -35,7 +35,7 @@ pub(super) const SOUND_SETS: [&str; 6] = [
     later("Flute"),
 ];
 
-/// Each of Yapfast's sounds, in `Sound::ALL`'s order.
+/// Each of Accord's sounds, in `Sound::ALL`'s order.
 pub(super) const SOUND_NAMES: [&str; 20] = [
     later("Someone joins the call"),
     later("Someone leaves the call"),

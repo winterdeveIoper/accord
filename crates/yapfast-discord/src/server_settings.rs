@@ -409,7 +409,7 @@ pub struct Role {
     /// Higher roles list first; @everyone is 0.
     pub position: i64,
     /// Its colour, 0 for none, and a gradient's second and third, which
-    /// Yapfast keeps as they are.
+    /// Accord keeps as they are.
     pub color: u32,
     pub secondary_color: Option<u32>,
     pub tertiary_color: Option<u32>,

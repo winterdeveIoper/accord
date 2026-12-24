@@ -1773,7 +1773,7 @@ fn author_name_line<'a>(
     if message.new_member {
         line = line.push(ctx.look.glyph(Icon::StarFilled, 14, theme.live));
     }
-    // What plugins badge the author with, after Yapfast's own tags.
+    // What plugins badge the author with, after Accord's own tags.
     #[cfg(feature = "plugins")]
     for chip in crate::plugin_slots::author_badges(ctx, message) {
         line = line.push(chip);
@@ -2260,7 +2260,7 @@ fn delivery_line<'a>(
             false,
         ),
         chat::Delivery::Waiting => (
-            tr("Not sent yet. Yapfast sends it when the connection returns.").into(),
+            tr("Not sent yet. Accord sends it when the connection returns.").into(),
             false,
             true,
         ),

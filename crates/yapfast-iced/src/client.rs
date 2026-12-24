@@ -54,7 +54,7 @@ pub struct Client {
     sounds: Vec<(yapfast_core::sounds::Sound, f32)>,
     alerts: Vec<yapfast_core::chat::Alert>,
     copied_picture: Option<Vec<u8>>,
-    /// An address outside Yapfast to ask before opening, as a masked link
+    /// An address outside Accord to ask before opening, as a masked link
     /// does: a Rich Presence button's.
     leaving: Option<String>,
     /// Others see when this account types, as Messages' settings say; off,
@@ -92,7 +92,7 @@ impl Client {
             alerts: Vec::new(),
             copied_picture: None,
             leaving: None,
-            share_typing: true,
+            share_typing: false,
             #[cfg(test)]
             sent: Vec::new(),
         }

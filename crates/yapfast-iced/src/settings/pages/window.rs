@@ -1,5 +1,5 @@
 //! Window: the application's icon and the tray's, the title bar, the
-//! see-through window, and how Yapfast starts and closes.
+//! see-through window, and how Accord starts and closes.
 
 use iced::Element;
 use yapfast_core::i18n::tr;
@@ -21,7 +21,7 @@ impl<'a> Page<'a> {
 
     /// Starting with the computer (Discord's two startup switches, where
     /// the desktop has a startup entry), closing to the tray, and a
-    /// second Yapfast.
+    /// second Accord.
     fn startup_card(self) -> Option<Element<'a, Message>> {
         let look = self.cx.look;
         let prefs = &self.cx.layout.prefs;
@@ -46,7 +46,7 @@ impl<'a> Page<'a> {
                         minimized,
                         open.then(|| pref(Pref::StartMinimized(!minimized))),
                     )
-                    .off((!open).then_some(tr("Yapfast doesn't open when your computer starts.")))
+                    .off((!open).then_some(tr("Accord doesn't open when your computer starts.")))
                     .view(look),
                 );
         }
@@ -58,7 +58,7 @@ impl<'a> Page<'a> {
         );
         if !self.cx.tray {
             tray = tray.hint(tr(
-                "No system tray is running, so closing the window quits Yapfast.",
+                "No system tray is running, so closing the window quits Accord.",
             ));
         }
         card.push(tray.view(look))

@@ -14,7 +14,7 @@
 //! - anything but HTTPS. A plain request travels in the clear, and a grant for
 //!   a host says nothing about the computers in between;
 //! - Discord's own API, gateway, voice and CDN names. A plugin reaches Discord
-//!   through Yapfast's curated actions and `media.get`, never with the
+//!   through Accord's curated actions and `media.get`, never with the
 //!   account's credentials, so a plugin has no business talking to Discord
 //!   itself;
 //! - a host the manifest doesn't list and nobody has allowed;
@@ -33,7 +33,7 @@
 //! Loopback is the one deliberate exception, and it is its own capability: a
 //! plugin that declared `network.local` and named one port may reach that port
 //! on this computer and nothing else, which is how a plugin talks to a program
-//! someone runs beside Yapfast.
+//! someone runs beside Accord.
 
 use std::collections::BTreeMap;
 use std::io::Write;
@@ -57,9 +57,9 @@ use super::permissions::{Denial, check};
 /// The `User-Agent` of every plugin request.
 ///
 /// One fixed line for all plugins, and never Discord's client: a server that
-/// sees this knows a plugin in Yapfast asked, and a plugin can't borrow the
-/// browser identity Yapfast's own Discord traffic uses.
-pub const USER_AGENT: &str = "Yapfast-Plugin/1";
+/// sees this knows a plugin in Accord asked, and a plugin can't borrow the
+/// browser identity Accord's own Discord traffic uses.
+pub const USER_AGENT: &str = "Accord-Plugin/1";
 
 /// Redirect hops one request may follow.
 ///
@@ -101,7 +101,7 @@ const ALLOWED_METHODS: [&str; 7] = ["GET", "HEAD", "POST", "PUT", "PATCH", "DELE
 
 /// The headers a request may not carry, whatever the plugin wrote.
 ///
-/// `host` and `user-agent` are Yapfast's to set; `connection`, `content-length`,
+/// `host` and `user-agent` are Accord's to set; `connection`, `content-length`,
 /// `transfer-encoding` and `expect` describe a connection the transport owns;
 /// and cookies and proxy credentials belong to no plugin, since nothing a
 /// plugin may reach is a session it holds.
@@ -247,7 +247,7 @@ pub struct Served {
 /// server name, send `plan.headers` as they are, and open one connection per
 /// request, keeping nothing between them — no cookie jar, no connection pool,
 /// no proxy, no reuse of a connection Discord's own traffic is on. A plugin
-/// must not be able to touch Yapfast's session, or another plugin's, through
+/// must not be able to touch Accord's session, or another plugin's, through
 /// the transport.
 pub trait Transport: Send + Sync {
     /// Sends one planned request.
@@ -264,7 +264,7 @@ pub trait Resolver: Send + Sync {
     fn resolve(&self, host: String, port: u16) -> BoxFuture<'static, Result<Vec<IpAddr>>>;
 }
 
-/// The system's resolver, as every other request Yapfast makes uses.
+/// The system's resolver, as every other request Accord makes uses.
 #[derive(Debug, Default)]
 pub struct SystemResolver;
 
@@ -328,7 +328,7 @@ impl Target {
     /// Splits `url`, refusing anything that isn't a plain HTTPS URL.
     ///
     /// The parse is deliberately narrow. A URL that needs a rule from the RFC
-    /// Yapfast doesn't implement — user information, a percent-encoded host, a
+    /// Accord doesn't implement — user information, a percent-encoded host, a
     /// fragment, an international name written as itself — is refused rather
     /// than guessed at, because the guess would be made by the checker and used
     /// by the transport, and the two would disagree about which host is meant.
@@ -507,7 +507,7 @@ fn split_authority(authority: &str) -> Result<(String, u16), Denial> {
 /// `https://cdn.discordapp.com/soundboard-sounds/<id>`, no query, port 443.
 /// The one address on Discord's hosts a plugin may reach, with
 /// `voice.soundboard` and `GET`: a sound file, public, that the request
-/// carries nothing of the account to (`Yapfast-Plugin/1`, no cookie, no
+/// carries nothing of the account to (`Accord-Plugin/1`, no cookie, no
 /// token), as Discord's ExitSounds plays a sound's preview from it.
 pub fn is_soundboard_sound(target: &Target) -> bool {
     target.host().eq_ignore_ascii_case("cdn.discordapp.com")
@@ -639,7 +639,7 @@ pub fn address_problem(address: IpAddr) -> Option<&'static str> {
 ///
 /// A manifest that asks for nothing gets the default, and one that asks for
 /// more than consent may raise the cap to gets the ceiling: the number in the
-/// manifest is a request, and the ceiling is the one Yapfast promised.
+/// manifest is a request, and the ceiling is the one Accord promised.
 pub fn read_cap(asked: u64) -> u64 {
     match asked {
         0 => limits::MAX_HTTP_RESPONSE_BYTES,
@@ -674,7 +674,7 @@ impl Slots {
         }
         if in_flight.total >= limits::MAX_HTTP_IN_FLIGHT_TOTAL {
             return Err(Denial::new(
-                "Yapfast is already handling as many plugin requests as it allows at once",
+                "Accord is already handling as many plugin requests as it allows at once",
             ));
         }
         in_flight.total += 1;
@@ -730,7 +730,7 @@ pub struct NetworkGate {
 impl NetworkGate {
     /// A gate with the system's resolver.
     ///
-    /// `scratch` is a directory Yapfast owns, under its own data directory:
+    /// `scratch` is a directory Accord owns, under its own data directory:
     /// bodies that don't fit in one answer are written there rather than held
     /// in memory, and the answer says which file it is.
     pub fn new(grants: Arc<Grants>, transport: Arc<dyn Transport>, scratch: PathBuf) -> Self {
@@ -1000,7 +1000,7 @@ impl NetworkGate {
         }
         if is_discord_host(host) {
             return Err(Denial::new(format!(
-                "`{host}` is Discord's own host; a plugin reaches Discord through Yapfast's \
+                "`{host}` is Discord's own host; a plugin reaches Discord through Accord's \
                  actions and `media.get`, never directly"
             )));
         }
@@ -1017,7 +1017,7 @@ impl NetworkGate {
                 .any(|pattern| pattern.matches(host));
         if !declared {
             let pattern = HostPattern::parse(host).map_err(|_| {
-                Denial::new(format!("`{host}` isn't a host Yapfast can ask you about"))
+                Denial::new(format!("`{host}` isn't a host Accord can ask you about"))
             })?;
             match self.grants.ask(plugin, &pattern) {
                 Ask::Allowed => {}
@@ -1218,11 +1218,11 @@ fn request_body(request: &HttpRequest) -> Result<Option<Arc<[u8]>>, Denial> {
     Ok(Some(body.into()))
 }
 
-/// The plugin's headers, with the ones Yapfast owns taken out.
+/// The plugin's headers, with the ones Accord owns taken out.
 ///
 /// Nothing is added on the plugin's behalf but the `User-Agent` and the `Host`,
 /// so the only `Authorization` a request can carry is the one the plugin wrote
-/// itself: Yapfast's own Discord token never has a path into a plugin request.
+/// itself: Accord's own Discord token never has a path into a plugin request.
 fn sanitized_headers(headers: &[(String, String)]) -> Result<Vec<(String, String)>, Denial> {
     let mut out = Vec::with_capacity(headers.len());
     for (name, value) in headers {

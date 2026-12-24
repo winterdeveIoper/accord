@@ -41,13 +41,13 @@ impl Source {
         }
         if original.starts_with("ext::") {
             bail!(
-                "`ext::` tells git to run the program named in the URL, and Yapfast never runs a \
+                "`ext::` tells git to run the program named in the URL, and Accord never runs a \
                  program a URL names; paste the https:// address of the repository instead"
             );
         }
         if looks_like_scp(original) {
             bail!(
-                "`{original}` is an SSH address, which needs a key Yapfast doesn't hold; paste the \
+                "`{original}` is an SSH address, which needs a key Accord doesn't hold; paste the \
                  repository's https:// address instead, as in https://github.com/owner/repo"
             );
         }
@@ -59,14 +59,14 @@ impl Source {
                  of the same repository instead"
             ),
             Some("ssh" | "git+ssh" | "ssh+git") => bail!(
-                "SSH needs a key Yapfast doesn't hold; paste the repository's https:// address \
+                "SSH needs a key Accord doesn't hold; paste the repository's https:// address \
                  instead, as in https://github.com/owner/repo"
             ),
             Some("git") => bail!(
                 "the git:// protocol is unencrypted; paste the repository's https:// address instead"
             ),
             Some(other) => bail!(
-                "`{other}://` isn't a scheme Yapfast fetches plugins over; paste the https:// \
+                "`{other}://` isn't a scheme Accord fetches plugins over; paste the https:// \
                  address of the repository instead"
             ),
             None => bail!(

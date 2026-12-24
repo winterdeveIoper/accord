@@ -1,4 +1,4 @@
-//! A theme's sounds and icons: `"sounds"` replaces Yapfast's own sounds by
+//! A theme's sounds and icons: `"sounds"` replaces Accord's own sounds by
 //! name and adds sounds to a closed list of interface events; `"icons"`
 //! replaces any of the window's icons by name. Both are files in the theme's
 //! folder, checked before anything plays or draws them: a sound is decoded
@@ -16,7 +16,7 @@ macro_rules! bail {
     ($($arg:tt)*) => { return Err(Error(format!($($arg)*))) };
 }
 
-/// Where a theme's sound plays: one of Yapfast's own sounds, which it
+/// Where a theme's sound plays: one of Accord's own sounds, which it
 /// replaces, or an interface event, which only themes give a sound.
 #[derive(
     Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Hash, serde::Deserialize, serde::Serialize,
@@ -160,7 +160,7 @@ impl SoundSlot {
             .expect("listed")
     }
 
-    /// The Yapfast sound it replaces, if it's one.
+    /// The Accord sound it replaces, if it's one.
     pub fn app_sound(self) -> Option<crate::sounds::Sound> {
         use crate::sounds::Sound;
         Some(match self {
@@ -188,7 +188,7 @@ impl SoundSlot {
         })
     }
 
-    /// The slot that replaces a Yapfast sound.
+    /// The slot that replaces a Accord sound.
     pub fn of_sound(sound: crate::sounds::Sound) -> Self {
         Self::ALL
             .into_iter()
@@ -401,7 +401,7 @@ pub const ICONS: [&str; 151] = [
     "x",
 ];
 
-/// The icon of that name, as the static name Yapfast knows it by.
+/// The icon of that name, as the static name Accord knows it by.
 pub fn icon_named(name: &str) -> Option<&'static str> {
     ICONS.iter().copied().find(|icon| *icon == name)
 }
@@ -442,7 +442,7 @@ pub(super) fn read_sounds(
         let at = format!("{place}.{name}");
         let Some(slot) = SoundSlot::named(name) else {
             notes.push(format!(
-                "\"{at}\" isn't a sound or an event Yapfast plays; ignored"
+                "\"{at}\" isn't a sound or an event Accord plays; ignored"
             ));
             continue;
         };
@@ -518,7 +518,7 @@ pub(super) fn read_icons(
     for (name, written) in entries {
         let at = format!("{place}.{name}");
         let Some(icon) = icon_named(name) else {
-            notes.push(format!("\"{at}\" isn't one of Yapfast's icons; ignored"));
+            notes.push(format!("\"{at}\" isn't one of Accord's icons; ignored"));
             continue;
         };
         let file = |value: &Value, here: &str| -> Result<PathBuf, Error> {
@@ -591,13 +591,13 @@ pub(super) fn read_icons(
     Ok(())
 }
 
-/// The loudest a theme's sound plays before any volume: Yapfast's own
+/// The loudest a theme's sound plays before any volume: Accord's own
 /// sounds' peak, 12 dB under full scale, so a theme can't be louder than
 /// they are. A quieter file stays as quiet.
 pub const PEAK: f32 = 0.25;
 
 /// A sound file decoded whole, as 48 kHz interleaved stereo, lowered to
-/// [`PEAK`] if it's louder. Refused if it isn't a sound Yapfast decodes,
+/// [`PEAK`] if it's louder. Refused if it isn't a sound Accord decodes,
 /// is silent, or lasts longer than 6 seconds. The decoder runs inside a
 /// guard that refuses a file it panics on.
 pub fn decode_sound(path: &Path, bytes: &[u8]) -> Result<Vec<i16>, String> {
@@ -612,15 +612,16 @@ pub fn decode_sound(path: &Path, bytes: &[u8]) -> Result<Vec<i16>, String> {
     let decoded = std::panic::catch_unwind(|| match extension.as_str() {
         "wav" => wav(bytes),
         #[cfg(feature = "discord")]
-        "ogg" | "opus" | "mp3" => crate::soundboard::decode(bytes)
-            .map_err(|_| "isn't a sound Yapfast can play".to_owned()),
+        "ogg" | "opus" | "mp3" => {
+            crate::soundboard::decode(bytes).map_err(|_| "isn't a sound Accord can play".to_owned())
+        }
         #[cfg(not(feature = "discord"))]
-        "ogg" | "opus" | "mp3" => Err("this Yapfast plays only .wav sounds".to_owned()),
+        "ogg" | "opus" | "mp3" => Err("this Accord plays only .wav sounds".to_owned()),
         _ => Err("isn't a sound: use .wav, .ogg, .opus or .mp3".to_owned()),
     });
     let mut samples = match decoded {
         Ok(result) => result?,
-        Err(_) => return Err("isn't a sound Yapfast can play".into()),
+        Err(_) => return Err("isn't a sound Accord can play".into()),
     };
     if samples.len() > (LONGEST * RATE as f32) as usize * 2 {
         return Err(format!("lasts longer than {LONGEST} seconds"));
@@ -658,7 +659,7 @@ const LONGEST: f32 = 6.0;
 /// mono or stereo, at 8 to 96 kHz, as 48 kHz stereo. Read by hand, bounded
 /// by the file's own length: no chunk is trusted past the bytes there are.
 fn wav(bytes: &[u8]) -> Result<Vec<i16>, String> {
-    let refused = || "isn't a WAV file Yapfast reads".to_owned();
+    let refused = || "isn't a WAV file Accord reads".to_owned();
     if bytes.len() < 12 || &bytes[0..4] != b"RIFF" || &bytes[8..12] != b"WAVE" {
         return Err(refused());
     }

@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
 # Installs Yapfast's desktop entry and icon for this user, so the launcher lists
 # Yapfast and the desktop shows its icon on the window, which Wayland takes only
-# from the entry. Runs the given executable, by default target/release/yapfast.
+# from the entry. Runs the given executable, by default target/release/accord.
 set -euo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
-id=io.github.yapfast.Yapfast
-executable=$(realpath "${1:-target/release/yapfast}")
+id=local.accord.Accord
+executable=$(realpath "${1:-target/release/accord}")
 [ -x "$executable" ] || { echo "no executable at $executable; build Yapfast first" >&2; exit 1; }
 data=${XDG_DATA_HOME:-$HOME/.local/share}
 install -Dm644 assets/icons/app/icon.svg "$data/icons/hicolor/scalable/apps/$id.svg"

@@ -628,7 +628,7 @@ pub(crate) fn asset(application: Option<&str>, key: &str) -> Option<Box<str>> {
 
 /// What a picture's address at `path` through the media proxy asks for so
 /// that it moves, as Discord's client does: a GIF as an animated WebP, a WebP
-/// or AVIF animated. An AVIF comes as WebP too, which Yapfast decodes.
+/// or AVIF animated. An AVIF comes as WebP too, which Accord decodes.
 fn moving_query(path: &str) -> &'static str {
     let path = path.to_ascii_lowercase();
     if path.ends_with(".gif") || path.ends_with(".avif") {

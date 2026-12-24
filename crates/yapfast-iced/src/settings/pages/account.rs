@@ -306,7 +306,7 @@ impl<'a> Page<'a> {
         }
         if !state.preview && !state.online {
             device = device.push(
-                form::setting(tr("Yapfast is offline"))
+                form::setting(tr("Accord is offline"))
                     .hint(tr("Reconnect asks Discord to try again now."))
                     .end(
                         action(
@@ -333,7 +333,7 @@ impl<'a> Page<'a> {
                 .icon(look.icon(Icon::LogOut, 16, ink)),
             )
         } else {
-            form::setting(tr("Sign out of Yapfast"))
+            form::setting(tr("Sign out of Accord"))
                 .hint(tr("Leave this account on this device."))
                 .end(
                     action(

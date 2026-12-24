@@ -1357,7 +1357,7 @@ fn under_the_desktops_title_bar_discords_bar_stays_without_moving_the_window() {
     window_bar::fit_window(&mut app);
     assert_eq!(app.window.height, frame.height - window_bar::HEIGHT);
     let _ = app.update(Message::Rail(crate::rail::Event::Server("coop".into())));
-    assert!(shows(&app, "Co-op crew"), "where Yapfast is");
+    assert!(shows(&app, "Co-op crew"), "where Accord is");
     assert!(
         window_bar::resize_edges(&app).is_none(),
         "the desktop resizes it"

@@ -220,7 +220,7 @@ pub struct Paint<'a> {
     /// Where it is drawn, which picks the native element a cell is drawn as
     /// there: a toast's words as a notice's, a dialog's as a dialog's.
     pub slot: yapfast_core::plugins::slots::Slot,
-    /// The plugin's name, which its buttons among Yapfast's own say in their
+    /// The plugin's name, which its buttons among Accord's own say in their
     /// tooltips with the credits on (`plugin_credits`); empty otherwise.
     pub owner: &'a str,
 }
@@ -279,7 +279,7 @@ fn rows_view<'a, M: Clone + 'a>(
     let mut rows = column![].spacing(6).width(Length::Fill);
     for (at, line) in lines.iter().enumerate() {
         let mut drawn = row_cells(paint, line, message);
-        // In a notice no row is a card: Yapfast's notices are one strip,
+        // In a notice no row is a card: Accord's notices are one strip,
         // and a card in them read as a box in a box.
         if line.framed && !matches!(paint.slot, Slot::Toast | Slot::Banner) {
             // A card on whatever it lies on (a settings page's card, a
@@ -482,7 +482,7 @@ fn wide(kind: Kind) -> bool {
 
 /// Draws `tree` on one line at its natural width, every row's cells after
 /// each other: for the slots that hold only buttons (beside the composer, on
-/// a message's hover bar), which sit in a row of Yapfast's own buttons and
+/// a message's hover bar), which sit in a row of Accord's own buttons and
 /// must neither stretch nor be squeezed by it.
 pub fn draw_inline<'a, M: Clone + 'a>(
     paint: Paint<'a>,
@@ -597,7 +597,7 @@ fn cell_view<'a, M: Clone + 'a>(
     message: &Sender<'a, M>,
 ) -> Element<'a, M> {
     let drawn = cell_body(paint, cell, message);
-    // An icon button says its tooltip itself, as Yapfast's do: a second one
+    // An icon button says its tooltip itself, as Accord's do: a second one
     // round it would show both at once.
     let drawn = if cell.tooltip.is_empty()
         || (cell.kind == Kind::Button && kit_icon(&cell.icon).is_some())
@@ -654,10 +654,10 @@ fn cell_body<'a, M: Clone + 'a>(
             })
         }
     };
-    // A notice's words are 15 px, as Yapfast's own notices' are.
+    // A notice's words are 15 px, as Accord's own notices' are.
     let strip = matches!(paint.slot, Slot::Toast | Slot::Banner);
     // A dialog's plain words are in the muted ink under its title, as
-    // the body of Yapfast's own dialogs is (`form::note`).
+    // the body of Accord's own dialogs is (`form::note`).
     let words_ink =
         if paint.slot == Slot::Dialog && cell.tone == Tone::Normal && cell.colour.is_empty() {
             theme.muted
@@ -751,7 +751,7 @@ fn cell_body<'a, M: Clone + 'a>(
             }
         }
         Kind::Tile => tile(paint, cell, cell.pressable().then(|| set(cell.id.clone()))),
-        // A button that names one of Yapfast's icons draws it, its words the
+        // A button that names one of Accord's icons draws it, its words the
         // tooltip, as the buttons of the row it is in: the composer's, the
         // hover bar's, a call's, or the kit's icon button elsewhere.
         Kind::Button => match kit_icon(&cell.icon) {
@@ -1078,7 +1078,7 @@ fn cell_body<'a, M: Clone + 'a>(
     }
 }
 
-/// Words with one of Yapfast's icons before them, when the cell names one:
+/// Words with one of Accord's icons before them, when the cell names one:
 /// in its tone (the secondary ink for a plain one), a little larger than
 /// the words, as a row's icon is; in a notice, the notice's own mark, 18 px
 /// in the accent, 12 px from the words.
@@ -1269,7 +1269,7 @@ fn item<'a, M: Clone + 'a>(
 /// How large a list row's picture shows while the pointer rests on it.
 const LARGE: f32 = 220.0;
 
-/// A list row's picture until it comes (or when it never will): Yapfast's
+/// A list row's picture until it comes (or when it never will): Accord's
 /// own avatar without a picture (`pictures::initial_face`), its name's first
 /// letter in white on the tint its name picks, round when the picture would
 /// be, else with a server icon's corners.
@@ -1287,7 +1287,7 @@ fn initial<'a, M: Clone + 'a>(theme: &Theme, cell: &'a Cell, side: f32) -> Eleme
 }
 
 /// What a placeholder's tint is keyed on, so one person is one colour in
-/// every row and plugin, as a member is in Yapfast's own lists: the id in
+/// every row and plugin, as a member is in Accord's own lists: the id in
 /// the picture's address (an avatar's, a server icon's), else one in the
 /// cell's own id (`open.123`), else the name's first word, never the whole
 /// of a row's words ("bo left", "bo changed status").
@@ -1364,14 +1364,14 @@ fn empty<'a, M: Clone + 'a>(paint: Paint<'a>, cell: &'a Cell) -> Element<'a, M> 
         .into()
 }
 
-/// A button showing one of Yapfast's icons, drawn by the builder of the row
+/// A button showing one of Accord's icons, drawn by the builder of the row
 /// it sits in, so it is that row's own: beside the composer as the GIF and
 /// emoji buttons (32 px, a 22 px glyph), on the hover bar as Reply (32 px, 20),
 /// in a call as Mute (52 px round, its glyph in the text's ink), elsewhere the
 /// kit's icon button, `width` sizing it. Chosen, its glyph takes its tone
 /// (the text's ink in the composer and on the hover bar, as a picker's
 /// button while its picker is open; the accent elsewhere), or in a call the
-/// live wash Yapfast's camera button has while on.
+/// live wash Accord's camera button has while on.
 fn icon_cell<'a, M: Clone + 'a>(
     paint: Paint<'a>,
     cell: &'a Cell,
@@ -1386,8 +1386,8 @@ fn icon_cell<'a, M: Clone + 'a>(
         Slot::Composer | Slot::HoverBar => theme.text,
         _ => theme.accent,
     };
-    // One tooltip, as Yapfast's own buttons have: the cell's tooltip, else
-    // its words; with the credits on, among Yapfast's own buttons, whose it
+    // One tooltip, as Accord's own buttons have: the cell's tooltip, else
+    // its words; with the credits on, among Accord's own buttons, whose it
     // is too.
     let said = if cell.tooltip.is_empty() {
         &cell.text
@@ -1587,7 +1587,7 @@ fn progress<'a, M: Clone + 'a>(
 }
 
 /// A button in its face ([`Variant`]), small when `small` says: the kit's
-/// own, so it reads as Yapfast's buttons beside it.
+/// own, so it reads as Accord's buttons beside it.
 fn action_button<'a, M: Clone + 'a>(
     theme: &Theme,
     cell: &'a Cell,
@@ -1698,7 +1698,7 @@ pub struct BadgeFace<'w> {
     pub small: bool,
 }
 
-/// A plugin's badge drawn as one of Yapfast's own after a name: solid as
+/// A plugin's badge drawn as one of Accord's own after a name: solid as
 /// the APP tag (`looks::tag`, its words white or black, whichever reads on
 /// its colour), tinted as a faint ground of its colour, or plain words in its
 /// colour, 12 px semibold as the time is; an icon before the words, or alone
@@ -1819,7 +1819,7 @@ fn input<'a, M: Clone + 'a>(
     let message = message.clone();
     let pressed = id.clone();
     let submitted = set(value.to_owned());
-    // Yapfast's own field (`form::field`): on its sunken ground with
+    // Accord's own field (`form::field`): on its sunken ground with
     // no edge at rest, as a dialog's and a page's are; only on the
     // plugin's settings page, whose cards can be the field's own
     // colour, a 1 px edge shows where it is.
@@ -1914,7 +1914,7 @@ fn labelled_above<'a, M: Clone + 'a>(
 
 /// An icon or an image: the plugin's own picture once it is read, and until
 /// then (or for a picture from the web, which the runtime fetches) its room
-/// with its label. An icon cell that names one of Yapfast's icons and no
+/// with its label. An icon cell that names one of Accord's icons and no
 /// picture is that glyph, 16 px (or `width`), in its tone, the secondary
 /// ink when plain, as a row's icon is.
 fn picture<'a, M: Clone + 'a>(paint: Paint<'a>, cell: &'a Cell) -> Element<'a, M> {
@@ -1975,13 +1975,13 @@ fn picture_at<'a, M: Clone + 'a>(
         }
         return shown;
     }
-    // A round picture that hasn't come (an avatar) is Yapfast's own
+    // A round picture that hasn't come (an avatar) is Accord's own
     // avatar without one, its initial on its tint, when it has a name.
     if cell.round && !cell.text.trim().is_empty() {
         return initial(theme, cell, width.min(height));
     }
     // A small picture that hasn't come (a role's icon beside its name, an
-    // emoji in a line) leaves its room and draws nothing, as Yapfast's own
+    // emoji in a line) leaves its room and draws nothing, as Accord's own
     // do, not a grey square with no meaning.
     if cell.kind != Kind::Tile && width.max(height) <= 48.0 {
         return Space::new().width(width).height(height).into();
@@ -2113,7 +2113,7 @@ fn pressable<'a, M: Clone + 'a>(
 }
 
 /// A badge's picture, `side` across: the cell's own picture once it is
-/// read, else its icon (one of Yapfast's, in its tone), else its room.
+/// read, else its icon (one of Accord's, in its tone), else its room.
 pub fn badge_picture<'a, M: Clone + 'a>(
     paint: Paint<'a>,
     cell: &'a Cell,
@@ -2172,7 +2172,7 @@ fn tile<'a, M: Clone + 'a>(paint: Paint<'a>, cell: &'a Cell, press: Option<M>) -
         .into(),
         _ => picture_at(paint, cell, (width - 16.0, side), false),
     };
-    // A round picture chosen is ringed in the accent, as Yapfast's own
+    // A round picture chosen is ringed in the accent, as Accord's own
     // avatar choices are, with no ground behind it; any other tile's
     // choice is its lighter ground, as a picker tab's.
     let ringed = cell.round && cell.selected;
@@ -2524,7 +2524,7 @@ fn tabs<'a, M: Clone + 'a>(
         .shown(&key)
         .unwrap_or(0)
         .min(cell.tabs.len().saturating_sub(1));
-    // Yapfast's own tabs (`controls::tab`, as a full profile's): their words,
+    // Accord's own tabs (`controls::tab`, as a full profile's): their words,
     // bold and in the text's ink with a 2 px bar under them while chosen,
     // the muted ink otherwise, 20 px apart.
     let mut labels = row![].spacing(20).align_y(Alignment::End);

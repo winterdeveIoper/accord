@@ -52,7 +52,7 @@ pub struct Ctx<'a> {
     pub scale: f32,
     /// The keybinds' watcher and what it said of where they work.
     pub keybinds: &'a Keybinds,
-    /// Yapfast draws the window's title bar itself.
+    /// Accord draws the window's title bar itself.
     pub own_title_bar: bool,
     /// The desktop has a tray to close the window to.
     pub tray: bool,
@@ -81,7 +81,7 @@ pub struct Ctx<'a> {
     /// The expression picker, while it's open.
     pub picker: Option<&'a crate::picker::Picker>,
     /// How far the content starts below the window's top: the title bar
-    /// Yapfast draws, when it does.
+    /// Accord draws, when it does.
     pub above: f32,
     /// The composer and the edit in its row, and what the timeline's voice
     /// messages and videos show of their playing.
@@ -154,9 +154,9 @@ pub enum Request {
     /// A different theme was deliberately applied. Unlike a live preview or
     /// option refresh, this also emits the package's applied cue/effect.
     ThemeApplied,
-    /// The window's title bar: the system's, or Yapfast's own.
+    /// The window's title bar: the system's, or Accord's own.
     TitleBar(bool),
-    /// Discord's bar, or its parts in Yapfast's own title bar, or none.
+    /// Discord's bar, or its parts in Accord's own title bar, or none.
     DiscordBar(bool),
     /// See-through changed: the window is made again or the desktop asked
     /// again for its blur.
@@ -173,7 +173,7 @@ pub enum Request {
         near: Vec<String>,
         first: Vec<String>,
     },
-    /// Yapfast starts again, as Settings' Restart Yapfast does for the GPU
+    /// Accord starts again, as Settings' Restart Accord does for the GPU
     /// setting.
     Restart,
     /// An emoji picked, for where the picker was opened for.

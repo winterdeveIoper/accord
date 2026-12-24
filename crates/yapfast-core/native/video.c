@@ -2,7 +2,7 @@
  * libavcodec (H264), the separate HEVC shim, libvpx (VP8, VP9) or dav1d
  * (AV1), and scaled and converted to RGBA by libyuv; sound decoded by
  * libavcodec (AAC, Opus, MP3, Vorbis, FLAC, PCM). Except HEVC, these are
- * in Yapfast's libwebrtc archive. The
+ * in Accord's libwebrtc archive. The
  * caller supplies the file through two functions, so it can arrive while it
  * plays. Pictures show in 4:2:0, 4:2:2 or 4:4:4 at 8 or 10 bits, or in
  * 4:2:0 at 12, as far as libyuv goes. */
@@ -26,7 +26,7 @@
 
 enum { DECODER_AVCODEC, DECODER_VPX, DECODER_DAV1D, DECODER_HEVC };
 
-/* The widest or tallest picture Yapfast decodes. A file can claim any size,
+/* The widest or tallest picture Accord decodes. A file can claim any size,
  * and each picture would take that much memory. */
 enum { MAX_SIDE = 8192 };
 
@@ -64,7 +64,7 @@ struct planes {
   int width;
   int height;
   int depth;
-  /* A LAYOUT_ value, or -1 for one Yapfast doesn't show. */
+  /* A LAYOUT_ value, or -1 for one Accord doesn't show. */
   int layout;
   const uint8_t *data[3];
   int stride[3];
@@ -234,7 +234,7 @@ static int open_decoder(struct yapfast_video *video, const AVCodecParameters *pa
   }
 }
 
-/* Opens the sound, when the file has some Yapfast can decode; without it, the
+/* Opens the sound, when the file has some Accord can decode; without it, the
  * video plays silently. */
 static void open_sound(struct yapfast_video *video) {
   int stream = av_find_best_stream(video->format, AVMEDIA_TYPE_AUDIO, -1, video->stream, NULL, 0);
@@ -291,7 +291,7 @@ static void orientation(struct yapfast_video *video, const AVCodecParameters *pa
  * yapfast_video_next gives without pictures. What it is goes in `info`. */
 struct yapfast_video *yapfast_video_open(void *source, yapfast_read read, yapfast_seek seek_to,
                                    unsigned threads, int sound, struct yapfast_video_info *info) {
-  /* FFmpeg writes to the standard error; Yapfast reports what fails itself. */
+  /* FFmpeg writes to the standard error; Accord reports what fails itself. */
   av_log_set_level(AV_LOG_QUIET);
   struct yapfast_video *video = calloc(1, sizeof *video);
   if (!video) return NULL;

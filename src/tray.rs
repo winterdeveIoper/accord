@@ -1,14 +1,14 @@
-//! Yapfast's icon in the system tray, which keeps Yapfast running with its window
-//! closed: a StatusNotifierItem on Linux, on the session bus Yapfast is given,
+//! Accord's icon in the system tray, which keeps Accord running with its window
+//! closed: a StatusNotifierItem on Linux, on the session bus Accord is given,
 //! and a notification-area icon on Windows. Clicking it opens the window; its
-//! menu opens Yapfast, leaves a call, checks for updates, restarts and quits.
+//! menu opens Accord, leaves a call, checks for updates, restarts and quits.
 
 use std::cell::Cell;
 
 use crate::icon::Artwork;
 use yapfast_iced::TrayVoice;
 
-/// The xdg-activation token of the tray click or Open Yapfast that is
+/// The xdg-activation token of the tray click or Open Accord that is
 /// opening the window, which lets a Wayland window come to the front.
 #[cfg(target_os = "linux")]
 static TOKEN: std::sync::Mutex<Option<String>> = std::sync::Mutex::new(None);
@@ -85,7 +85,7 @@ pub struct Tray {
 }
 
 impl Tray {
-    /// Puts Yapfast's icon in the tray. `chosen` is handed what the person
+    /// Puts Accord's icon in the tray. `chosen` is handed what the person
     /// picked. `None` where there's no tray to use. On Windows it starts on
     /// the window's thread, whose message loop runs the icon's window.
     pub fn start(chosen: Chosen, artwork: &Artwork) -> Option<Self> {
@@ -114,12 +114,12 @@ impl Tray {
     }
 }
 
-/// Yapfast's logo with the Windows taskbar count cut into its corner.
+/// Accord's logo with the Windows taskbar count cut into its corner.
 #[cfg(windows)]
 pub(crate) fn taskbar_badge(size: u32, count: u8) -> Option<crate::icon::Rgba> {
     let svg = include_str!("../assets/icons/ui/logo.svg").replacen(
         r##"fill="#fff" mask"##,
-        r##"fill="#ffbf47" mask"##,
+        r##"fill="#6d5dfc" mask"##,
         1,
     );
     // Stroked digits stay readable at small sizes and need no font.
@@ -195,7 +195,7 @@ mod linux {
             let (updates, shown) = mpsc::channel();
             // Registering waits on the bus, and so does each update.
             let started = std::thread::Builder::new()
-                .name("yapfast-tray".into())
+                .name("accord-tray".into())
                 .spawn(move || run(item, shown));
             if let Err(error) = started {
                 tracing::warn!(%error, "could not start the tray icon");
@@ -243,12 +243,12 @@ mod linux {
         let chosen = item.chosen.clone();
         // Until registering says otherwise; it reports a missing watcher.
         online.store(true, Ordering::Relaxed);
-        // A tray that starts after Yapfast, or comes back, still gets the icon.
+        // A tray that starts after Accord, or comes back, still gets the icon.
         let handle = match item.assume_sni_available(true).spawn() {
             Ok(handle) => handle,
             Err(error) => {
                 online.store(false, Ordering::Relaxed);
-                tracing::info!(%error, "no tray icon; closing the window quits Yapfast");
+                tracing::info!(%error, "no tray icon; closing the window quits Accord");
                 return;
             }
         };
@@ -288,11 +288,11 @@ mod linux {
 
     impl ksni::Tray for Item {
         fn id(&self) -> String {
-            "yapfast".into()
+            "accord".into()
         }
 
         fn title(&self) -> String {
-            "Yapfast".into()
+            "Accord".into()
         }
 
         fn category(&self) -> ksni::Category {
@@ -305,7 +305,7 @@ mod linux {
 
         fn tool_tip(&self) -> ksni::ToolTip {
             ksni::ToolTip {
-                title: "Yapfast".into(),
+                title: "Accord".into(),
                 description: if self.shown.unread {
                     tr("Unread messages").into()
                 } else {
@@ -328,13 +328,13 @@ mod linux {
                 }
                 .into()
             };
-            let mut menu = vec![item(tr("Open Yapfast"), Choice::Open)];
+            let mut menu = vec![item(tr("Open Accord"), Choice::Open)];
             if self.shown.call {
                 menu.push(item(tr("Disconnect"), Choice::Disconnect));
             }
             menu.push(MenuItem::Separator);
             menu.push(item(tr("Check for updates"), Choice::CheckForUpdates));
-            menu.push(item(tr("Restart Yapfast"), Choice::Restart));
+            menu.push(item(tr("Restart Accord"), Choice::Restart));
             menu.push(MenuItem::Separator);
             menu.push(item(tr("Quit"), Choice::Quit));
             menu
@@ -436,7 +436,7 @@ mod windows {
                 let class = WNDCLASSW {
                     lpfnWndProc: Some(procedure),
                     hInstance: instance,
-                    lpszClassName: w!("YapfastTray"),
+                    lpszClassName: w!("AccordTray"),
                     ..std::mem::zeroed()
                 };
                 RegisterClassW(&class);
@@ -444,8 +444,8 @@ mod windows {
                 // which wouldn't hear that Explorer restarted.
                 let window = CreateWindowExW(
                     0,
-                    w!("YapfastTray"),
-                    wide(tr("Open Yapfast")).as_ptr(),
+                    w!("AccordTray"),
+                    wide(tr("Open Accord")).as_ptr(),
                     WS_OVERLAPPED,
                     0,
                     0,
@@ -470,12 +470,12 @@ mod windows {
                     hIcon: icons[0].0,
                     ..std::mem::zeroed()
                 };
-                for (place, unit) in data.szTip.iter_mut().zip("Yapfast".encode_utf16()) {
+                for (place, unit) in data.szTip.iter_mut().zip("Accord".encode_utf16()) {
                     *place = unit;
                 }
                 let added = notify(NIM_ADD, &data);
                 if !added {
-                    tracing::info!("no notification area; closing the window quits Yapfast");
+                    tracing::info!("no notification area; closing the window quits Accord");
                 }
                 ICON.set(Some(Icon {
                     data,
@@ -612,7 +612,7 @@ mod windows {
                     ..std::mem::zeroed()
                 },
             );
-            AppendMenuW(menu, MF_STRING, OPEN, wide(tr("Open Yapfast")).as_ptr());
+            AppendMenuW(menu, MF_STRING, OPEN, wide(tr("Open Accord")).as_ptr());
             if call {
                 AppendMenuW(menu, MF_STRING, DISCONNECT, wide(tr("Disconnect")).as_ptr());
             }
@@ -627,7 +627,7 @@ mod windows {
                 menu,
                 MF_STRING,
                 RESTART,
-                wide(tr("Restart Yapfast")).as_ptr(),
+                wide(tr("Restart Accord")).as_ptr(),
             );
             AppendMenuW(menu, MF_SEPARATOR, 0, std::ptr::null());
             AppendMenuW(menu, MF_STRING, QUIT, wide(tr("Quit")).as_ptr());
@@ -735,7 +735,7 @@ mod tests {
                         .pixels
                         .as_chunks::<4>()
                         .0
-                        .contains(&[0xff, 0xbf, 0x47, 255])
+                        .contains(&[0x6d, 0x5d, 0xfc, 255])
                 );
                 if matches!(voice, TrayVoice::Muted | TrayVoice::Deafened) {
                     assert!(
@@ -764,11 +764,11 @@ mod tests {
     }
 
     #[test]
-    fn the_logo_is_marigold_and_unread_adds_a_red_dot() {
+    fn the_logo_is_violet_and_unread_adds_a_red_dot() {
         let plain = super::Artwork::Default.tray(32, false).unwrap();
         let unread = super::Artwork::Default.tray(32, true).unwrap();
         assert_eq!((plain.width, plain.height), (32, 32));
-        let marigold = |pixel: &[u8]| pixel == [0xff, 0xbf, 0x47, 255];
+        let violet = |pixel: &[u8]| pixel == [0x6d, 0x5d, 0xfc, 255];
         let red = |pixel: &[u8]| pixel == [0xf0, 0x54, 0x5e, 255];
         assert!(
             plain
@@ -776,7 +776,7 @@ mod tests {
                 .as_chunks::<4>()
                 .0
                 .iter()
-                .any(|pixel| marigold(pixel))
+                .any(|pixel| violet(pixel))
         );
         assert!(
             !plain
@@ -792,7 +792,7 @@ mod tests {
                 .as_chunks::<4>()
                 .0
                 .iter()
-                .any(|pixel| marigold(pixel))
+                .any(|pixel| violet(pixel))
         );
         // The dot is in the bottom-right corner.
         let corner = (24 * 32 + 24) * 4;

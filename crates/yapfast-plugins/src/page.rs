@@ -118,10 +118,10 @@ pub enum Helper {
     /// Its memory in bytes, sampled only while the page is open, where this
     /// system reports it.
     Running { memory: Option<u64> },
-    /// The helper binary isn't beside Yapfast's. Everything else works.
+    /// The helper binary isn't beside Accord's. Everything else works.
     Missing,
     /// It crashed three times in a minute, so plugins stay off until
-    /// Yapfast starts again.
+    /// Accord starts again.
     Crashed,
 }
 
@@ -178,7 +178,7 @@ pub struct Installed {
     /// Its recent log lines, oldest first.
     pub log: Vec<LogLine>,
     /// What its code costs: processor time and calls in the last ten
-    /// seconds and since Yapfast started, and its memory.
+    /// seconds and since Accord started, and its memory.
     pub usage: Usage,
     /// Where it runs: everywhere, unless the person turned it off in some
     /// servers or DMs, or chose the few it runs in.
@@ -477,7 +477,7 @@ pub enum FetchError {
     NoManifest,
     /// The module, at this path, is a Git LFS pointer.
     LfsPointer(String),
-    /// The manifest isn't one this Yapfast can use, and why.
+    /// The manifest isn't one this Accord can use, and why.
     BadManifest(String),
     /// Over the 64 MiB fetch cap.
     TooLarge,
@@ -557,7 +557,7 @@ pub struct Review {
     pub powerful: Vec<String>,
 }
 
-/// The capabilities that reach nothing past Yapfast's own window: what a
+/// The capabilities that reach nothing past Accord's own window: what a
 /// plugin may ask for and still be called one that asks for nothing risky.
 const HARMLESS: [&str; 12] = [
     "storage",
@@ -1003,7 +1003,7 @@ fn permission_tone(cap: Capability) -> Tone {
 
 /// The review's line for a plugin whose manifest says `on_failure: "block"`.
 pub const HOLDS_MESSAGES: &str =
-    "If this plugin fails or takes too long to check a message, Yapfast won't send it.";
+    "If this plugin fails or takes too long to check a message, Accord won't send it.";
 
 /// Capabilities, destinations and the warning for message access with network access.
 pub fn permission_lines(capabilities: &[String], hosts: &[String]) -> Vec<Line> {
@@ -1450,7 +1450,7 @@ impl Fixture {
                     &format!("org.example.sample-{index}"),
                     &format!("Sample {index}"),
                     "A sample plugin, to fill the list.",
-                    "Yapfast",
+                    "Accord",
                     ["Chat", "Appearance", "Utilities"][index % 3],
                     &["storage"],
                     &[],
@@ -2129,7 +2129,7 @@ mod tests {
         let (text, tone) = capability("keys.read");
         assert_eq!(
             text,
-            "Sees which keys you press anywhere in Yapfast (not what you type into other apps)"
+            "Sees which keys you press anywhere in Accord (not what you type into other apps)"
         );
         assert_eq!(tone, Tone::Danger);
         let review = Review {

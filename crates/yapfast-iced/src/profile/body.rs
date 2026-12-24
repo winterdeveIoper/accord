@@ -355,7 +355,7 @@ pub(super) fn profile_body<'a>(
     }
     // The sections plugins add to a person's card and full profile
     // (`profile.section`), each a section as Member Since and Roles are,
-    // after Yapfast's own.
+    // after Accord's own.
     #[cfg(feature = "plugins")]
     {
         body = body.extend(crate::plugin_slots::profile_sections(
@@ -1319,7 +1319,7 @@ fn mutual_line<'a>(
                 .height(18)
         ];
         for (index, friend) in profile.friends.iter().take(3).enumerate() {
-            // Yapfast's own: a face names its person when pointed at.
+            // Accord's own: a face names its person when pointed at.
             let face =
                 container(ctx.avatar(friend.avatar.as_deref(), &friend.name, 16.0, 8.0, 1.0))
                     .padding(1)

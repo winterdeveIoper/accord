@@ -47,7 +47,7 @@ pub fn link_code(link: &str) -> Option<&str> {
 }
 
 /// What looking up an invite to something other than a server, such as a
-/// friend or a group DM, answers: Yapfast joins only servers.
+/// friend or a group DM, answers: Accord joins only servers.
 pub const NOT_A_SERVER: &str = "This invite isn't to a server.";
 
 /// The code in what someone typed or pasted into Join a Server: a link, as
@@ -93,7 +93,7 @@ pub struct Preview {
 impl Preview {
     /// The preview of an invite object; none for one that isn't to a
     /// server's channel, such as a friend or group DM invite, which
-    /// Yapfast doesn't join.
+    /// Accord doesn't join.
     pub fn of(invite: &Value) -> Option<Self> {
         let guild = &invite["guild"];
         let channel = &invite["channel"];

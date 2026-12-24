@@ -278,7 +278,7 @@ impl Session {
             {
                 yapfast_plugin_api::capability::FileScope::Home => crate::files::home()
                     .ok_or_else(|| HostReturn::Error {
-                        message: "this computer has no home folder Yapfast can find".to_owned(),
+                        message: "this computer has no home folder Accord can find".to_owned(),
                     })?,
                 yapfast_plugin_api::capability::FileScope::Disk => crate::files::disk(),
             }
@@ -467,7 +467,7 @@ impl Session {
                 &plugin,
                 id,
                 HostReturn::Error {
-                    message: format!("Yapfast couldn't listen on this computer: {error}"),
+                    message: format!("Accord couldn't listen on this computer: {error}"),
                 },
             ),
         }

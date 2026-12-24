@@ -23,7 +23,7 @@ fn a_plugin_badges_the_rail_and_needs_ui_modify_to_change_it() {
     let own = serde_json::json!({ "place": "rail_item", "id": "online", "name": "3 online" });
     assert!(
         matches!(session.answer(&shared, &plugin, mark(own)), HostReturn::Error { message } if message.contains("ui.modify")),
-        "a label is a change of Yapfast's list"
+        "a label is a change of Accord's list"
     );
     let home_badge = serde_json::json!({ "place": "home", "badges": [{ "text": "…" }] });
     assert_eq!(session.answer(&shared, &plugin, mark(home_badge)), yes);

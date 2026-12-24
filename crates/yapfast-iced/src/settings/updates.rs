@@ -45,7 +45,7 @@ impl<'a> Page<'a> {
             parts.push(form::note(
                 theme,
                 i18n::fill(
-                    tr("You installed Yapfast with {}, so update it there."),
+                    tr("You installed Accord with {}, so update it there."),
                     &[&shown.manager],
                 ),
             ));
@@ -53,7 +53,7 @@ impl<'a> Page<'a> {
         let status = match shown.status {
             UpdateStatus::Checking => tr("Checking for updates…").to_owned(),
             UpdateStatus::Current => tr("You're up to date.").to_owned(),
-            UpdateStatus::Available => i18n::fill(tr("Yapfast {} is available."), &[&shown.latest]),
+            UpdateStatus::Available => i18n::fill(tr("Accord {} is available."), &[&shown.latest]),
             UpdateStatus::Skipped => i18n::fill(
                 tr("You skipped {}. We'll tell you about the next one."),
                 &[&shown.latest],

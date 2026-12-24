@@ -1065,7 +1065,7 @@ pub fn profile_pictures(ctx: crate::ctx::Ctx<'_>) -> Vec<String> {
     urls
 }
 
-/// The profile's ink, ground and the rest, from its theme or Yapfast's.
+/// The profile's ink, ground and the rest, from its theme or Accord's.
 pub fn inks(ctx: crate::ctx::Ctx<'_>, look: &Look, mode: Mode) -> look::Inks {
     let themed = ctx
         .themes

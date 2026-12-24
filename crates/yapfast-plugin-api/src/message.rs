@@ -1,4 +1,4 @@
-//! What crosses the pipe between Yapfast and the plugin helper.
+//! What crosses the pipe between Accord and the plugin helper.
 //!
 //! These are the payloads of the [`crate::frame`] kinds: the parent asks the
 //! helper to run something, the helper reports back, and a guest's host calls
@@ -318,13 +318,13 @@ pub enum InputEvent {
     /// click is the person's gesture for the plugin.
     Clicked { from: String, id: String },
     /// The person clicked a channel or DM row of the sidebar in one of the
-    /// ways the manifest's `row_clicks` takes: Yapfast didn't open the room,
+    /// ways the manifest's `row_clicks` takes: Accord didn't open the room,
     /// and the plugin does what it means. `click` is `ctrl`, `shift`, `alt`,
     /// `ctrl+shift` or `middle`. It is the person's gesture.
     RowClick { room: String, click: String },
     /// The person dragged a channel, thread or DM row of the sidebar onto a
     /// drop zone the manifest's `row_drags` names, and let go: `zone` is
-    /// `beside` (the conversation's right half). Yapfast did nothing else
+    /// `beside` (the conversation's right half). Accord did nothing else
     /// with it; it is the person's gesture, so the plugin may answer with
     /// `ui.open_beside`.
     RowDrop { room: String, zone: String },
@@ -370,7 +370,7 @@ pub enum InputEvent {
 /// Hiding is display only: nothing is deleted, nothing is sent, and turning the
 /// plugin off brings the row back. Both flags need `messages.filter`.
 ///
-/// What none of these can reach is the row's author, its time or Yapfast's
+/// What none of these can reach is the row's author, its time or Accord's
 /// own badges: an annotation is a line of its own under the text, a mark only
 /// styles words the message already says, and a card is drawn below the
 /// message with the plugin's name on it.
@@ -510,7 +510,7 @@ impl Decoration {
 pub struct Annotation {
     pub text: String,
     /// `normal`, `muted`, `accent`, `success` or `warning`; never `danger`,
-    /// which is Yapfast's own.
+    /// which is Accord's own.
     #[serde(default)]
     pub tone: String,
     /// A colour of its own, `#rrggbb`, in place of the tone's.
@@ -585,7 +585,7 @@ pub struct AuthorBadge {
     /// `muted`.
     #[serde(default, skip_serializing_if = "String::is_empty")]
     pub look: String,
-    /// One of Yapfast's icons by name (`ui::ICONS`) before its words; with
+    /// One of Accord's icons by name (`ui::ICONS`) before its words; with
     /// no words, the icon alone, as a role's icon beside a name. An unknown
     /// name is left out.
     #[serde(default, skip_serializing_if = "String::is_empty")]
@@ -596,7 +596,7 @@ pub struct AuthorBadge {
     pub images: Vec<BadgePicture>,
 }
 
-/// One picture on a badge: a Discord CDN address (drawn through Yapfast's own
+/// One picture on a badge: a Discord CDN address (drawn through Accord's own
 /// picture store, as an avatar is), or an `https://` address on a host the
 /// plugin's manifest lists with `images.web`. What Discord's profile badges
 /// and a role's icon are drawn as.
@@ -639,7 +639,7 @@ impl BadgePicture {
     }
 }
 
-/// How a plugin's badge is drawn, each as one of Yapfast's own: `Solid` is
+/// How a plugin's badge is drawn, each as one of Accord's own: `Solid` is
 /// the APP tag's face (a ground in its colour, white bold words), `Tint` a
 /// faint ground of its colour with its words in it, `Plain` its words alone in
 /// its colour, as the time after a name.
@@ -868,7 +868,7 @@ fn check_tip(tip: &str) -> Result<(), String> {
 #[serde(deny_unknown_fields)]
 pub struct InlinePicture {
     /// A Discord CDN address (`cdn.discordapp.com` or `media.discordapp.net`,
-    /// fetched through Yapfast's own session) or `emoji:<id>` for a custom
+    /// fetched through Accord's own session) or `emoji:<id>` for a custom
     /// emoji's picture.
     pub src: String,
     /// The words it goes beside, every place the text says them.
@@ -898,7 +898,7 @@ fn emoji_address(id: &str) -> Option<String> {
         .then(|| format!("https://cdn.discordapp.com/emojis/{id}.webp?size=48"))
 }
 
-/// `src` as a picture Yapfast fetches through its own session: a Discord CDN
+/// `src` as a picture Accord fetches through its own session: a Discord CDN
 /// address as it is, `emoji:<id>` as the emoji's picture, anything else
 /// `None`.
 fn discord_picture(src: &str) -> Option<String> {
@@ -1476,7 +1476,7 @@ mod decoration_tests {
         assert!(check(serde_json::json!({ "text": "moc.elgoog\u{202E}" })).is_err());
         assert!(
             check(serde_json::json!({ "text": "ok", "tone": "danger" })).is_err(),
-            "danger is Yapfast's own tone"
+            "danger is Accord's own tone"
         );
         assert!(
             check(serde_json::json!({ "text": "ok", "author": "someone else" })).is_err(),
@@ -1494,7 +1494,7 @@ mod decoration_tests {
         assert!(Mark::check_all(&serde_json::json!([{ "text": "", "style": "bold" }])).is_err());
         assert!(
             Mark::check_all(&serde_json::json!([{ "text": "a", "style": "danger" }])).is_err(),
-            "no mark wears Yapfast's danger tone"
+            "no mark wears Accord's danger tone"
         );
         assert!(
             Mark::check_all(&serde_json::json!([{ "text": "a", "style": "bold", "replace": "b" }]))
@@ -1542,7 +1542,7 @@ pub struct DecorateRequest {
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub stickers: Vec<String>,
     /// The row above it in the timeline, by message and by its author's id
-    /// (bare), as the timeline Yapfast keeps has them; empty for the first
+    /// (bare), as the timeline Accord keeps has them; empty for the first
     /// row kept, or when the row above is a notice (a join, a pin).
     #[serde(default, skip_serializing_if = "String::is_empty")]
     pub previous_message: String,
@@ -1609,7 +1609,7 @@ pub struct MemberBadge {
     /// As an author badge's: `solid`, `tint` or `plain` ([`BadgeLook`]).
     #[serde(default, skip_serializing_if = "String::is_empty")]
     pub look: String,
-    /// As an author badge's: one of Yapfast's icons, alone when there are no
+    /// As an author badge's: one of Accord's icons, alone when there are no
     /// words.
     #[serde(default, skip_serializing_if = "String::is_empty")]
     pub icon: String,

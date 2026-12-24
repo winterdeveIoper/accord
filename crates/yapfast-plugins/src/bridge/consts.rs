@@ -45,7 +45,7 @@ pub(super) const SEND_LIMIT: usize = 5;
 pub(super) const SEND_WINDOW: Duration = Duration::from_secs(10);
 
 /// The largest picture a plugin may bring for `discord.add_emoji`, and for
-/// `discord.add_sticker`: Discord's own caps, so what Yapfast carries is what
+/// `discord.add_sticker`: Discord's own caps, so what Accord carries is what
 /// Discord would take.
 pub(super) const MAX_ADDED_EMOJI_BYTES: usize = 256 << 10;
 

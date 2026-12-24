@@ -28,7 +28,7 @@ use super::install::digest;
 /// listed in with a pull request (its README says how).
 pub const CATALOG_URL: &str = "https://raw.githubusercontent.com/yapfast/themes/main/catalog.json";
 
-/// The catalog version this Yapfast reads. A later one is refused whole, as
+/// The catalog version this Accord reads. A later one is refused whole, as
 /// its entries may mean something this build doesn't know.
 pub const CATALOG_VERSION: u64 = 1;
 
@@ -490,7 +490,7 @@ struct CatalogFile {
     themes: Vec<serde_json::Value>,
 }
 
-/// Reads the catalog. One that isn't JSON, or is a version this Yapfast
+/// Reads the catalog. One that isn't JSON, or is a version this Accord
 /// doesn't read, is refused; an entry that's wrong is left out and named in
 /// [`Catalog::skipped`], and the rest still list. A second entry with an id
 /// already listed is left out too.
@@ -502,7 +502,7 @@ pub fn read_catalog(bytes: &[u8]) -> Result<Catalog, String> {
         .map_err(|error| format!("The theme catalog couldn't be read: {error}"))?;
     if file.version == 0 || file.version > CATALOG_VERSION {
         return Err(format!(
-            "The theme catalog is version {}, and this Yapfast reads version {CATALOG_VERSION}; an update may read it",
+            "The theme catalog is version {}, and this Accord reads version {CATALOG_VERSION}; an update may read it",
             file.version
         ));
     }
@@ -774,7 +774,7 @@ mod tests {
     fn a_listing_with_turned_or_hidden_text_is_left_out() {
         for (key, value) in [
             ("name", "Yap\u{202e}fast"),
-            ("author", "Ada\nYapfast team"),
+            ("author", "Ada\nAccord team"),
             ("description", "Safe\u{200b}."),
         ] {
             let mut entry: serde_json::Value = serde_json::from_str(&listing()).unwrap();

@@ -349,6 +349,20 @@ impl AuditLogPage {
         self.rows.extend(rows);
     }
 
+    /// A page as Discord sent it, for a client without an [`Application`].
+    #[cfg(feature = "discord")]
+    pub fn read(log: &Value, server: &yapfast_discord::marked::MarkedServer) -> Self {
+        let mut page = Self::default();
+        let known = Known {
+            name: &server.name,
+            id: &server.id,
+            place: Some(server),
+        };
+        let log = crate::discord_text::audit_log::parse(log);
+        page.take(&AuditQuery::default(), log, &known);
+        page
+    }
+
     /// What to ask Discord for to show `user`'s and `action`'s entries
     /// from the newest, or `None` while it's busy, as Discord's client
     /// ignores a filter then.
@@ -414,26 +428,36 @@ impl AuditLogPage {
 /// What the open server knows, for naming the channels, roles and emoji
 /// entries refer to.
 pub(super) struct Known<'a> {
-    pub app: &'a Application,
-    pub server: &'a str,
+    name: &'a str,
+    /// As Discord has it.
+    id: &'a str,
+    #[cfg(feature = "discord")]
+    place: Option<&'a yapfast_discord::marked::MarkedServer>,
+}
+
+impl Application {
+    pub(super) fn audit_known<'a>(&'a self, server: &'a str) -> Known<'a> {
+        let mut servers = self.state.servers.iter();
+        let listed = servers.find(|known| known.id == server);
+        Known {
+            name: listed.map_or("", |known| &known.name),
+            id: discord::parse_server(server).unwrap_or_default(),
+            #[cfg(feature = "discord")]
+            place: self.discord_place(server).map(|(server, _, _)| server),
+        }
+    }
 }
 
 impl Known<'_> {
     fn guild(&self) -> String {
-        self.app
-            .state
-            .servers
-            .iter()
-            .find(|known| known.id == self.server)
-            .map(|known| known.name.clone())
-            .unwrap_or_default()
+        self.name.to_owned()
     }
 
     /// A channel as Discord's log names it: `#name` for one that holds
     /// messages, `name` for a voice channel, category or thread.
     fn channel(&self, id: &str) -> Option<String> {
         #[cfg(feature = "discord")]
-        if let Some((server, _, _)) = self.app.discord_place(self.server) {
+        if let Some(server) = self.place {
             if let Some(channel) = server.text_channels.iter().find(|channel| channel.id == id) {
                 return Some(format!("#{}", channel.name));
             }
@@ -456,7 +480,7 @@ impl Known<'_> {
 
     fn role(&self, id: &str) -> Option<String> {
         #[cfg(feature = "discord")]
-        if let Some((server, _, _)) = self.app.discord_place(self.server) {
+        if let Some(server) = self.place {
             return server.role_names.get(id).cloned();
         }
         let _ = id;
@@ -465,7 +489,7 @@ impl Known<'_> {
 
     fn emoji(&self, id: &str) -> Option<String> {
         #[cfg(feature = "discord")]
-        if let Some((server, _, _)) = self.app.discord_place(self.server) {
+        if let Some(server) = self.place {
             return server
                 .emojis
                 .iter()
@@ -478,7 +502,7 @@ impl Known<'_> {
 
     /// The server's id, as Discord has it.
     fn guild_id(&self) -> &str {
-        discord::parse_server(self.server).unwrap_or_default()
+        self.id
     }
 }
 
@@ -745,7 +769,7 @@ impl Render<'_> {
             (None, None) => "Unknown User".to_owned(),
         };
         // AutoMod's rows show its avatar in Discord's client, not the
-        // user's; Yapfast has none to show.
+        // user's; Accord has none to show.
         let automod = matches!(entry.action, 143..=146);
         Some(AuditRow {
             id: entry.id.parse().unwrap_or_default(),

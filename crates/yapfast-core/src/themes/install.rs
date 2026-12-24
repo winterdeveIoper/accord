@@ -165,7 +165,7 @@ impl Themes {
         self.installed_and_refused().0
     }
 
-    /// The installed themes this Yapfast reads, and those it refuses with
+    /// The installed themes this Accord reads, and those it refuses with
     /// why, by id, so the window can say so instead of leaving one out
     /// without a word.
     pub fn installed_and_refused(&self) -> (Vec<Installed>, Vec<(String, String)>) {
@@ -211,7 +211,7 @@ impl Themes {
 
     fn load(&self, id: &str, entry: &Entry) -> Result<Installed> {
         if !is_address(&entry.store) {
-            anyhow::bail!("its store directory isn't one Yapfast names");
+            anyhow::bail!("its store directory isn't one Accord names");
         }
         let folder = self.root.join(STORE).join(&entry.store);
         let text = fs::read_to_string(folder.join(MANIFEST))

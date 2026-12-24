@@ -1,6 +1,6 @@
 //! Discord server onboarding questions and membership verification (rules
 //! screening). When a user joins or opens a server whose onboarding prompts
-//! are unfinished or whose member status is still `pending`, Yapfast opens
+//! are unfinished or whose member status is still `pending`, Accord opens
 //! this flow natively in place of the conversation so they can answer the
 //! questions, accept the rules, and start talking without leaving the app.
 

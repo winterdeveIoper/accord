@@ -939,7 +939,7 @@ fn friends_shown<'a>(ctx: crate::ctx::Ctx<'a>) -> Vec<&'a Friend> {
         .filter(|friend| query.is_empty() || friend.name.to_lowercase().contains(&query))
         .collect();
     // What plugins mark friends with (`ui.mark_place` `friend`): hidden ones
-    // leave the list, and an order sorts the rest, Yapfast's after them.
+    // leave the list, and an order sorts the rest, Accord's after them.
     #[cfg(feature = "plugins")]
     crate::plugin_slots::order_friends(ctx.state, &mut shown);
     shown

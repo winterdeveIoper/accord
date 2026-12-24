@@ -1,4 +1,4 @@
-//! The gateway session: connecting, then answering Yapfast's requests and
+//! The gateway session: connecting, then answering Accord's requests and
 //! taking in Discord's events until the connection ends, and reconnecting.
 
 use std::{
@@ -30,7 +30,7 @@ use crate::{
     token,
 };
 
-/// What outlasts a session: the handle's channels and what Yapfast has on screen.
+/// What outlasts a session: the handle's channels and what Accord has on screen.
 pub(super) struct Shared {
     pub(super) snapshots: watch::Sender<Arc<Snapshot>>,
     pub(super) live: broadcast::Sender<Live>,
@@ -54,7 +54,7 @@ pub(super) struct Shared {
     pub(super) plugin_activity: Option<Arc<Value>>,
     /// What is asked before activities are published.
     pub(super) presence_filter: Option<crate::presence_filter::Filter>,
-    /// Nobody has used Yapfast since then, in Unix milliseconds, and whether
+    /// Nobody has used Accord since then, in Unix milliseconds, and whether
     /// it may show idle; see [`settings::Away`].
     pub(super) inactive: Option<(u64, bool, Option<u64>)>,
     /// The server and channel or thread on screen, and a thread beside it,
@@ -180,13 +180,13 @@ pub(super) async fn run(
                 continue;
             }
             break (
-                "Discord refused the Gateway configuration. Check for a Yapfast update.",
+                "Discord refused the Gateway configuration. Check for a Accord update.",
                 false,
             );
         }
         if error.is::<TooManyIdentifies>() {
             break (
-                "Discord keeps ending the connection, so Yapfast stopped reconnecting. Restart Yapfast to try again.",
+                "Discord keeps ending the connection, so Accord stopped reconnecting. Restart Accord to try again.",
                 false,
             );
         }
@@ -221,14 +221,14 @@ pub(super) async fn run(
         };
         snapshot.voice.clear();
     });
-    // Keep answering until Yapfast drops the handles.
+    // Keep answering until Accord drops the handles.
     while let Some(request) = requests.recv().await {
         refuse(request, &mut shared);
     }
 }
 
 /// Discord refreshed the login, in READY or in its answer to a changed
-/// username, and the one Yapfast identified with is to go: requests,
+/// username, and the one Accord identified with is to go: requests,
 /// identifying again, the credential store and the files kept all take the
 /// new one. The gateway takes it from READY itself.
 pub(super) async fn relogin(api: &Arc<Api>, earlier: &str, token: &str) {

@@ -6,7 +6,7 @@
 //! Microphones open in raw mode unless [`super::set_windows_effects`] says
 //! otherwise: Windows then skips the effects it, or a driver, would run on
 //! them ("device default effects", "audio enhancements"), whose noise
-//! suppression muffles a voice that Yapfast's own suppressor works on again.
+//! suppression muffles a voice that Accord's own suppressor works on again.
 //! A device without raw mode opens with its effects.
 //!
 //! WebRTC's Windows device module names each device by its endpoint id, as
@@ -137,7 +137,7 @@ pub fn full_speed(on: bool) {
         )
     };
     if let Err(error) = set {
-        tracing::debug!(%error, "Windows keeps its power throttling for Yapfast");
+        tracing::debug!(%error, "Windows keeps its power throttling for Accord");
     }
     // SAFETY: plain calls, each timeBeginPeriod balanced by a timeEndPeriod.
     unsafe {
@@ -590,7 +590,7 @@ impl Input {
 pub use others::{others, window_audio, window_programs};
 
 /// Other applications' sound, through process loopback: one stream of
-/// everything the system plays but Yapfast's own processes, from Windows 10's
+/// everything the system plays but Accord's own processes, from Windows 10's
 /// 2004 update on. It can't leave out other applications, so `skip` has no
 /// effect here: another Discord client's call reaches the stream too.
 ///
@@ -645,7 +645,7 @@ mod others {
     /// How often the capture thread looks for `stop` while nothing plays.
     const STOP_CHECK_MS: u32 = 100;
 
-    /// How many processes above this one a walk looks through for Yapfast's
+    /// How many processes above this one a walk looks through for Accord's
     /// own: more than any launcher's chain, and enough that a snapshot naming
     /// a cycle of them ends.
     const LOOK_UP: usize = 64;
@@ -671,7 +671,7 @@ mod others {
         );
         anyhow::ensure!(
             process != yapfast_process()? && process != std::process::id(),
-            "Cannot share Yapfast's own audio"
+            "Cannot share Accord's own audio"
         );
         capture(Some(process), heard, stop)
     }
@@ -737,7 +737,7 @@ mod others {
                     channels: 2,
                     float: true,
                 };
-                // Yapfast's own tree is left out of everything, unless a window
+                // Accord's own tree is left out of everything, unless a window
                 // of another's is asked for, whose tree alone is heard.
                 let target = match process {
                     Some(process) => Ok(process),
@@ -921,11 +921,11 @@ mod others {
         }
     }
 
-    /// The process whose tree is Yapfast's own: the Yapfast that started this
-    /// stream worker, or this process when it's Yapfast itself.
+    /// The process whose tree is Accord's own: the Accord that started this
+    /// stream worker, or this process when it's Accord itself.
     ///
     /// Everything that tree plays is left out of what's heard, so it must never
-    /// be smaller than Yapfast's own: leaving out only this worker would hear
+    /// be smaller than Accord's own: leaving out only this worker would hear
     /// the window's call and share it back to the people in it. So a process
     /// list Windows won't give is an error here, not a guess at this process
     /// alone.
@@ -935,7 +935,7 @@ mod others {
         // closed before returning, whichever way that is.
         unsafe {
             let snapshot = CreateToolhelp32Snapshot(TH32CS_SNAPPROCESS, 0).context(
-                "Windows wouldn't list its processes, so there's no telling which sound is Yapfast's",
+                "Windows wouldn't list its processes, so there's no telling which sound is Accord's",
             )?;
             let listed = |process: u32| {
                 let mut entry = PROCESSENTRY32W {
@@ -953,7 +953,7 @@ mod others {
                 String::from_utf16_lossy(&entry.szExeFile[..length.unwrap_or(260)]).to_lowercase()
             };
             let mut here = listed(own).context(
-                "Windows wouldn't list this process, so there's no telling which sound is Yapfast's",
+                "Windows wouldn't list this process, so there's no telling which sound is Accord's",
             )?;
             let running = name(&here);
             // The processes above this one, nearest first, as many as the
@@ -972,11 +972,11 @@ mod others {
         }
     }
 
-    /// Yapfast's own process: the nearest process in `above`, which lists the
+    /// Accord's own process: the nearest process in `above`, which lists the
     /// ones above this one nearest first with the program each runs, that runs
-    /// Yapfast's own program. That's the window that started this stream
-    /// worker; nothing between the two plays Yapfast's sound, so a shell or a
-    /// debugger passes. When nothing above does, this process is Yapfast's
+    /// Accord's own program. That's the window that started this stream
+    /// worker; nothing between the two plays Accord's sound, so a shell or a
+    /// debugger passes. When nothing above does, this process is Accord's
     /// whole tree itself.
     fn yapfasts(own: u32, running: &str, above: Vec<(u32, String)>) -> u32 {
         above
@@ -1010,9 +1010,9 @@ mod others {
             assert_eq!(packet.capacity(), room, "a packet copied into no new room");
         }
 
-        /// The window that started the worker is Yapfast's own process, found
+        /// The window that started the worker is Accord's own process, found
         /// past whatever else is between them; a worker started by anything
-        /// else is Yapfast's whole tree itself.
+        /// else is Accord's whole tree itself.
         #[test]
         fn the_window_that_started_the_worker_is_yapfast() {
             let above = |processes: &[(u32, &str)]| {
@@ -1033,12 +1033,12 @@ mod others {
                     above(&[(300, "cmd.exe"), (200, "yapfast.exe")])
                 ),
                 200,
-                "a shell between them plays nothing of Yapfast's"
+                "a shell between them plays nothing of Accord's"
             );
             assert_eq!(
                 yapfasts(400, "yapfast.exe", above(&[(300, "explorer.exe")])),
                 400,
-                "started by something else, the worker is all of Yapfast there is"
+                "started by something else, the worker is all of Accord there is"
             );
             assert_eq!(yapfasts(400, "yapfast.exe", above(&[])), 400);
         }

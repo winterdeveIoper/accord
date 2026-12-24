@@ -31,7 +31,7 @@ pub(crate) fn preview() -> (App, tempfile::TempDir) {
 }
 
 /// The window on `folder`'s data: the preview, or else the sign-in screen
-/// of a Yapfast that has no account yet.
+/// of a Accord that has no account yet.
 pub(super) fn start(folder: &tempfile::TempDir, preview: bool) -> App {
     install_fonts();
     // Simulate an English system. A saved choice overrides it on this thread.

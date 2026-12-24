@@ -265,13 +265,13 @@ impl HookRun {
 /// hands an answer to a waiting call here before the scheduler would queue
 /// it, so the wait holds no lock the reader needs.
 ///
-/// The time a guest spends held in such a wait is Yapfast's, not the guest's:
+/// The time a guest spends held in such a wait is Accord's, not the guest's:
 /// the call's [`Clock`] stops while it lasts, and the watchdog moves the
 /// call's deadline later by it. A wait can't end exactly where it was told to:
 /// a thread waiting on Windows wakes on the system's timer tick, up to 15.6 ms
 /// late, so a wait that gave up 3 ms before the deadline left the guest back
 /// in its own code after it, and the watchdog cancelled a plugin that had done
-/// nothing but wait for Yapfast ("yf_input: timeout").
+/// nothing but wait for Accord ("yf_input: timeout").
 pub mod answers {
     use std::cell::{Cell, RefCell};
     use std::collections::HashMap;
@@ -305,7 +305,7 @@ pub mod answers {
     ///
     /// The deadline the watchdog holds is the guest's own time: a guest that is
     /// held isn't running, a cancel couldn't reach it before the wait ends
-    /// anyway, and what the wait costs is Yapfast's lateness. Waits stay
+    /// anyway, and what the wait costs is Accord's lateness. Waits stay
     /// bounded where they were, by [`SYNC_WAIT`] and the call's deadline as it
     /// was set, so a call takes at most twice its budget in all.
     #[derive(Debug, Default)]

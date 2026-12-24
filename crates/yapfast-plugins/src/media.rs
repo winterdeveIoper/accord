@@ -1,13 +1,13 @@
-//! `media.get`: the bytes of a picture Yapfast already keeps.
+//! `media.get`: the bytes of a picture Accord already keeps.
 //!
 //! §17.2 of the plan asks for an attachment's, an avatar's or an emoji's bytes
 //! by URL, capped, and with no token: a plugin reads a text attachment or
-//! transforms an image without ever holding what Yapfast signs its requests
+//! transforms an image without ever holding what Accord signs its requests
 //! with.
 //!
 //! The bytes come from the picture store and from nowhere else. That is the
 //! whole security argument: a plugin can read what the conversation on screen
-//! has already shown, and cannot make Yapfast fetch a URL on its behalf, which
+//! has already shown, and cannot make Accord fetch a URL on its behalf, which
 //! would be a request the network gate never saw and the manifest never
 //! declared. A URL the store doesn't hold is refused with a sentence saying so.
 //!

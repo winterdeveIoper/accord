@@ -1,4 +1,4 @@
-//! The pieces Yapfast's iced client builds its screens from, knowing
+//! The pieces Accord's iced client builds its screens from, knowing
 //! nothing of the core or of the app: the theme's colours and the styles
 //! drawn from them, the fonts, the icons, the controls, forms, sheets and
 //! dialog frames, the call's tiles, the picture viewer's frame, and the

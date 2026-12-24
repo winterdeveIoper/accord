@@ -987,7 +987,7 @@ pub fn composer_look(ctx: crate::ctx::Ctx<'_>) -> Look {
     } else if let Some(timed_out) = &timed_out {
         timed_out.as_str()
     } else if discord && !state.discord_online && state.discord_stopped.is_none() {
-        tr("Discord is disconnected. Yapfast is reconnecting.")
+        tr("Discord is disconnected. Accord is reconnecting.")
     } else if discord {
         ""
     } else if !state.trusted {
@@ -1437,7 +1437,7 @@ fn composer_box<'a>(ctx: crate::ctx::Ctx<'a>, look: &Look) -> Element<'a, Messag
             opens(Tab::Stickers).filter(|_| state.can_pick_stickers()),
         )));
     }
-    // A plugin's buttons sit with Yapfast's own, before the emoji's. They
+    // A plugin's buttons sit with Accord's own, before the emoji's. They
     // answer about the open room, as the composer's `composer.*` calls do.
     #[cfg(feature = "plugins")]
     {

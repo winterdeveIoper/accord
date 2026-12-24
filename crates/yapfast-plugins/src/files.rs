@@ -246,7 +246,7 @@ pub fn thumbnail(root: &Root, request: &FsThumbnail) -> Result<Thumbnail, String
     reader.limits(limits);
     let picture = reader
         .decode()
-        .map_err(|error| format!("`{}` isn't a picture Yapfast reads: {error}", request.path))?;
+        .map_err(|error| format!("`{}` isn't a picture Accord reads: {error}", request.path))?;
     let small = picture.thumbnail(side, side);
     let mut png = std::io::Cursor::new(Vec::new());
     small

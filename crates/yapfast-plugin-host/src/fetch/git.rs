@@ -259,7 +259,7 @@ fn clone(source: &Source, destination: &Path) -> anyhow::Result<()> {
             limits::MAX_FETCH_SECONDS
         ),
         Trip::Size => bail!(
-            "`{}` is larger than the {} MiB a fetch may use, so it was stopped; Yapfast installs \
+            "`{}` is larger than the {} MiB a fetch may use, so it was stopped; Accord installs \
              one plugin, not a history{}",
             source.repo,
             limits::MAX_FETCH_BYTES >> 20,

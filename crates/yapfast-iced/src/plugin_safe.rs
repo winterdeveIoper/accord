@@ -1,6 +1,6 @@
-//! "Yapfast didn't close properly": safe mode's question about the last run
+//! "Accord didn't close properly": safe mode's question about the last run
 //! (`yapfast_core::plugins::safe_mode`), asked in a dialog over the dimmed
-//! window, like Yapfast's other questions, until the person answers.
+//! window, like Accord's other questions, until the person answers.
 
 use iced::{
     Element, Length,
@@ -32,7 +32,7 @@ pub fn view<'a>(later: bool, ctx: Ctx<'a>) -> Option<Element<'a, Message>> {
     let theme = ctx.look.theme;
     let mut body: Vec<Element<'a, Message>> = vec![
         ctx.look
-            .dialog_head("Yapfast didn't close properly", Message::PluginCrashLater),
+            .dialog_head("Accord didn't close properly", Message::PluginCrashLater),
         text(crash.sentence())
             .size(theme.type_size("body", 15.0))
             .font(theme.font("body", crate::fonts::REGULAR))

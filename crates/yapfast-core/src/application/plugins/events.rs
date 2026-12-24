@@ -536,7 +536,7 @@ impl Application {
             world.publish_voice(crate::plugins::world::voice_view(&state.voice));
         }
         if let Some(room) = state.selected.as_deref() {
-            // A plugin reads people as Yapfast made them, not as plugins
+            // A plugin reads people as Accord made them, not as plugins
             // dressed them.
             let made = self.plugin_dress.as_ref();
             let messages = made
@@ -734,7 +734,7 @@ impl Application {
 
     /// Tells the plugins with `relationships.read` who became a friend, who
     /// stopped being one, and which friend requests came and went: the
-    /// friends list and the requests Yapfast keeps, compared when either
+    /// friends list and the requests Accord keeps, compared when either
     /// changes. The first read after a plugin starts listening says nothing,
     /// as the member list's does.
     fn plugins_relationships(&mut self) {
@@ -834,7 +834,7 @@ impl Application {
         }
     }
 
-    /// The timeline as Yapfast made it, before plugins dressed anyone.
+    /// The timeline as Accord made it, before plugins dressed anyone.
     pub(in crate::application) fn messages_made(&self) -> &Arc<Vec<Arc<crate::chat::ChatMessage>>> {
         self.plugin_dress
             .as_ref()
@@ -842,7 +842,7 @@ impl Application {
             .map_or(&self.state.messages, |kept| &kept.messages_made)
     }
 
-    /// The member list as Yapfast made it, before plugins dressed anyone.
+    /// The member list as Accord made it, before plugins dressed anyone.
     pub(in crate::application) fn members_made(
         &self,
     ) -> Option<&Arc<Vec<crate::chat::ChatMember>>> {
@@ -868,8 +868,8 @@ impl Application {
     /// the timeline's authors and mentions, the member list, the voice list
     /// and the typing strip. The people on screen are asked about first (a
     /// fresh answer costs nothing), and only rows a plugin changed are
-    /// copied. What Yapfast made is kept beside, so an answer that goes puts
-    /// Yapfast's own back.
+    /// copied. What Accord made is kept beside, so an answer that goes puts
+    /// Accord's own back.
     fn plugins_dress(&mut self) {
         let identifies = self
             .state
@@ -1016,7 +1016,7 @@ impl Application {
             kept.members_shown
         };
         // The voice list and the typing strip are made again by every change
-        // Yapfast hears, so they are dressed where they stand.
+        // Accord hears, so they are dressed where they stand.
         for person in &mut self.state.voice.participants {
             if let Some(name) = look(&person.person).and_then(|identity| {
                 identity
@@ -1063,7 +1063,7 @@ impl Application {
 
     /// Tells the plugins with `people.read` that subscribed to `presence` when a
     /// friend's presence moved, wherever they are and whatever is on screen:
-    /// the friends list Yapfast keeps from Discord's presences, compared when
+    /// the friends list Accord keeps from Discord's presences, compared when
     /// the people lists change. The event has no room, and `"friend": true`.
     /// The first read after a plugin starts listening says nothing.
     fn plugins_friend_presence(&mut self) {
@@ -1109,7 +1109,7 @@ impl Application {
         }
     }
 
-    /// Tells the plugins with `activity.read` when the game Yapfast sees this
+    /// Tells the plugins with `activity.read` when the game Accord sees this
     /// account playing starts and stops: one changing to another is a stop and
     /// a start. The first read after a plugin starts listening says nothing.
     fn plugins_game(&mut self) {
@@ -1204,7 +1204,7 @@ impl Application {
     /// appeared in the open room's member list and who left it, one event per
     /// person, coalesced like presence.
     ///
-    /// The list is the one Yapfast holds for the conversation on screen: in a
+    /// The list is the one Accord holds for the conversation on screen: in a
     /// DM, a group or a small server that is everyone in it, and in a large
     /// server it is the part of the list Discord has sent. The first list of a
     /// conversation says nothing, as presence's does.
@@ -1333,7 +1333,7 @@ impl Application {
         }
         // The timeline is the open room's, which is the room these rows are in:
         // `Action::VisibleMessages` only reports the selected conversation.
-        // As Yapfast made it, not as a plugin's identity dressed it.
+        // As Accord made it, not as a plugin's identity dressed it.
         let timeline = self
             .plugin_dress
             .as_ref()
@@ -1383,7 +1383,7 @@ impl Application {
         let Some(plugins) = self.state.plugins.as_mut() else {
             return;
         };
-        // Asked about as Yapfast made them, before an answer dresses them.
+        // Asked about as Accord made them, before an answer dresses them.
         let request = yapfast_plugin_api::identity::IdentityRequest {
             person,
             server,
@@ -1530,7 +1530,7 @@ impl Application {
                 server.id.clone(),
             )
         });
-        // The people as Yapfast made them, not as a plugin's identity dressed
+        // The people as Accord made them, not as a plugin's identity dressed
         // them.
         let Some(members) = self.members_made().cloned() else {
             return;
@@ -1699,7 +1699,7 @@ impl Application {
         }
     }
 
-    /// Nobody has used Yapfast since `since` (Unix milliseconds), or someone
+    /// Nobody has used Accord since `since` (Unix milliseconds), or someone
     /// is using it again: the plugins with `presence.write` hear
     /// `idle_change` as Discord is told.
     pub(in crate::application) fn plugins_idle_change(&mut self, since: Option<u64>) {

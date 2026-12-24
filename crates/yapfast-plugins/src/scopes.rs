@@ -38,13 +38,13 @@ fn next_change() -> u64 {
     CHANGES.fetch_add(1, Ordering::Relaxed)
 }
 
-/// What Yapfast calls Discord's direct messages and group DMs, as a place.
+/// What Accord calls Discord's direct messages and group DMs, as a place.
 pub const DMS: &str = "dms";
 
 /// Where something happens, as a scope reads it.
 #[derive(Clone, Debug, PartialEq, Eq, Hash)]
 pub enum Place {
-    /// A Discord server, by Yapfast's id for it: `discord:<guild>`.
+    /// A Discord server, by Accord's id for it: `discord:<guild>`.
     Server(String),
     /// Discord's direct messages and group DMs.
     Dms,
@@ -115,7 +115,7 @@ impl Place {
 pub struct Scope {
     /// It runs only in the places listed, rather than everywhere but them.
     pub only: bool,
-    /// The servers listed, by Yapfast's id: `discord:<guild>`.
+    /// The servers listed, by Accord's id: `discord:<guild>`.
     pub servers: BTreeSet<String>,
     /// DMs are listed.
     pub dms: bool,

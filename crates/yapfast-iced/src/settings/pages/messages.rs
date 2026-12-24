@@ -35,9 +35,9 @@ impl<'a> Page<'a> {
             ))
             .switch(
                 theme,
-                prefs.share_typing.unwrap_or(true),
+                prefs.share_typing.unwrap_or(false),
                 Some(super::pref(Pref::ShareTyping(
-                    !prefs.share_typing.unwrap_or(true),
+                    !prefs.share_typing.unwrap_or(false),
                 ))),
             )
             .view(look);

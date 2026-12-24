@@ -130,7 +130,7 @@ async fn reads_history_and_member_lists() {
     assert!(!older.full);
     let older = older.messages;
     assert_eq!(older.len(), 10);
-    assert!(older[0].content.starts_with("Welcome to **Yapfast**"));
+    assert!(older[0].content.starts_with("Welcome to **Accord**"));
     assert_eq!(
         (older[0].reactions[0].count, older[0].reactions[0].me),
         (2, true)
@@ -414,7 +414,7 @@ async fn sends_edits_and_deletes_messages() {
         .send(
             &guild,
             &general,
-            "hello from Yapfast",
+            "hello from Accord",
             sending(&nonce, Some(&message.id)),
             vec![],
         )
@@ -717,7 +717,7 @@ async fn types_and_mentions() {
     } = Fixture::start("types_and_mentions").await;
     let control = reqwest::Client::new();
     let mut live = discord.live();
-    // Bob starts typing, and Yapfast says Alice is typing.
+    // Bob starts typing, and Accord says Alice is typing.
     control
         .post(format!("{server}/_control/typing"))
         .send()

@@ -162,7 +162,7 @@ fn ids(open: &OpenChannel) -> Vec<u64> {
     open.shown.messages.keys().copied().collect()
 }
 
-/// A page as Discord sends it, when Yapfast shows every message on it.
+/// A page as Discord sends it, when Accord shows every message on it.
 fn shown(messages: Vec<Message>) -> Page {
     Page {
         oldest: messages.first().map(Message::order),
@@ -218,7 +218,7 @@ fn the_latest_page_fits_what_was_kept() {
 #[test]
 fn messages_yapfast_does_not_show_still_fill_a_page() {
     let mut open = OpenChannel::new("discord:10:11").unwrap();
-    // Discord sent fifty, the oldest a boost that Yapfast doesn't show.
+    // Discord sent fifty, the oldest a boost that Accord doesn't show.
     let boosted = |messages| Page {
         messages,
         oldest: Some(1050),
@@ -1188,7 +1188,7 @@ async fn earlier_history_loads_a_page_at_a_time_until_the_first_message() {
             .next()
             .unwrap()
             .content
-            .starts_with("Welcome to **Yapfast**"),
+            .starts_with("Welcome to **Accord**"),
         "the channel's first message is loaded"
     );
     // Once it is, asking again says so at once.
@@ -1407,7 +1407,7 @@ async fn a_jump_shows_the_messages_around_one_then_newer_pages_to_the_present() 
         .await
         .unwrap()
         .into_iter()
-        .find(|message| message.content.starts_with("Welcome to **Yapfast**"))
+        .find(|message| message.content.starts_with("Welcome to **Accord**"))
         .expect("the fake pins Bob's welcome")
         .id;
     let run = |command: Command, channels: &mut Channels| {
@@ -2129,11 +2129,11 @@ async fn a_server_channels_pins_and_search_show_its_members() {
             .is_some_and(|avatar| avatar.contains("/avatars/1400000000000000002/"))
     );
 
-    // Filters name people and channels, which Yapfast finds by id.
+    // Filters name people and channels, which Accord finds by id.
     let (total, hits) =
         found(run(Some(search("welcome from:bob in:#general has:link"))).await).unwrap();
     assert_eq!(total, 1, "Bob's welcome carries a link");
-    assert!(hits[0].message.body.starts_with("Welcome to **Yapfast**"));
+    assert!(hits[0].message.body.starts_with("Welcome to **Accord**"));
     // Someone or somewhere unknown is words, as in Discord's box.
     let (total, _) = found(run(Some(search("from:nobody"))).await).unwrap();
     assert_eq!(total, 0);

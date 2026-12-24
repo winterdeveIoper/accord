@@ -1,4 +1,4 @@
-//! Discord voice: a call over Yapfast's voice connection with its own audio, from asking
+//! Discord voice: a call over Accord's voice connection with its own audio, from asking
 //! Discord to join until leaving.
 use std::{
     future::Future,
@@ -141,11 +141,11 @@ async fn started(starting: &mut Starting) -> Result<StreamServer> {
 /// How long the join sound may wait for the sounds to come.
 const JOIN_SOUND_WAIT: Duration = Duration::from_secs(10);
 
-/// How long a one-to-one DM call may have nobody else in it before Yapfast
+/// How long a one-to-one DM call may have nobody else in it before Accord
 /// leaves, as Discord's client's `CallIdleManager` waits.
 const IDLE_DISCONNECT: Duration = Duration::from_secs(180);
 
-/// Clyde's note in the DM as Yapfast leaves, in Discord's client's words.
+/// Clyde's note in the DM as Accord leaves, in Discord's client's words.
 const IDLE_NOTE: &str = "It appears you've been by yourself in this call for more than 3 \
     minutes. The bandwidth patrol has asked me to disconnect you to save bandwidth. That stuff \
     doesn't grow on trees!";
@@ -462,7 +462,7 @@ pub(crate) async fn call(
             return Err(join_failed(guild, step, error));
         }
     };
-    // The call goes on at full speed with Yapfast's window minimized or
+    // The call goes on at full speed with Accord's window minimized or
     // hidden, behind a game or a shared screen.
     let _full_speed = crate::audio_io::FullSpeed::hold();
     let (played, reverse) = std::sync::mpsc::sync_channel(8);
@@ -1165,7 +1165,7 @@ pub(crate) async fn call(
                                 }
                                 Ok(Err(error)) => {
                                     tracing::warn!(error = format!("{error:#}"), "could not follow the call to its new voice server");
-                                    bail!("Discord moved the call to another voice server, and Yapfast couldn't connect to it. Join again.");
+                                    bail!("Discord moved the call to another voice server, and Accord couldn't connect to it. Join again.");
                                 }
                                 Err(_) => bail!("Discord moved the call to another voice server, which took too long to answer. Join again."),
                             }

@@ -180,11 +180,11 @@ fn a_client_is_brought_over_from_its_checklist() {
     assert!(shows(&app, "1 setting"), "with the one that lines up");
     assert!(shows(
         &app,
-        "Yapfast has this built in: Let others see when you're typing, turned off (Settings > Messages)"
+        "Accord has this built in: Let others see when you're typing, turned off (Settings > Messages)"
     ));
     assert!(shows(
         &app,
-        "Yapfast has this built in: Copy Message Link uses discord.com (message menu)"
+        "Accord has this built in: Copy Message Link uses discord.com (message menu)"
     ));
     assert!(shows(&app, "NOT AVAILABLE YET \u{b7} 1"));
     // Folded shut until opened, in place.

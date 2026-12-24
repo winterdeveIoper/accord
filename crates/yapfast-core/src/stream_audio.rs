@@ -1,8 +1,8 @@
 //! Go Live's sound. Sharing: what every other application plays, mixed
-//! into 20 ms Opus frames for the stream. Yapfast's own sound is left out, so
+//! into 20 ms Opus frames for the stream. Accord's own sound is left out, so
 //! viewers never hear the call echoed back, as Discord's client and Vesktop
 //! do; on Linux so are other Discord clients', whose sound is a call too, which
-//! a stream would echo back. Windows can leave out only what Yapfast's own
+//! a stream would echo back. Windows can leave out only what Accord's own
 //! processes play, so another Discord client's call reaches viewers there.
 //! [`crate::audio_io::others`] hears the applications.
 //! Watching: the streamer's Opus, decoded and played ([`Player`]).
@@ -57,12 +57,12 @@ mod player;
 
 pub use player::Player;
 
-/// Whether an application, by its name or program, is Yapfast or a Discord
-/// client, whose sound is a call or a stream: Yapfast's other workers, such as
+/// Whether an application, by its name or program, is Accord or a Discord
+/// client, whose sound is a call or a stream: Accord's other workers, such as
 /// one playing a watched stream, and Discord's own client and those built
 /// on it.
 fn is_discord_client(name: &str) -> bool {
-    if name == "Yapfast" {
+    if name == "Accord" {
         return true;
     }
     let name = name.to_lowercase();
@@ -268,7 +268,7 @@ impl Drop for Capture {
     }
 }
 
-/// How loud a watched stream plays, which Yapfast can change while it does.
+/// How loud a watched stream plays, which Accord can change while it does.
 #[derive(Debug)]
 pub struct Volume(std::sync::atomic::AtomicU32);
 
@@ -486,7 +486,7 @@ mod tests {
         assert!(game_playing && quiet, "stopping Music must not share Game");
     }
 
-    /// Plays a quiet tone from this process, as Yapfast plays a call, and hears
+    /// Plays a quiet tone from this process, as Accord plays a call, and hears
     /// none of it.
     /// With `YAPFAST_TEST_AUDIO=1`, on a private PulseAudio.
     #[cfg(target_os = "linux")]
@@ -517,14 +517,14 @@ mod tests {
         let others = inputs.lock().unwrap().len();
         stop.store(true, Ordering::Relaxed);
         capture.join().unwrap();
-        assert_eq!(ours, 0, "Yapfast's own playback was captured");
+        assert_eq!(ours, 0, "Accord's own playback was captured");
         eprintln!("monitored {others} other applications' streams");
     }
 
     #[test]
     fn leaves_out_other_discord_clients() {
         for client in [
-            "Yapfast",
+            "Accord",
             "Discord",
             "DiscordCanary",
             ".Discord-wrapped",

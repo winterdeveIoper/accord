@@ -428,7 +428,7 @@ impl Application {
     /// plugin. A chain that runs out of time lets it go, as every hook does.
     pub(in crate::application) fn plugins_typing(&mut self, room: &str) -> bool {
         /// As often as the indicator itself goes out: Discord shows one for
-        /// ten seconds, and Yapfast sends it again after eight.
+        /// ten seconds, and Accord sends it again after eight.
         const ASK_AGAIN: std::time::Duration = std::time::Duration::from_secs(8);
         if self.state.preview || !self.plugins_on() {
             return false;

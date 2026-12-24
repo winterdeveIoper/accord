@@ -96,7 +96,7 @@ pub struct Spec {
     /// 0 to 100: how much the picture is dimmed, at least what text needs.
     pub dim: u8,
     pub messages: Messages,
-    /// 0 square to 100 round; 50 is Yapfast's own corners.
+    /// 0 square to 100 round; 50 is Accord's own corners.
     pub corners: u8,
     /// A font's key: one of [`FONTS`], or an imported font's file.
     pub body: String,
@@ -107,10 +107,10 @@ pub struct Spec {
     pub picture: Option<Picture>,
     pub fonts: Vec<ImportedFont>,
     /// The built-in theme it started from, whose colours stand under the
-    /// ones it sets while its light or dark matches; `None` for Yapfast's
+    /// ones it sets while its light or dark matches; `None` for Accord's
     /// own.
     pub base: Option<String>,
-    /// Every hairline outline's width in pixels, 0 to 4; 1 is Yapfast's own.
+    /// Every hairline outline's width in pixels, 0 to 4; 1 is Accord's own.
     pub outline: u8,
     /// How much of the desktop shows through the window, and how it's
     /// blurred or frosted: the theme's `window` layer, none while its
@@ -141,14 +141,14 @@ impl Default for Spec {
     }
 }
 
-/// A font the creator offers, which ships with Yapfast (`assets/fonts/`, each
+/// A font the creator offers, which ships with Accord (`assets/fonts/`, each
 /// under the SIL Open Font License 1.1).
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct BuiltInFont {
     pub key: &'static str,
     /// What the creator calls it.
     pub label: &'static str,
-    /// The family Yapfast already registers it under, for its sample.
+    /// The family Accord already registers it under, for its sample.
     pub family: &'static str,
     pub weight: i32,
     /// Its file in `assets/fonts/`; the default font has none.
@@ -839,7 +839,7 @@ const PICTURE_SIDE: u32 = 1920;
 /// to at most 1920 pixels, re-encodes it as a JPEG under the themes' 2 MiB,
 /// and reads its colours.
 pub fn prepare_picture(bytes: &[u8]) -> Result<PreparedPicture, String> {
-    let refused = || "That file isn't a picture Yapfast can use".to_owned();
+    let refused = || "That file isn't a picture Accord can use".to_owned();
     let format = image::guess_format(bytes).map_err(|_| refused())?;
     let mut reader = image::ImageReader::with_format(std::io::Cursor::new(bytes), format);
     let mut limits = image::Limits::default();
@@ -1036,7 +1036,7 @@ pub struct FontFacts {
 }
 
 /// What a font that isn't one gets told.
-pub const NOT_A_FONT: &str = "That file isn't a font Yapfast can use";
+pub const NOT_A_FONT: &str = "That file isn't a font Accord can use";
 
 /// Checks a font the person chose, as a theme's fonts are checked, and reads
 /// its family, licence and how much of basic Latin it draws.
@@ -1049,7 +1049,7 @@ pub fn inspect_font(bytes: &[u8]) -> Result<FontFacts, String> {
     }
     check::check_font(bytes).map_err(|reason| {
         if reason.contains("Latin") {
-            "That font has no Latin letters, so Yapfast can't draw text with it".to_owned()
+            "That font has no Latin letters, so Accord can't draw text with it".to_owned()
         } else {
             NOT_A_FONT.to_owned()
         }
@@ -1164,7 +1164,7 @@ fn hex(colour: u32) -> String {
     }
 }
 
-/// The `shape` for a spec's corners and outlines; none at Yapfast's own.
+/// The `shape` for a spec's corners and outlines; none at Accord's own.
 fn shape(spec: &Spec) -> Option<Value> {
     let outline = spec.outline.min(4);
     if spec.corners == 50 {
@@ -1383,7 +1383,7 @@ fn description(spec: &Spec) -> String {
         }
     }
     fonts.dedup();
-    let mut text = "Made with Yapfast's theme creator.".to_owned();
+    let mut text = "Made with Accord's theme creator.".to_owned();
     if !fonts.is_empty() {
         text.push_str(" Fonts: ");
         text.push_str(&fonts.join(", "));

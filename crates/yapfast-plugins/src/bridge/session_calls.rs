@@ -505,7 +505,7 @@ impl Session {
             self.powerful_gate(shared, plugin, permissions, capability)?;
         }
         // The desktop's notifications are the one surface a plugin posts to
-        // that isn't Yapfast's own: a burst is held to a rate the daemon takes.
+        // that isn't Accord's own: a burst is held to a rate the daemon takes.
         if matches!(app, AppCall::Notify { .. }) && !shared.may_notify(plugin) {
             return Err(HostReturn::Denied {
                 reason: format!(
@@ -606,7 +606,7 @@ impl Session {
         // A navigation or compose action needs no capability, and does need a
         // person's own hand behind it: a plugin must not move the window or
         // start a reply while nobody is there.
-        // A plugin with `startup.open` opens its room once as Yapfast starts.
+        // A plugin with `startup.open` opens its room once as Accord starts.
         let at_start = matches!(
             app,
             AppCall::OpenRoom { .. }
@@ -734,7 +734,7 @@ impl Session {
 }
 
 /// A plugin's sound refused here (no `audio.play`, or bytes that aren't a sound
-/// Yapfast carries) is said in the log: otherwise a plugin that plays nothing
+/// Accord carries) is said in the log: otherwise a plugin that plays nothing
 /// looks the same as one that never asked.
 fn refused_sound(plugin: &PluginId, answer: &HostReturn) {
     let why = match answer {
@@ -788,7 +788,7 @@ pub(super) fn carried(
 }
 
 /// The sound `audio.play` plays: bytes inside the call, up to what one call
-/// can carry, or an asset or a kept body, which stay in Yapfast and so may be
+/// can carry, or an asset or a kept body, which stay in Accord and so may be
 /// as large as [`PlaySound::MAX_KEPT_BYTES`].
 fn played_sound(
     shared: &Shared,

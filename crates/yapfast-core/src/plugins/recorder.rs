@@ -311,7 +311,7 @@ impl Ogg {
         head.extend_from_slice(&0i16.to_le_bytes());
         head.push(0);
         ogg.page(0x02, 0, &[&head])?;
-        let vendor = b"Yapfast";
+        let vendor = b"Accord";
         let mut tags = Vec::new();
         tags.extend_from_slice(b"OpusTags");
         tags.extend_from_slice(&(vendor.len() as u32).to_le_bytes());

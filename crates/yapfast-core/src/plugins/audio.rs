@@ -201,7 +201,7 @@ pub fn decode(data: &[u8]) -> Result<Vec<i16>> {
             // A WAV coded in a way only the media stack reads (ADPCM, GSM
             // ...), as a browser reads it through FFmpeg.
             Ok(None) => other(data)
-                .context("this WAV file's sound is coded in a way Yapfast doesn't read")?,
+                .context("this WAV file's sound is coded in a way Accord doesn't read")?,
             Err(error) => return Err(error),
         }
     } else {
@@ -251,7 +251,7 @@ pub fn load(plugin: &str, data: &[u8]) -> Result<Loaded> {
 /// when that is absent.
 ///
 /// The sound is decoded before this answers (unless the same bytes were),
-/// so a plugin is told when what it brought isn't a sound Yapfast can play;
+/// so a plugin is told when what it brought isn't a sound Accord can play;
 /// nothing waits for it to end.
 pub fn play(plugin: &str, data: &[u8], volume: Option<u8>) -> Result<()> {
     let samples = decoded(data)?;
@@ -307,7 +307,7 @@ static LISTENING: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::n
 ///
 /// Unlike a plugin's sound it isn't cut at [`LONGEST_SECONDS`], and it isn't
 /// held whole: an Opus recording is decoded a piece at a time as it plays,
-/// and a WAV one is read a piece at a time from what Yapfast wrote.
+/// and a WAV one is read a piece at a time from what Accord wrote.
 pub fn play_recording(path: &std::path::Path, volume: Option<u8>) -> Result<()> {
     use std::sync::atomic::Ordering;
     let data = std::fs::read(path).context("the recording is gone")?;
@@ -333,7 +333,7 @@ pub fn play_recording(path: &std::path::Path, volume: Option<u8>) -> Result<()> 
                     output.write(&loud).is_ok()
                 };
                 if data.starts_with(b"RIFF") {
-                    // Yapfast's own 16-bit mono WAV: past its header, each
+                    // Accord's own 16-bit mono WAV: past its header, each
                     // sample twice for the two channels.
                     for frame in data
                         .get(44..)
@@ -569,7 +569,7 @@ fn speech(text: String, voice: &Voice) -> Result<std::process::Child> {
 
 #[cfg(not(any(target_os = "linux", target_os = "macos", target_os = "windows")))]
 fn speech(_text: String, _voice: &Voice) -> Result<std::process::Child> {
-    bail!("this system has no speech Yapfast knows how to ask")
+    bail!("this system has no speech Accord knows how to ask")
 }
 
 /// A sound's samples, cut where [`LONGEST_SECONDS`] ends.
@@ -719,7 +719,7 @@ mod tests {
     /// The osu! pack's MP3s carry a LAME tag of 576 samples of encoder
     /// delay and some padding. A browser (and FFmpeg) drops those and the
     /// decoder's own 529, so the key's attack is the sound's first
-    /// millisecond, not its 25th; Yapfast plays the same samples.
+    /// millisecond, not its 25th; Accord plays the same samples.
     #[cfg(feature = "discord")]
     #[test]
     fn the_osu_packs_mp3_is_trimmed_as_a_browser_trims_it() {

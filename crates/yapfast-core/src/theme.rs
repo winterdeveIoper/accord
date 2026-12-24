@@ -1,4 +1,4 @@
-//! The window's colours as data: a full set of them, the themes Yapfast
+//! The window's colours as data: a full set of them, the themes Accord
 //! comes with, and the person's own as `layout.json` keeps them. The window
 //! paints with them in its own colour type; see docs/themes.md.
 
@@ -149,7 +149,7 @@ theme! {
     avatar,
 }
 
-/// Yapfast's own colours: layered graphite with a marigold accent.
+/// Accord's own colours: layered graphite with a marigold accent.
 pub const YAP: Theme = Theme {
     dark: true,
     rail: rgb(0x111215),
@@ -192,7 +192,7 @@ pub const YAP: Theme = Theme {
 };
 
 /// Discord's own dark theme (Dark, `.theme-dark` with `.theme-darker` in its
-/// web client's CSS) on Yapfast's surfaces, with blurple for the accent.
+/// web client's CSS) on Accord's surfaces, with blurple for the accent.
 const BONFIRE: Theme = Theme {
     dark: true,
     rail: rgb(0x121214),
@@ -529,7 +529,7 @@ const ROSE_PINE_DAWN: Theme = Theme {
     avatar: rgb(0x9893a5),
 };
 
-/// Yapfast's own: cherry blossom on rice paper, pink on a pale pink ground.
+/// Accord's own: cherry blossom on rice paper, pink on a pale pink ground.
 const SAKURA: Theme = Theme {
     dark: false,
     rail: rgb(0xf6dbe5),
@@ -571,7 +571,7 @@ const SAKURA: Theme = Theme {
     avatar: rgb(0xc08aa2),
 };
 
-/// Catppuccin Frappé on Yapfast's surfaces.
+/// Catppuccin Frappé on Accord's surfaces.
 const CATPPUCCIN_FRAPPE: Theme = Theme {
     dark: true,
     rail: rgb(0x232634),
@@ -613,7 +613,7 @@ const CATPPUCCIN_FRAPPE: Theme = Theme {
     avatar: rgb(0x838ba7),
 };
 
-/// Catppuccin Macchiato on Yapfast's surfaces.
+/// Catppuccin Macchiato on Accord's surfaces.
 const CATPPUCCIN_MACCHIATO: Theme = Theme {
     dark: true,
     rail: rgb(0x181926),
@@ -655,7 +655,7 @@ const CATPPUCCIN_MACCHIATO: Theme = Theme {
     avatar: rgb(0x8087a2),
 };
 
-/// Solarized Dark on Yapfast's surfaces.
+/// Solarized Dark on Accord's surfaces.
 const SOLARIZED_DARK: Theme = Theme {
     dark: true,
     rail: rgb(0x001f27),
@@ -697,7 +697,7 @@ const SOLARIZED_DARK: Theme = Theme {
     avatar: rgb(0x72898e),
 };
 
-/// One Dark on Yapfast's surfaces.
+/// One Dark on Accord's surfaces.
 const ONE_DARK: Theme = Theme {
     dark: true,
     rail: rgb(0x1b1e24),
@@ -739,7 +739,7 @@ const ONE_DARK: Theme = Theme {
     avatar: rgb(0x727c8f),
 };
 
-/// Discord's classic charcoal appearance on Yapfast's surfaces.
+/// Discord's classic charcoal appearance on Accord's surfaces.
 const GRAPHITE: Theme = Theme {
     dark: true,
     rail: rgb(0x1e1f22),
@@ -806,7 +806,7 @@ const VOID: Theme = Theme {
     ..GRAPHITE
 };
 
-/// Solarized Light on Yapfast's surfaces.
+/// Solarized Light on Accord's surfaces.
 const SOLARIZED_LIGHT: Theme = Theme {
     dark: false,
     rail: rgb(0xe6dfca),
@@ -848,7 +848,7 @@ const SOLARIZED_LIGHT: Theme = Theme {
     avatar: rgb(0x717a73),
 };
 
-/// One Light on Yapfast's surfaces.
+/// One Light on Accord's surfaces.
 const ONE_LIGHT: Theme = Theme {
     dark: false,
     rail: rgb(0xe5e5e6),
@@ -890,7 +890,7 @@ const ONE_LIGHT: Theme = Theme {
     avatar: rgb(0x777983),
 };
 
-/// Discord's light appearance on Yapfast's surfaces.
+/// Discord's light appearance on Accord's surfaces.
 const LAVENDER: Theme = Theme {
     dark: false,
     rail: rgb(0xe3e5e8),
@@ -974,7 +974,7 @@ const GRUVBOX_LIGHT: Theme = Theme {
     avatar: rgb(0x7c6f64),
 };
 
-/// Tokyo Night Light on Yapfast's surfaces, with a blue accent.
+/// Tokyo Night Light on Accord's surfaces, with a blue accent.
 const TOKYO_DAY: Theme = Theme {
     dark: false,
     rail: rgb(0xd5d8e2),
@@ -1036,7 +1036,7 @@ impl Theme {
     }
 }
 
-/// A theme Yapfast comes with: the id a layout stores and the name Appearance
+/// A theme Accord comes with: the id a layout stores and the name Appearance
 /// shows.
 pub struct BuiltIn {
     pub id: &'static str,
@@ -1048,7 +1048,7 @@ pub struct BuiltIn {
 pub const YAP_BUILT_IN: BuiltIn = BuiltIn {
     id: "yap",
     name: "Yap",
-    family: "Yapfast",
+    family: "Accord",
     theme: YAP,
 };
 
@@ -1059,31 +1059,31 @@ pub const BUILT_IN: [BuiltIn; 21] = [
     BuiltIn {
         id: "bonfire",
         name: "Bonfire",
-        family: "Yapfast",
+        family: "Accord",
         theme: BONFIRE,
     },
     BuiltIn {
         id: "graphite",
         name: "Graphite",
-        family: "Yapfast",
+        family: "Accord",
         theme: GRAPHITE,
     },
     BuiltIn {
         id: "lavender",
         name: "Lavender",
-        family: "Yapfast",
+        family: "Accord",
         theme: LAVENDER,
     },
     BuiltIn {
         id: "sakura",
         name: "Sakura",
-        family: "Yapfast",
+        family: "Accord",
         theme: SAKURA,
     },
     BuiltIn {
         id: "void",
         name: "Void",
-        family: "Yapfast",
+        family: "Accord",
         theme: VOID,
     },
     BuiltIn {
@@ -1327,7 +1327,7 @@ struct Stored {
 /// the base's colours with `dark` and each colour that is one laid over them.
 /// A part the file doesn't name follows the theme's own colour, not the
 /// base's, so a theme saved before the part existed looks as it did. Also
-/// counts the colours Yapfast knows whose text isn't a colour, which keep the
+/// counts the colours Accord knows whose text isn't a colour, which keep the
 /// base's.
 fn assemble(
     base: &str,
@@ -1418,7 +1418,7 @@ impl<'de> serde::Deserialize<'de> for Custom {
 /// is turned away.
 const FILE_FORMAT: &str = "yapfast-theme";
 
-/// The version of the file, which grows only for a change an older Yapfast
+/// The version of the file, which grows only for a change an older Accord
 /// would read wrongly; a colour added later needs none, as a missing one
 /// takes the base's.
 const FILE_VERSION: u32 = 1;
@@ -1470,9 +1470,9 @@ impl std::fmt::Display for ImportError {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         f.write_str(match self {
             Self::TooLarge => "That is too large to be a theme.",
-            Self::NotATheme => "That is not a Yapfast theme.",
-            Self::Newer => "That theme was made by a newer Yapfast. Update to use it.",
-            Self::Empty => "That theme names no colours Yapfast knows.",
+            Self::NotATheme => "That is not a Accord theme.",
+            Self::Newer => "That theme was made by a newer Accord. Update to use it.",
+            Self::Empty => "That theme names no colours Accord knows.",
         })
     }
 }
@@ -1495,7 +1495,7 @@ pub fn export(name: &str, base: &str, theme: &Theme, parts: &Parts) -> String {
 
 /// Reads a theme file. A name or colour it doesn't know is left out, and a
 /// colour it lacks takes the base's, as in `layout.json`, so that a file
-/// from another version of Yapfast loads.
+/// from another version of Accord loads.
 pub fn import(bytes: &[u8]) -> Result<Imported, ImportError> {
     if bytes.len() as u64 > FILE_LIMIT {
         return Err(ImportError::TooLarge);
@@ -1557,7 +1557,7 @@ pub fn file_name(name: &str) -> String {
     }
 }
 
-/// The number in a custom theme's id, if it's one Yapfast gives.
+/// The number in a custom theme's id, if it's one Accord gives.
 fn custom_number(id: &str) -> Option<u32> {
     id.strip_prefix("custom:")?.parse().ok()
 }
@@ -1572,7 +1572,7 @@ pub fn new_id(custom: &[Custom]) -> String {
     format!("custom:{}", last + 1)
 }
 
-/// Gives a new id to each custom theme from `layout.json` whose id Yapfast
+/// Gives a new id to each custom theme from `layout.json` whose id Accord
 /// wouldn't have given, or that another has, so that ids stay apart from
 /// the built-in ones and from each other.
 pub fn tidy(custom: &mut [Custom]) {

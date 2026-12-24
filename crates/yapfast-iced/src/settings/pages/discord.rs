@@ -26,7 +26,7 @@ impl<'a> Page<'a> {
                 form::note(
                     theme,
                     tr(
-                        "Link your Discord account to see its servers and DMs in Yapfast, and join its calls. The login stays on this computer.",
+                        "Link your Discord account to see its servers and DMs in Accord, and join its calls. The login stays on this computer.",
                     ),
                 ),
                 crate::signin::link_panel(self.cx),
@@ -37,7 +37,7 @@ impl<'a> Page<'a> {
         let mut parts: Vec<Element<'a, Message>> = Vec::new();
         if cfg!(feature = "matrix") {
             let unlink = form::setting(tr("Unlink Discord"))
-                .hint(tr("Signs Yapfast out of Discord on this computer."))
+                .hint(tr("Signs Accord out of Discord on this computer."))
                 .end(
                     action(
                         theme,

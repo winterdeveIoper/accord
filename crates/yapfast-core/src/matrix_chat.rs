@@ -69,7 +69,7 @@ use crate::{
 
 /// Synapse's default upload limit; the send queue holds the whole file in memory.
 const MAX_ATTACHMENT_BYTES: u64 = 50 * 1024 * 1024;
-/// How long a recoverable send failure pauses a room's queue before Yapfast retries.
+/// How long a recoverable send failure pauses a room's queue before Accord retries.
 const QUEUE_RETRY: Duration = Duration::from_secs(10);
 /// How many events a page of earlier history asks the homeserver for.
 const HISTORY_PAGE: u16 = 30;
@@ -225,7 +225,7 @@ impl Matrix {
             trusted,
             storage: session.storage_notice(),
         });
-        // Messages queued before Yapfast closed are sent again from the encrypted store.
+        // Messages queued before Accord closed are sent again from the encrypted store.
         client.send_queue().set_enabled(true).await;
         client
             .send_queue()
@@ -267,7 +267,7 @@ impl Matrix {
             },
         );
         // New messages the account's push rules say should notify. The first sync also
-        // brings messages from before Yapfast started, which don't.
+        // brings messages from before Accord started, which don't.
         let started = matrix_sdk::ruma::MilliSecondsSinceUnixEpoch::now();
         let notify = events.clone();
         client
@@ -410,7 +410,7 @@ impl Matrix {
                     client.send_queue().set_enabled(true).await;
                 }
                 if self.online && !self.stale_voice_checked {
-                    // Synced sticky memberships now show whether Yapfast was
+                    // Synced sticky memberships now show whether Accord was
                     // killed during a call; remove what this device left.
                     self.stale_voice_checked = true;
                     voice.command(voice::Command::LeaveStale);
@@ -605,14 +605,14 @@ impl Matrix {
                     result,
                 });
             }
-            // Yapfast removes others' Matrix reactions only as Discord's.
+            // Accord removes others' Matrix reactions only as Discord's.
             Command::RemoveReactor { .. } => {}
-            // Yapfast shows only Discord's polls.
+            // Accord shows only Discord's polls.
             Command::Vote { .. }
             | Command::SendPoll { .. }
             | Command::EndPoll { .. }
             | Command::Voters { .. } => {}
-            // Yapfast pins and suppresses embeds only on Discord's messages.
+            // Accord pins and suppresses embeds only on Discord's messages.
             Command::Pin { .. } | Command::SuppressEmbeds { .. } => {}
             // Matrix's attachments have no address, which copying asks for.
             Command::CopyAttachment { .. } => {}
@@ -800,7 +800,7 @@ impl Matrix {
                 if !found {
                     let _ = events.send(Event::RoomError {
                         room: room.clone(),
-                        message: "Yapfast couldn't find that message.".into(),
+                        message: "Accord couldn't find that message.".into(),
                     });
                 }
                 // Said before the window is published; see Command::Around.
@@ -1356,7 +1356,7 @@ fn active_timeline<'a>(open: Option<&'a OpenRoom>, room: &str) -> Option<&'a Tim
         .map(|open| open.timeline.as_ref())
 }
 
-/// Yapfast sends only from a cross-signed device, into joined encrypted rooms.
+/// Accord sends only from a cross-signed device, into joined encrypted rooms.
 async fn writable<'a>(
     session: &Session,
     open: Option<&'a OpenRoom>,
@@ -1417,13 +1417,13 @@ async fn send(
                     .room()
                     .make_reply_event(content, reply)
                     .await
-                    .map_err(|_| "Yapfast could not find the message to reply to.")?;
+                    .map_err(|_| "Accord could not find the message to reply to.")?;
                 timeline.send(content.into()).await
             }
         }
         None => timeline.send(content.with_relation(None).into()).await,
     };
-    queued.map_err(|_| "Yapfast could not queue this message. Your draft is kept.")?;
+    queued.map_err(|_| "Accord could not queue this message. Your draft is kept.")?;
     // The queue owns the message now, including across restarts.
     let _ = timeline.room().clear_composer_draft(None).await;
     Ok(())
@@ -1486,7 +1486,7 @@ async fn forward(
         .map(|_| ())
         .map_err(|_| {
             ForwardFailure::Note(
-                "Yapfast could not queue the message you added. Check your connection.".into(),
+                "Accord could not queue the message you added. Check your connection.".into(),
             )
         })
 }
@@ -1535,7 +1535,7 @@ async fn forward_message(
         .send(RoomMessageEventContent::new(content).into())
         .await
         .map_err(
-            |_| "Yapfast could not queue the forwarded message. Check your connection and retry.",
+            |_| "Accord could not queue the forwarded message. Check your connection and retry.",
         )?;
     Ok(target)
 }
@@ -1584,7 +1584,7 @@ async fn attach(
     let timeline = writable(session, open, room).await?;
     let metadata = tokio::fs::metadata(path)
         .await
-        .map_err(|_| "Yapfast could not read that file.")?;
+        .map_err(|_| "Accord could not read that file.")?;
     if !metadata.is_file() {
         return Err("Choose a file to send.");
     }
@@ -1626,7 +1626,7 @@ async fn attach(
         AttachmentSource::Data {
             bytes: tokio::fs::read(path)
                 .await
-                .map_err(|_| "Yapfast could not read that file.")?,
+                .map_err(|_| "Accord could not read that file.")?,
             filename: name,
         }
     };
@@ -1641,7 +1641,7 @@ async fn attach(
         )
         .use_send_queue()
         .await
-        .map_err(|_| "Yapfast could not queue that file. Check that it is readable and retry.")
+        .map_err(|_| "Accord could not queue that file. Check that it is readable and retry.")
 }
 
 /// The media source and display name of an item's attachment.
@@ -1715,13 +1715,13 @@ async fn view_image(
                     .ok()
                     .flatten()
                     .map(Arc::new)
-                    .ok_or("Yapfast can't show this image. Save it to open it elsewhere."),
+                    .ok_or("Accord can't show this image. Save it to open it elsewhere."),
                 Err(matrix_media::Failed::TooLarge) => {
                     Err("This image is too large to show here. Save it to open it elsewhere.")
                 }
-                Err(_) => Err(
-                    "Yapfast couldn't download this image. Check your connection and try again.",
-                ),
+                Err(_) => {
+                    Err("Accord couldn't download this image. Check your connection and try again.")
+                }
             };
         let _ = events.send(Event::Image {
             request,
@@ -1755,17 +1755,17 @@ async fn save_attachment(
     matrix_media::save(client, &source, MAX_SAVE_BYTES, path)
         .await
         .map_err(|failed| match failed {
-            matrix_media::Failed::TooLarge => "This file is larger than Yapfast saves.",
+            matrix_media::Failed::TooLarge => "This file is larger than Accord saves.",
             matrix_media::Failed::Write => {
-                "Yapfast could not write the file there. Choose another folder."
+                "Accord could not write the file there. Choose another folder."
             }
             matrix_media::Failed::Download | matrix_media::Failed::Decrypt => {
-                "Yapfast could not download or decrypt this file. Check your connection and retry."
+                "Accord could not download or decrypt this file. Check your connection and retry."
             }
         })
 }
 
-/// The largest attachment Yapfast saves. It goes to disk as it arrives; a
+/// The largest attachment Accord saves. It goes to disk as it arrives; a
 /// sender can't make it larger by saying it's small.
 const MAX_SAVE_BYTES: u64 = 4 << 30;
 
@@ -1776,8 +1776,8 @@ fn media_key(source: &MediaSource) -> String {
     }
 }
 
-/// A Matrix notification as Yapfast shows it: a new message the push rules say should
-/// notify, sent by someone else since Yapfast started.
+/// A Matrix notification as Accord shows it: a new message the push rules say should
+/// notify, sent by someone else since Accord started.
 async fn notification_of(
     notification: matrix_sdk::sync::Notification,
     room: &Room,
@@ -3579,7 +3579,7 @@ mod tests {
             })
             .await;
 
-            // Close Yapfast while offline; the next run sends from the encrypted store.
+            // Close Accord while offline; the next run sends from the encrypted store.
             commands.send(Command::CloseRoom).unwrap();
             drop(commands);
             tokio::time::timeout(Duration::from_secs(10), actor)
@@ -3667,7 +3667,7 @@ mod tests {
             commands
                 .send(Command::Send {
                     room: room.clone(),
-                    body: "Welcome to **Yapfast**, with `code` and a [link](https://matrix.org)"
+                    body: "Welcome to **Accord**, with `code` and a [link](https://matrix.org)"
                         .into(),
                     reply: None,
                     options: Default::default(),

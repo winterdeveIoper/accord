@@ -27,7 +27,7 @@ pub fn sized_cap(size: (f32, f32)) -> (u32, u32) {
         ((size.1 * 2.0).ceil() as u32).clamp(8, SIZED_ART.1),
     )
 }
-/// A texture Yapfast makes: square, this many pixels a side.
+/// A texture Accord makes: square, this many pixels a side.
 pub const TEXTURE_SIDE: u32 = 256;
 
 /// What a colour token shows in a variant: its own, its base's, or what it

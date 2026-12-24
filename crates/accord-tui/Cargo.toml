@@ -1,0 +1,31 @@
+[package]
+name = "accord-tui"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.100"
+publish = false
+license = "GPL-3.0-or-later"
+description = "Accord in a terminal"
+
+[lints]
+workspace = true
+
+[dependencies]
+anyhow.workspace = true
+arboard = { version = "3.7", default-features = false, features = ["image-data", "wayland-data-control"] }
+chrono.workspace = true
+# The colours a picture is drawn in as sixels; the image crate builds it too.
+color_quant = "1.1"
+directories.workspace = true
+emojis = "0.9"
+image = { version = "0.25", default-features = false, features = ["png"] }
+qrcode = { version = "0.15", default-features = false }
+ratatui = { version = "0.30", default-features = false, features = ["crossterm"] }
+serde_json.workspace = true
+tempfile.workspace = true
+tokio = { workspace = true, features = ["macros"] }
+unicode-width = "0.2"
+webbrowser = "1.2"
+yapfast-core = { path = "../yapfast-core", features = ["plugins"] }
+yapfast-discord = { path = "../yapfast-discord" }
+yapfast-plugin-api = { path = "../yapfast-plugin-api" }

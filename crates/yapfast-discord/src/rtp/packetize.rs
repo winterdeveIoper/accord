@@ -14,8 +14,8 @@ pub const STREAM_RID: &str = "100";
 /// which isn't the numbering in Discord's WebRTC SDP: there id 5 is playout
 /// delay, here it's the transport-wide sequence number, and a packet with a
 /// malformed one is dropped. Discord's own clients also send a playout
-/// delay of 0/0 as id 6; from Yapfast, Discord's iOS app shows that stream
-/// black, so Yapfast leaves it out.
+/// delay of 0/0 as id 6; from Accord, Discord's iOS app shows that stream
+/// black, so Accord leaves it out.
 pub(super) const TRANSPORT_SEQUENCE: u8 = 5;
 pub(super) const CONTENT_TYPE: u8 = 7;
 pub(super) const RID: u8 = 11;

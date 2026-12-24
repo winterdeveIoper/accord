@@ -728,7 +728,7 @@ fn header_buttons<'a>(ctx: crate::ctx::Ctx<'a>) -> Vec<Element<'a, Message>> {
             .into(),
         );
     }
-    // The buttons plugins put at the end of the header, after Yapfast's.
+    // The buttons plugins put at the end of the header, after Accord's.
     #[cfg(feature = "plugins")]
     if let Some(overrides) = ctx.plugins_ui {
         let target = ctx
@@ -741,7 +741,7 @@ fn header_buttons<'a>(ctx: crate::ctx::Ctx<'a>) -> Vec<Element<'a, Message>> {
             {
                 // With an icon, one of the header's own icon buttons, its
                 // label and plugin in its tooltip; else its words, named on
-                // hover, so a plugin's button can't pass for Yapfast's own.
+                // hover, so a plugin's button can't pass for Accord's own.
                 let icon = button
                     .icon
                     .as_deref()

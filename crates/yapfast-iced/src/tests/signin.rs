@@ -17,7 +17,7 @@ fn without_an_account_the_sign_in_screen_shows_and_the_preview_leaves_it() {
     let folder = tempfile::tempdir_in(local()).expect("test folder");
     let mut app = start(&folder, false);
     assert!(!crate::signin::workspace(&app));
-    assert!(shows(&app, "Sign in to Yapfast"));
+    assert!(shows(&app, "Sign in to Accord"));
     if signin::MATRIX {
         assert!(shows(&app, "Use your existing Matrix account."));
     } else {
@@ -55,7 +55,7 @@ fn says_a_pasted_token_can_sign_its_app_out_and_that_unlinking_left_it() {
     let mut app = start(&folder, false);
     let note = "QR sign-in is safer. Reusing a token can sign you out of the original app.";
     let kept =
-        "Yapfast forgot this login locally without asking Discord to sign out the original app.";
+        "Accord forgot this login locally without asking Discord to sign out the original app.";
     assert!(shows(&app, note));
     assert!(!shows(&app, kept));
     // Signed out of an account linked with a pasted token.
@@ -184,13 +184,13 @@ fn a_saved_account_restoring_at_start_shows_only_the_notice_until_it_fails() {
     app.sign_in.starting = true;
     let _ = app.sync();
     assert!(shows(&app, "Connecting to Discord..."));
-    assert!(!shows(&app, "Sign in to Yapfast"));
+    assert!(!shows(&app, "Sign in to Accord"));
     let state = &mut app.client.app.state;
     state.busy = false;
     state.notice = Some("Discord said no.".into());
     let _ = app.sync();
     assert!(!app.sign_in.starting);
-    assert!(shows(&app, "Sign in to Yapfast"));
+    assert!(shows(&app, "Sign in to Accord"));
 }
 
 #[test]
@@ -210,7 +210,7 @@ fn the_sign_in_screen_says_the_gpu_failed_until_dismissed() {
     assert!(!shows(&app, crate::graphics::NOTICE));
     app.shell.gpu_notice = true;
     assert!(shows(&app, crate::graphics::NOTICE));
-    assert!(shows(&app, "Sign in to Yapfast"), "over the card");
+    assert!(shows(&app, "Sign in to Accord"), "over the card");
     interact(&mut app, |ui| {
         ui.click("Dismiss").expect("Dismiss");
     });

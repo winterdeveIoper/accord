@@ -4,7 +4,7 @@
 //! goes with it. Each worker shares this account's screen or shows one
 //! other person's stream.
 //!
-//! Yapfast starts the worker with one [`Job`] as a JSON line on its standard
+//! Accord starts the worker with one [`Job`] as a JSON line on its standard
 //! input, and reads [`Report`]s back from its standard output. Once Discord
 //! has started the stream, a [`Control::Send`] line hands the worker the
 //! stream's server, and it sends the video there; a [`Control::Switch`] line
@@ -47,7 +47,7 @@ use crate::{
     voice::{Resolution, StreamAudio, StreamQuality, StreamStats, WatchStats},
 };
 
-/// The argument that starts Yapfast as a stream worker.
+/// The argument that starts Accord as a stream worker.
 pub const ARGUMENT: &str = "--stream-worker";
 
 /// Set for a worker whose UI wants to be woken for each frame: it then says
@@ -194,7 +194,7 @@ pub enum Source {
 }
 
 /// Whether the system's dialog, the screen sharing portal, picks the screen or
-/// window to share, rather than Yapfast listing them: in a Wayland session.
+/// window to share, rather than Accord listing them: in a Wayland session.
 /// libwebrtc captures through the portal only there, and through X11 in any
 /// other Linux session, as it decides by the same variables; its X11
 /// capturers list what there is, as Windows' do. XFCE, for one, has no
@@ -223,8 +223,8 @@ pub struct Shareable {
     pub program: Option<String>,
 }
 
-/// What Yapfast can share: the screens, then the windows, unless
-/// [`portal_picks`], then the cameras. On Windows, Yapfast's own windows
+/// What Accord can share: the screens, then the windows, unless
+/// [`portal_picks`], then the cameras. On Windows, Accord's own windows
 /// aren't among them, nor its console's.
 pub fn shareable() -> Vec<Shareable> {
     let mut listed = screens_and_windows();
@@ -319,7 +319,7 @@ fn picked(source: Source) -> Source {
     }
 }
 
-/// What Yapfast tells a running job.
+/// What Accord tells a running job.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
 pub enum Control {
@@ -432,7 +432,7 @@ pub enum Report {
 /// gives a process that doesn't say so the pointer's place, and the screens'
 /// places, scaled down by the display's scale, while a shared screen's
 /// pictures come at full size: at 150 % libwebrtc would draw the pointer two
-/// thirds of the way to where it is. Yapfast's window says so through winit;
+/// thirds of the way to where it is. Accord's window says so through winit;
 /// the worker has no window. Windows 10 before 1703 lacks the call, so it's
 /// looked up rather than linked.
 #[cfg(windows)]
@@ -475,7 +475,7 @@ pub fn run() -> Result<()> {
     }
     let mut output = std::io::stdout();
     serve(Box::new(BufReader::new(std::io::stdin())), &mut |report| {
-        // Yapfast is gone if this fails; the job ends when its input closes.
+        // Accord is gone if this fails; the job ends when its input closes.
         let _ = writeln!(
             output,
             "{}",
@@ -937,7 +937,7 @@ impl Sink {
         )
     }
 
-    /// Takes Yapfast's controls, reports the stream starting, and fails once
+    /// Takes Accord's controls, reports the stream starting, and fails once
     /// its connection ended. Gives the source a [`Control::Switch`] asked for.
     fn check(&mut self, report: &mut dyn FnMut(Report)) -> Result<Option<Source>> {
         let mut switch = None;
@@ -1044,7 +1044,7 @@ fn thumbnail(picture: &I420Buffer) -> Result<String> {
     Ok(url)
 }
 
-/// How a watched stream's sound plays, and Yapfast's word on hearing it.
+/// How a watched stream's sound plays, and Accord's word on hearing it.
 struct Sound {
     speakers: Option<String>,
     hearing: Arc<AtomicBool>,
@@ -1804,7 +1804,7 @@ pub fn set_hardware_encoding(on: bool) {
     HARDWARE.store(on, Ordering::Relaxed);
 }
 
-/// Yapfast's handle on a running worker. Dropping it stops the worker.
+/// Accord's handle on a running worker. Dropping it stops the worker.
 pub struct Worker {
     /// Shared with the thread reading its reports, which waits on it when
     /// it ends without saying so.
@@ -1967,7 +1967,7 @@ impl Worker {
     }
 
     fn start(job: &Job) -> Result<(Self, mpsc::UnboundedReceiver<Report>)> {
-        // Tests run from their own binary, so they name Yapfast's.
+        // Tests run from their own binary, so they name Accord's.
         let program = match std::env::var_os("YAPFAST_STREAM_WORKER") {
             Some(program) => PathBuf::from(program),
             None => running_yapfast()?,
@@ -2040,15 +2040,15 @@ impl Worker {
     }
 }
 
-/// The Yapfast that's running, to start as the worker. On Linux that's
+/// The Accord that's running, to start as the worker. On Linux that's
 /// `/proc/self/exe`, which still opens after a rebuild or an update replaced
-/// Yapfast's file, where its path names a deleted file; it also keeps the worker
+/// Accord's file, where its path names a deleted file; it also keeps the worker
 /// the same version as the window it talks to.
 fn running_yapfast() -> Result<PathBuf> {
     if cfg!(target_os = "linux") {
         return Ok(PathBuf::from("/proc/self/exe"));
     }
-    std::env::current_exe().context("could not find Yapfast to start streaming")
+    std::env::current_exe().context("could not find Accord to start streaming")
 }
 
 /// What a worker's reports last said about its job, to log if it ends
@@ -2227,7 +2227,7 @@ mod tests {
     }
 
     /// A plugin's share at 90 or 120 frames a second runs at that rate, not
-    /// at the 60 Yapfast's menu stops at; what the encoder can't take is
+    /// at the 60 Accord's menu stops at; what the encoder can't take is
     /// brought into 1 to 120.
     #[test]
     fn a_share_keeps_the_frame_rate_asked_up_to_the_encoders_most() {
@@ -2914,7 +2914,7 @@ mod tests {
     /// WAYLAND_DISPLAY XDG_SESSION_TYPE=x11 xvfb-run`, with a window as the
     /// next test says.
     #[test]
-    #[ignore = "needs a desktop where Yapfast lists what to share"]
+    #[ignore = "needs a desktop where Accord lists what to share"]
     fn glances_at_the_listed_screens() {
         let screens: Vec<u64> = shareable()
             .into_iter()
@@ -2966,7 +2966,7 @@ mod tests {
     /// without them libwebrtc's X11 capturer lists no window, or asks for a
     /// property X doesn't know and Xlib ends the process.
     #[test]
-    #[ignore = "needs a desktop where Yapfast lists what to share"]
+    #[ignore = "needs a desktop where Accord lists what to share"]
     fn shares_a_listed_screen_and_window() {
         let listed = shareable();
         eprintln!("{listed:#?}");

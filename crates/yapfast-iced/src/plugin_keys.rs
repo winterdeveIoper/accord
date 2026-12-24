@@ -2,7 +2,7 @@
 //! (`key_down` and `key_up`, with `keys.read`), as a web page's `keydown`
 //! and `keyup` listeners on `document` hear them: whatever has the focus
 //! inside the window, a field that took the key too, and the key held down
-//! repeating. Only while a Yapfast window has the keyboard: keys pressed in
+//! repeating. Only while a Accord window has the keyboard: keys pressed in
 //! other apps never reach the window, and none is passed on while it is in
 //! the background.
 //!

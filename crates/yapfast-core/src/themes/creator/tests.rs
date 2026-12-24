@@ -183,7 +183,7 @@ fn something_that_isnt_a_picture_is_refused_plainly() {
     let refused = prepare_picture(b"not a picture at all")
         .err()
         .expect("refused");
-    assert_eq!(refused, "That file isn't a picture Yapfast can use");
+    assert_eq!(refused, "That file isn't a picture Accord can use");
 }
 
 #[test]
@@ -356,7 +356,7 @@ fn corners_run_from_square_to_round_with_stock_in_the_middle() {
     })
     .expect("a shape");
     assert!((near["card"]["radius"].as_f64().unwrap() - 12.0).abs() <= 0.5);
-    // Outlines other than Yapfast's own make a shape at stock corners too.
+    // Outlines other than Accord's own make a shape at stock corners too.
     let outlined = shape(&Spec {
         outline: 3,
         ..Spec::default()

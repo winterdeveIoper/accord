@@ -248,7 +248,7 @@ fn mark_unread_reads_up_to_the_message_before_and_holds_until_the_channel_is_lef
             "107".into()
         ))
     );
-    // Reads stay in Yapfast here, so this does too.
+    // Reads stay in Accord here, so this does too.
     assert!(matches!(
         app.dispatch(Action::MarkUnread("d:107".into())).as_slice(),
         [Effect::Backend(Command::Discord(DiscordCommand::MarkUnread {
@@ -289,7 +289,7 @@ fn a_channel_whose_new_messages_dont_show_reads_once_its_newest_came() {
             .any(|effect| matches!(effect, Effect::Backend(Command::MarkRead { room, .. }) if room == general))
     };
     let mut app = connected();
-    // Discord's newest message is 104, deleted, of a kind Yapfast doesn't
+    // Discord's newest message is 104, deleted, of a kind Accord doesn't
     // show or hidden as blocked.
     app.apply(unread_channel(true, 103));
     app.dispatch(Action::Navigate(Navigation::Server("discord:10".into())));

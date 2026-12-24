@@ -1,14 +1,14 @@
 //! How each plugin's Discord requests meet Discord's rate limits.
 //!
 //! Discord gives every route a bucket of requests that refills, and refusing
-//! too many of an account's requests gets it blocked for a while. Yapfast
+//! too many of an account's requests gets it blocked for a while. Accord
 //! already waits rather than send a request Discord would refuse (that is
 //! `yapfast_discord::limits`); a plugin that asks for a lot is the one thing
 //! that waiting can't fix, so the person is told, and nothing is capped: the
 //! plugin goes on asking, Discord's own limits pace it, and the person decides.
 //!
-//! Each request Yapfast makes on a plugin's behalf comes here as a [`Note`]:
-//! its route, how long Yapfast held it to stay inside a limit, what Discord
+//! Each request Accord makes on a plugin's behalf comes here as a [`Note`]:
+//! its route, how long Accord held it to stay inside a limit, what Discord
 //! said is left of the bucket, and whether Discord refused it. What is kept is
 //! a few numbers per route; what comes out is a [`Warning`] the first time a
 //! route of a plugin's comes close to, reaches or goes over its limit, and
@@ -41,7 +41,7 @@ const HELD: Duration = Duration::from_millis(50);
 pub struct Note {
     /// The route as Discord counts it: `POST /channels/<id>/messages`.
     pub route: String,
-    /// How long Yapfast held the request so it stayed inside a limit.
+    /// How long Accord held the request so it stayed inside a limit.
     pub held_ms: u64,
     /// What Discord said is left of the route's bucket, and its size.
     pub remaining: Option<u64>,
@@ -59,7 +59,7 @@ pub enum Level {
     Fine,
     /// A fifth or less of the bucket was left.
     Close,
-    /// The bucket ran out, or Yapfast held a request to wait for it.
+    /// The bucket ran out, or Accord held a request to wait for it.
     Reached,
     /// Discord refused a request as too many.
     Refused,
@@ -71,7 +71,7 @@ pub struct Route {
     /// When each request went, for the last minute.
     times: VecDeque<Instant>,
     pub requests: u64,
-    /// Requests Yapfast held to stay inside the limit, and for how long in all.
+    /// Requests Accord held to stay inside the limit, and for how long in all.
     pub held: u64,
     pub held_for: Duration,
     /// Answers that left a fifth or less of the bucket, and none of it.
@@ -258,7 +258,7 @@ impl Warning {
                 "Discord refused {} of its requests as too many",
                 self.refused
             ),
-            Level::Reached => "it reached Discord's limit and Yapfast is pacing it".to_owned(),
+            Level::Reached => "it reached Discord's limit and Accord is pacing it".to_owned(),
             Level::Close | Level::Fine => "it is close to Discord's limit".to_owned(),
         };
         format!(

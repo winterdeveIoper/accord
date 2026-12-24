@@ -1,4 +1,4 @@
-//! Yapfast's application state and native network services, independent of the UI.
+//! Accord's application state and native network services, independent of the UI.
 //! Matrix and Discord are the `matrix` and `discord` Cargo features.
 // Matrix sync's encrypted-event futures exceed rustc's default trait depth.
 #![recursion_limit = "256"]
@@ -124,9 +124,10 @@ pub fn init_tls() -> anyhow::Result<()> {
         .map_err(|_| anyhow::anyhow!("could not initialize the TLS provider"))
 }
 
-/// Where Yapfast keeps its sessions and local settings unless given --data-dir.
+/// Where Accord keeps its sessions and local settings unless given --data-dir.
+/// `accord-tui` names the same folder.
 pub fn default_directory() -> anyhow::Result<std::path::PathBuf> {
-    directories::ProjectDirs::from("io.github", "yapfast", "Yapfast")
+    directories::ProjectDirs::from("", "", "Accord")
         .map(|dirs| dirs.data_local_dir().to_owned())
         .context("could not find an application data directory; pass --data-dir")
 }

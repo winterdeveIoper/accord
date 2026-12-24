@@ -1,4 +1,4 @@
-//! Discord voice: a call over Yapfast's own voice connection
+//! Discord voice: a call over Accord's own voice connection
 //! (`call_connection.rs`), with DAVE, using the voice server the gateway
 //! assigned. Cameras go both ways in the same connection
 //! (`call_video.rs`).
@@ -335,7 +335,7 @@ pub struct Input {
 }
 
 /// The microphone's Opus bit rate unless changed: 128 kbit/s, as songbird
-/// sent when it ran calls, and as Yapfast's voice processing was tuned with.
+/// sent when it ran calls, and as Accord's voice processing was tuned with.
 /// Discord's own app sends a voice channel's bitrate, 64 kbit/s unless a
 /// server changes it, up to 384 with boosts.
 pub const DEFAULT_BITRATE: i32 = 128_000;
@@ -373,7 +373,7 @@ pub fn constant_bitrate() -> bool {
     CONSTANT_BITRATE.load(Ordering::Relaxed)
 }
 
-/// Where Yapfast writes the microphone at 48 kHz, mono or interleaved
+/// Where Accord writes the microphone at 48 kHz, mono or interleaved
 /// stereo; it waits as interleaved stereo, which the call encodes as it is.
 #[derive(Clone)]
 pub struct Microphone {
@@ -384,7 +384,7 @@ pub struct Microphone {
 
 /// At most this much microphone audio waits to be sent, in samples of each
 /// channel; older audio is dropped so a stall never turns into lasting
-/// delay. It leaves room for the 100 ms Yapfast sends from just before its
+/// delay. It leaves room for the 100 ms Accord sends from just before its
 /// voice gate opens.
 const MICROPHONE_BACKLOG: usize = SAMPLE_RATE as usize / 4;
 /// The same in interleaved samples.

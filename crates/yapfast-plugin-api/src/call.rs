@@ -1,4 +1,4 @@
-//! Calls a guest makes to Yapfast, and the answers it gets.
+//! Calls a guest makes to Accord, and the answers it gets.
 //!
 //! The guest has one host function, `yf_call`, and one fire-and-forget
 //! `yf_post`; the method is a name inside the payload. A method this build
@@ -120,7 +120,7 @@ pub mod method {
     pub const OPEN_URL: &str = "open.url";
 
     // The curated actions of PLAN §17.2, and audio. Each wraps something
-    // Yapfast already does, so the token, the rate limiter and the person's
+    // Accord already does, so the token, the rate limiter and the person's
     // own permissions stay here.
     pub const DISCORD_SET_STATUS: &str = "discord.set_status";
     pub const DISCORD_SET_CUSTOM_STATUS: &str = "discord.set_custom_status";
@@ -155,7 +155,7 @@ pub mod method {
     /// voice. Discord's own permissions decide: `servers.manage`.
     pub const DISCORD_MODERATE: &str = "discord.moderate";
     /// Open an invite as a click on its link does: the server for a member,
-    /// else Yapfast's Join a Server dialog showing it. Behind a click.
+    /// else Accord's Join a Server dialog showing it. Behind a click.
     pub const UI_OPEN_INVITE: &str = "ui.open_invite";
     pub const AUDIO_PLAY: &str = "audio.play";
     pub const AUDIO_SPEAK: &str = "audio.speak";
@@ -286,7 +286,7 @@ pub mod method {
     /// Keeps a room's calls from ringing or notifying here, for this run:
     /// `voice.control`.
     pub const VOICE_IGNORE_CALL: &str = "voice.ignore_call";
-    /// Opens one of Yapfast's own pages (friends, requests, DMs, favourites,
+    /// Opens one of Accord's own pages (friends, requests, DMs, favourites,
     /// Settings): behind a click, or once at start with `startup.open`.
     pub const UI_OPEN_PAGE: &str = "ui.open_page";
     /// Streamer mode held on (`ui.modify`) or kept off
@@ -583,7 +583,7 @@ pub enum HostReturn {
     Ok(Value),
     /// This build doesn't have this method.
     Unsupported,
-    /// Yapfast refused it: a missing capability, a host not granted, a cap
+    /// Accord refused it: a missing capability, a host not granted, a cap
     /// reached. `reason` is written for a person to read.
     Denied { reason: String },
     /// The answer is coming as a later event tagged with this value.
@@ -1028,7 +1028,7 @@ pub struct WidgetInput {
 }
 
 /// `app.version`, `app.locale` and `app.theme_mode`'s answer: each gives the
-/// whole of what Yapfast is, so a plugin asks once and keeps it.
+/// whole of what Accord is, so a plugin asks once and keeps it.
 /// `messages.send`: a message the plugin wants sent.
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 pub struct SendMessage {
@@ -1239,7 +1239,7 @@ pub enum SocketNews {
     Data { socket: u64, data_base64: String },
     /// A WebSocket's text message.
     Text { socket: u64, text: String },
-    /// It is closed, and why: the far end, the plugin, a limit or Yapfast.
+    /// It is closed, and why: the far end, the plugin, a limit or Accord.
     Closed { socket: u64, reason: String },
 }
 
@@ -1346,7 +1346,7 @@ pub struct CopyText {
     pub text: String,
 }
 
-/// `open.url`: a page for the browser, which Yapfast confirms as it does a
+/// `open.url`: a page for the browser, which Accord confirms as it does a
 /// link in a message.
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 pub struct OpenUrl {
@@ -1451,7 +1451,7 @@ pub struct AddSticker {
 }
 
 /// `discord.reactors`' answer: one reaction of a message, as the timeline
-/// Yapfast holds has it.
+/// Accord holds has it.
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 pub struct ReactionCount {
     /// The emoji's one id: `name:id` for a custom emoji, the character for
@@ -1480,7 +1480,7 @@ pub struct PlaySound {
     pub asset: Option<String>,
     /// A kept body instead: `http.fetch`'s `body_id` for an answer too large
     /// to come back inside one, or `files.open`'s `body`. The bytes stay in
-    /// Yapfast, so a sound larger than a call can carry still plays, up to
+    /// Accord, so a sound larger than a call can carry still plays, up to
     /// [`PlaySound::MAX_KEPT_BYTES`].
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub body: Option<u64>,
@@ -1530,7 +1530,7 @@ impl LoadedSound {
 impl PlaySound {
     /// The largest sound a kept body or an asset may be: what the person's
     /// own pick for a replaced sound may be, since both are read whole and
-    /// decoded. It holds any sound of the ten seconds Yapfast plays of a
+    /// decoded. It holds any sound of the ten seconds Accord plays of a
     /// plugin's in the forms it reads (a 10 s 16-bit WAV is 1.9 MB at 48 kHz
     /// stereo, 7.7 MB at 192 kHz), so the cap that counts is the length.
     pub const MAX_KEPT_BYTES: u64 = 16 << 20;
@@ -1873,7 +1873,7 @@ pub struct Speak {
     pub volume: Option<u8>,
 }
 
-/// `media.get`: the bytes of an attachment, an avatar or an emoji Yapfast already
+/// `media.get`: the bytes of an attachment, an avatar or an emoji Accord already
 /// keeps, by its address.
 ///
 /// The answer is `{ "bytes": 1234, "bytes_base64": "…" }`: the length, so a
@@ -2043,7 +2043,7 @@ pub struct ClearSlot {
 
 /// `ui.notice` and `ui.toast`.
 ///
-/// A notice is a line for the person, drawn as Yapfast's own notices are, a
+/// A notice is a line for the person, drawn as Accord's own notices are, a
 /// strip over the conversation, its plugin named on hover; `text` is markdown.
 ///
 /// A toast is a small card of its own floating in a corner of the window,
@@ -2063,7 +2063,7 @@ pub struct ClearSlot {
 #[derive(Clone, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Line {
     pub text: String,
-    /// One of Yapfast's icons by name (`ui::ICONS`), which leads the line
+    /// One of Accord's icons by name (`ui::ICONS`), which leads the line
     /// in the notice mark's place; an unknown name is left out. A toast with
     /// an `avatar` or a `person` shows the picture instead.
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -2083,7 +2083,7 @@ pub struct Line {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub avatar: Option<String>,
     /// A person a toast is about, by id: their avatar, and their name as the
-    /// title, when the toast gives none, as Yapfast knows them.
+    /// title, when the toast gives none, as Accord knows them.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub person: Option<String>,
     /// The message in `room` a click on a toast jumps to.
@@ -2157,7 +2157,7 @@ pub struct AppInfo {
     pub utc_offset_minutes: i32,
 }
 
-/// `account.me`'s answer: the account this Yapfast is signed in as.
+/// `account.me`'s answer: the account this Accord is signed in as.
 ///
 /// It carries no token and no email: what a plugin may know about the person
 /// is what every other surface shows of them.
@@ -2177,7 +2177,7 @@ pub struct AccountView {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub status: Option<String>,
     /// Whether this device is trusted, which is a thing only the person and
-    /// Yapfast know; a plugin is told so it can say "this device" honestly.
+    /// Accord know; a plugin is told so it can say "this device" honestly.
     #[serde(default)]
     pub trusted: bool,
 }
@@ -2651,7 +2651,7 @@ pub struct MemberView {
     /// a group's.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub server: Option<String>,
-    /// The ids of their roles in that server, as far as Yapfast knows.
+    /// The ids of their roles in that server, as far as Accord knows.
     #[serde(default)]
     pub roles: Vec<String>,
     /// `online`, `idle`, `dnd` or `offline`, when the network says.

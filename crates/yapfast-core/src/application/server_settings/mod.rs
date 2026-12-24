@@ -31,7 +31,6 @@ mod roles;
 mod safety;
 mod soundboard;
 
-use audit_log::Known;
 pub use audit_log::{
     AUDIT_ACTIONS, AUDIT_PAGE, AuditInput, AuditKind, AuditLine, AuditLogPage, AuditRow,
     Span as AuditSpan, Words as AuditWords,
@@ -360,11 +359,7 @@ impl Application {
         let result = result.map(|page| match page {
             ServerSettingsPage::AuditLog(log) if section == SettingsSection::AuditLog => {
                 let mut page = AuditLogPage::default();
-                let known = Known {
-                    app: self,
-                    server: &server,
-                };
-                page.take(&AuditQuery::default(), log, &known);
+                page.take(&AuditQuery::default(), log, &self.audit_known(&server));
                 Some(Page::AuditLog(Box::new(page)))
             }
             page => Page::new(section, page),
@@ -427,11 +422,7 @@ impl Application {
         };
         match result {
             Ok(log) => {
-                let known = Known {
-                    app: self,
-                    server: &server,
-                };
-                page.take(&query, log, &known);
+                page.take(&query, log, &self.audit_known(&server));
             }
             Err(_) => page.refused(),
         }

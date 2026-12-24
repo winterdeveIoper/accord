@@ -381,7 +381,7 @@ pub fn view<'a>(ctx: crate::ctx::Ctx<'a>) -> Element<'a, Message> {
     .on_enter(Message::Account(Event::Point(true)))
     .on_exit(Message::Account(Event::Point(false)));
     // A plugin that replaces the account's name draws in its place; the
-    // picture, the status menu and the call buttons stay Yapfast's.
+    // picture, the status menu and the call buttons stay Accord's.
     #[cfg(feature = "plugins")]
     let names = match crate::plugin_slots::replaced(
         ctx,

@@ -3,8 +3,8 @@
 
 use super::*;
 
-/// A plugin's buttons on Yapfast's own notification (`notification_pre_show`)
-/// ride on it as that plugin's, the notification still Yapfast's own: its
+/// A plugin's buttons on Accord's own notification (`notification_pre_show`)
+/// ride on it as that plugin's, the notification still Accord's own: its
 /// room, its picture, a click on it opening the room.
 #[test]
 fn a_gating_plugins_buttons_go_on_yapfasts_own_notification() {

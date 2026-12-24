@@ -15,7 +15,7 @@ pub fn init() {
         .try_init();
 }
 
-/// Logs to standard error, for a worker whose standard output is for Yapfast.
+/// Logs to standard error, for a worker whose standard output is for Accord.
 pub fn init_to_stderr() {
     let _ = tracing_subscriber::registry()
         .with(
@@ -324,19 +324,19 @@ static DESKTOP_FILTER: OnceLock<
     tracing_subscriber::reload::Handle<Targets, tracing_subscriber::Registry>,
 > = OnceLock::new();
 
-const LOG_NAME: &str = "yapfast.log";
+const LOG_NAME: &str = "accord.log";
 const LOG_FILE_SIZE: u64 = 4 << 20;
 const LOG_LINE_LIMIT: usize = 2_000;
 const LOG_VIEW_SIZE: u64 = 32 << 10;
 
 // Dependency debug logs can contain tokens or message content. Keep them off.
-// `YAPFAST_LOG=debug` shows Yapfast's own, such as what Go Live's servers say.
+// `YAPFAST_LOG=debug` shows Accord's own, such as what Go Live's servers say.
 fn filter() -> Targets {
     targets(&std::env::var("YAPFAST_LOG").unwrap_or_default())
 }
 
-/// Yapfast's own logs at info, or debug with `debug`; or debug for only
-/// those of Yapfast's targets `setting` names, separated by commas, such as
+/// Accord's own logs at info, or debug with `debug`; or debug for only
+/// those of Accord's targets `setting` names, separated by commas, such as
 /// `yapfast_discord::voice_presence`.
 fn targets(setting: &str) -> Targets {
     let level = match setting {
@@ -349,9 +349,10 @@ fn targets(setting: &str) -> Targets {
     setting
         .split(',')
         .map(str::trim)
-        .filter(|target| target.starts_with("yapfast"))
+        .filter(|target| target.starts_with("yapfast") || target.starts_with("accord"))
         .fold(
             Targets::new()
+                .with_target("accord", level)
                 .with_target("yapfast", level)
                 .with_target("yapfast_core", level),
             |targets, target| targets.with_target(target, LevelFilter::DEBUG),
@@ -426,11 +427,11 @@ mod tests {
     fn log_snapshot_skips_the_cut_line() {
         let root = tempfile::tempdir().unwrap();
         let mut content = "é".repeat(LOG_VIEW_SIZE as usize / 2);
-        content.push_str("\n2026-12-02 INFO Yapfast started\n");
+        content.push_str("\n2026-12-02 INFO Accord started\n");
         std::fs::write(root.path().join(LOG_NAME), content).unwrap();
         assert_eq!(
             recent(root.path()).unwrap(),
-            "2026-12-02 INFO Yapfast started\n"
+            "2026-12-02 INFO Accord started\n"
         );
     }
 

@@ -97,7 +97,7 @@ pub struct Menu {
     #[cfg(feature = "plugins")]
     pub more_plugins: Vec<MenuRow>,
     /// The window it shows in and that window's room, for a menu opened
-    /// in a call's pop-out (`call::popout`); none in Yapfast's own.
+    /// in a call's pop-out (`call::popout`); none in Accord's own.
     pub window: Option<(iced::window::Id, Size)>,
 }
 
@@ -1372,7 +1372,7 @@ fn fold_plugins(app: &mut App, index: usize) {
 }
 
 /// The web address a link in a message's text leads to: a masked link's,
-/// behind the question asked before leaving. A mention or one of Yapfast's
+/// behind the question asked before leaving. A mention or one of Accord's
 /// own links has none.
 pub fn web_address(link: &str) -> Option<&str> {
     let link = yapfast_core::links::masked(link).unwrap_or(link);
@@ -1941,7 +1941,7 @@ struct View<'a> {
 }
 
 impl<'a> View<'a> {
-    /// The room the menu shows in: its own window's, or Yapfast's.
+    /// The room the menu shows in: its own window's, or Accord's.
     fn room(&self) -> Size {
         self.s.window.map_or(self.cx.look.window, |(_, room)| room)
     }
@@ -2406,7 +2406,7 @@ pub(crate) fn row_plugin(row: &MenuRow) -> Option<&str> {
 /// Plugins' rows as Discord draws an app's: one line over each plugin's run
 /// of rows rather than one over every row, and one line high, the plugin
 /// named under a row only where another row of the menu has its words, so
-/// no plugin's row passes for Yapfast's own (or another plugin's). A row
+/// no plugin's row passes for Accord's own (or another plugin's). A row
 /// added twice (a plugin targeting both `user` and `user_profile`) shows
 /// once.
 #[cfg(feature = "plugins")]

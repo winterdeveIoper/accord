@@ -83,7 +83,7 @@ pub fn run(options: Options) -> anyhow::Result<()> {
     // Safety: as above, nothing has started a thread yet.
     let sandbox = unsafe { crate::sandbox::apply(&paths) };
 
-    let pipe = Pipe::stdio().context("setting up the pipe to Yapfast")?;
+    let pipe = Pipe::stdio().context("setting up the pipe to Accord")?;
     // Logging comes after the pipe, because a plugin's own lines travel as
     // frames: the subscriber files them under their plugin instead of letting
     // them reach the terminal as if the helper had said them.
@@ -143,7 +143,7 @@ fn serve(
             Signal::Closed => return None,
             Signal::Broken(error) => {
                 return Some(FromHelper::Bye {
-                    reason: format!("the pipe to Yapfast broke: {error}"),
+                    reason: format!("the pipe to Accord broke: {error}"),
                 });
             }
             // Nothing is running — but the parent's next request may already be
@@ -188,7 +188,7 @@ fn dispatch(
             // A frame that doesn't decode means the two sides disagree about
             // the API, which the handshake should have caught; dropping it is
             // better than dropping the plugins that are still working.
-            warn!(%error, "a frame from Yapfast didn't decode; it is dropped");
+            warn!(%error, "a frame from Accord didn't decode; it is dropped");
             return After::Continue;
         }
     };
@@ -342,7 +342,7 @@ fn dispatch(
             After::Continue
         }
         ToHelper::Shutdown => After::Stop(Box::new(FromHelper::Bye {
-            reason: "Yapfast asked the helper to exit".into(),
+            reason: "Accord asked the helper to exit".into(),
         })),
     }
 }
@@ -374,7 +374,7 @@ fn hello(pipe: &Pipe, api: u32, id: u64, sandbox: &crate::sandbox::Report) -> Af
         // instantiation, where nobody could explain it; saying so here is the
         // one thing the helper can do about it.
         return After::Stop(Box::new(FromHelper::Bye {
-            reason: format!("Yapfast speaks plugin API {api} and this helper speaks {API_VERSION}"),
+            reason: format!("Accord speaks plugin API {api} and this helper speaks {API_VERSION}"),
         }));
     }
     let ready = FromHelper::Ready {
@@ -386,14 +386,14 @@ fn hello(pipe: &Pipe, api: u32, id: u64, sandbox: &crate::sandbox::Report) -> Af
         },
     };
     if let Err(error) = pipe.outbox().answer(FrameKind::Hello, id, &ready) {
-        warn!(%error, "the handshake never reached Yapfast");
+        warn!(%error, "the handshake never reached Accord");
     }
     After::Continue
 }
 
 /// A module path from the parent. With `--dev`, a relative one names a plugin
 /// its author is working on, so it resolves inside that folder rather than in
-/// the working directory Yapfast happened to start the helper in.
+/// the working directory Accord happened to start the helper in.
 fn module_path(dev: Option<&Path>, script: PathBuf) -> PathBuf {
     match dev {
         Some(folder) if script.is_relative() => folder.join(script),

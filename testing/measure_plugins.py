@@ -27,7 +27,7 @@ numbers say; it exits non-zero only when one could not be.
     nix develop path:./nix --command cargo build --profile measure --bin yapfast
     nix develop path:./nix --command cargo build --profile measure -p yapfast-plugin-host
     testing/measure_plugins.py \\
-        --parent target/measure/yapfast \\
+        --parent target/measure/accord \\
         --helper target/measure/yapfast-plugins \\
         --plugin testing/plugins/echo.js \\
         --plugin-dir plugins/ping

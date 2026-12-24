@@ -1,4 +1,4 @@
-//! Yapfast's Discord service against testing/fake_discord.ts, which each
+//! Accord's Discord service against testing/fake_discord.ts, which each
 //! test starts afresh with bun. `scripts/test-fake-discord [FILTER]` runs
 //! them, side by side under cargo nextest.
 //!
@@ -67,7 +67,7 @@ fn post_control(server: &str, path: &str, body: &str) {
     control(server, "POST", path, body);
 }
 
-/// The presence Alice's session last sent the fake. Against it, Yapfast
+/// The presence Alice's session last sent the fake. Against it, Accord
 /// holds presence updates back for 300 ms rather than Discord's 20 seconds,
 /// and looks for games every half second rather than 15.
 async fn presence_where(server: &str, check: impl Fn(&serde_json::Value) -> bool) {
@@ -95,7 +95,7 @@ fn waits_as_detected_game() {
 
 /// The fake Discord, started afresh for each test, so no test sees what
 /// another left. The first in a process lets the fake pick a free port and
-/// points Yapfast at it; the rest take turns on that port, as `cargo test`
+/// points Accord at it; the rest take turns on that port, as `cargo test`
 /// runs them. `cargo nextest` runs each test in a process of its own, so
 /// there each test has a port of its own and they run side by side.
 struct Fake {

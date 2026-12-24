@@ -1,4 +1,4 @@
-//! The preview, which shows Yapfast with sample rooms and no account.
+//! The preview, which shows Accord with sample rooms and no account.
 
 use super::*;
 

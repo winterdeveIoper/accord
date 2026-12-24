@@ -57,7 +57,7 @@ pub(super) fn all_off_row<'a>(theme: &Theme, view: &page::View) -> Option<Elemen
     } else if on > 0 {
         (
             "Something not working right?".to_owned(),
-            "Turn every plugin off, then back on one at a time. Yapfast remembers \
+            "Turn every plugin off, then back on one at a time. Accord remembers \
              the set."
                 .to_owned(),
             controls::action(

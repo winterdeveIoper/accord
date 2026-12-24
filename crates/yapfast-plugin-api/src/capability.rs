@@ -12,7 +12,7 @@ use serde::{Deserialize, Serialize};
 /// The sentence `keys.read` shows, in the danger tone: a plugin that hears
 /// every key pressed in the window could rebuild what is typed there.
 pub const KEYS_READ: &str =
-    "Sees which keys you press anywhere in Yapfast (not what you type into other apps)";
+    "Sees which keys you press anywhere in Accord (not what you type into other apps)";
 
 /// One ability a manifest may declare.
 ///
@@ -153,7 +153,7 @@ pub enum Capability {
     /// plugin hears that its action ran, never which key, nor any other key.
     #[serde(rename = "keybinds")]
     Keybinds,
-    /// Play its own sounds in place of Yapfast's for the events it names.
+    /// Play its own sounds in place of Accord's for the events it names.
     #[serde(rename = "sounds.replace")]
     SoundsReplace,
     /// Search messages through Discord's search, as the search box does.
@@ -179,7 +179,7 @@ pub enum Capability {
     /// leave out what it found.
     #[serde(rename = "switcher.rank")]
     SwitcherRank,
-    /// How long this start of Yapfast took, once, as `startup_timing`.
+    /// How long this start of Accord took, once, as `startup_timing`.
     #[serde(rename = "app.timing")]
     AppTiming,
     /// Friends added and removed, and friend requests, as they happen.
@@ -188,7 +188,7 @@ pub enum Capability {
     /// Show pictures from the HTTPS hosts the manifest lists in what it draws.
     #[serde(rename = "images.web")]
     ImagesWeb,
-    /// The game Yapfast sees this account playing, as it starts and stops.
+    /// The game Accord sees this account playing, as it starts and stops.
     #[serde(rename = "activity.read")]
     ActivityRead,
     /// Sign in to a service with the plugin's own app, in the browser, and
@@ -212,7 +212,7 @@ pub enum Capability {
     /// recolour, make and take apart folders, everywhere it's signed in.
     #[serde(rename = "servers.arrange")]
     ServersArrange,
-    /// Open a conversation, or show one beside it, once as Yapfast starts,
+    /// Open a conversation, or show one beside it, once as Accord starts,
     /// without the person's click: `discord.open_room` and `ui.open_beside`.
     #[serde(rename = "startup.open")]
     StartupOpen,
@@ -231,7 +231,7 @@ pub enum Capability {
     /// soundboard sound's file from Discord's CDN to play it here.
     #[serde(rename = "voice.soundboard")]
     VoiceSoundboard,
-    /// Hear every key pressed and let go while a Yapfast window has the
+    /// Hear every key pressed and let go while a Accord window has the
     /// keyboard, wherever the focus is in it: `key_down` and `key_up`, the
     /// physical key and the name of a key that types nothing, never the
     /// character typed. Keys pressed in other apps never reach it.
@@ -458,10 +458,10 @@ impl Capability {
                 "Can join or leave calls and change your microphone, speakers, volume and noise suppression"
             }
             Capability::VoiceCamera => {
-                "Can turn on your camera in calls. Yapfast asks only the first time."
+                "Can turn on your camera in calls. Accord asks only the first time."
             }
             Capability::VoiceScreen => {
-                "Can share your screen or a window in calls. Yapfast asks only the first time."
+                "Can share your screen or a window in calls. Accord asks only the first time."
             }
             Capability::AudioPlay => "Plays sounds",
             Capability::AudioSpeak => "Reads text aloud",
@@ -470,7 +470,7 @@ impl Capability {
             }
             Capability::Notifications => "Shows notifications",
             Capability::ClipboardWrite => "Copies text to your clipboard when you click",
-            Capability::UiModify => "Can change Yapfast's interface",
+            Capability::UiModify => "Can change Accord's interface",
             Capability::Network => {
                 "Can connect to approved sites and request link previews using your Discord account"
             }
@@ -487,10 +487,10 @@ impl Capability {
             Capability::NetListen => "Lets apps on this computer connect to it",
             Capability::ActivitySet => "Shows a custom activity on your Discord profile",
             Capability::ProfileWrite => {
-                "Can change your bio, pronouns and custom status. Yapfast asks only the first time."
+                "Can change your bio, pronouns and custom status. Accord asks only the first time."
             }
             Capability::Keybinds => "Adds shortcuts without seeing which keys you press",
-            Capability::SoundsReplace => "Replaces Yapfast's sounds and adjusts their volume",
+            Capability::SoundsReplace => "Replaces Accord's sounds and adjusts their volume",
             Capability::MessagesSearch => "Searches your messages on Discord",
             Capability::DraftsRead => "Reads your drafts and what you type before sending",
             Capability::AccountSessions => "Sees your signed-in devices and their locations",
@@ -502,24 +502,24 @@ impl Capability {
             Capability::SwitcherRank => {
                 "Sees your quick switcher searches and can reorder or hide results"
             }
-            Capability::AppTiming => "Checks how long Yapfast took to start",
+            Capability::AppTiming => "Checks how long Accord took to start",
             Capability::RelationshipsRead => {
                 "Sees friend requests, changes to your friends list and who Discord ranks closest to you"
             }
             Capability::ImagesWeb => "Loads images from approved sites",
             Capability::ActivityRead => "Sees which game you're playing, even when you hide it",
-            Capability::Overlay => "Draws over Yapfast without blocking clicks",
+            Capability::Overlay => "Draws over Accord without blocking clicks",
             Capability::VoiceSoundboard => "Plays soundboard sounds for everyone in the call",
             Capability::RelationshipsWrite => "Manages friends, friend requests and invites",
             Capability::NotificationsIntercept => {
                 "Can read, edit or hide notifications, add buttons and bypass Do Not Disturb"
             }
-            Capability::StartupOpen => "Opens a conversation or page when Yapfast starts",
+            Capability::StartupOpen => "Opens a conversation or page when Accord starts",
             Capability::PrivacyOverride => {
                 "Can keep streamer mode off, even while you share your screen"
             }
             Capability::UiLock => {
-                "Can lock Yapfast behind a dialog. Turn the plugin off in Settings > Plugins to unlock it."
+                "Can lock Accord behind a dialog. Turn the plugin off in Settings > Plugins to unlock it."
             }
             Capability::ServersArrange => "Rearranges servers and folders across your devices",
             Capability::ChannelsDecorate => {
@@ -862,7 +862,7 @@ impl Permissions {
 /// doesn't check.
 ///
 /// Dropped rather than refused: a plugin that lists what it could use is still
-/// one Yapfast can run, and the capability it named asks for nothing that
+/// one Accord can run, and the capability it named asks for nothing that
 /// happens.
 fn declared<'de, D: serde::Deserializer<'de>>(
     deserializer: D,
@@ -900,7 +900,7 @@ mod tests {
         );
         assert_eq!(
             read.summary(),
-            "Sees which keys you press anywhere in Yapfast (not what you type into other apps)"
+            "Sees which keys you press anywhere in Accord (not what you type into other apps)"
         );
     }
 

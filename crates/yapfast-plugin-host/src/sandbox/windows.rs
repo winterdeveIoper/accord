@@ -6,7 +6,7 @@
 //! **AppContainer** (a token that reaches only the files its SID was granted:
 //! the store to read, the cache to write, the helper's own folder to run from;
 //! no network without a capability, and it is given none) and inside a **job
-//! object** (killed when Yapfast's handle closes, one process only, a commit
+//! object** (killed when Accord's handle closes, one process only, a commit
 //! limit of the plugin budget plus headroom, every UI restriction). The helper
 //! can't make either of those for itself, so here it reads them back from the
 //! kernel and reports them, the way the Linux side reports the Landlock ABI it
@@ -76,7 +76,7 @@ pub(super) fn describe_job(state: &JobState) -> (Vec<String>, Vec<String>) {
     let mut missing = Vec::new();
     if !state.in_job {
         missing.push(
-            "the helper runs outside a job object, so it would outlive a Yapfast that crashed and has no memory ceiling"
+            "the helper runs outside a job object, so it would outlive a Accord that crashed and has no memory ceiling"
                 .to_owned(),
         );
         return (applied, missing);
@@ -85,7 +85,7 @@ pub(super) fn describe_job(state: &JobState) -> (Vec<String>, Vec<String>) {
         applied.push("job".to_owned());
     } else {
         missing.push(
-            "the helper's job doesn't end with Yapfast, so it would outlive a Yapfast that crashed"
+            "the helper's job doesn't end with Accord, so it would outlive a Accord that crashed"
                 .to_owned(),
         );
     }
@@ -306,7 +306,7 @@ mod live {
         }
         if paths.level > 0 {
             report.missing.push(format!(
-                "start-up level {}: Yapfast found the full sandbox stopped the helper reading the plugin store, so {}",
+                "start-up level {}: Accord found the full sandbox stopped the helper reading the plugin store, so {}",
                 paths.level,
                 if paths.level == 1 {
                     "the helper keeps its token (no Low integrity, no privileges removed)"
@@ -344,7 +344,7 @@ mod live {
             );
         }
         if paths.level == 0 {
-            // The cache is labelled Low by Yapfast, at Medium, before the
+            // The cache is labelled Low by Accord, at Medium, before the
             // helper starts. A helper on its own (a hand-run check) tries it
             // here, while its token is still Medium: at Low it couldn't.
             for cache in &paths.write {
@@ -353,7 +353,7 @@ mod live {
                 }
                 let reason = if in_container {
                     format!(
-                        "`{}` is not labelled Low, and Yapfast labels it before the helper starts",
+                        "`{}` is not labelled Low, and Accord labels it before the helper starts",
                         cache.display()
                     )
                 } else {
@@ -463,7 +463,7 @@ mod live {
         /// The step stops the store being read: why.
         Unreadable(String),
         /// The step couldn't be tried on a copy: why. The step is taken
-        /// anyway; Yapfast's start-up self-test is the check behind this one.
+        /// anyway; Accord's start-up self-test is the check behind this one.
         Untried(String),
     }
 
@@ -1288,7 +1288,7 @@ mod live {
         let mut sid: PSID = std::ptr::null_mut();
         let from_profile = who == "package";
         if from_profile {
-            let name = wide("Yapfast.PluginHelper");
+            let name = wide("Accord.PluginHelper");
             // SAFETY: a NUL-terminated name and a SID the call allocates.
             let made = unsafe {
                 windows_sys::Win32::Security::Isolation::DeriveAppContainerSidFromAppContainerName(

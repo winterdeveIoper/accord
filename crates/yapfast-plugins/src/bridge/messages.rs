@@ -97,7 +97,7 @@ pub enum Notice {
         source: String,
         result: Result<Box<crate::marketplace::Catalog>, String>,
     },
-    /// A guest asked Yapfast to do something only the application can: send a
+    /// A guest asked Accord to do something only the application can: send a
     /// message, write the composer, notify, copy or open a page. The answer goes
     /// back through [`PluginState::answer_call`], so nothing waits on the
     /// interface thread.
@@ -247,7 +247,7 @@ pub enum AppCall {
     Open {
         url: String,
     },
-    /// The curated actions of PLAN §17.2: each wraps something Yapfast
+    /// The curated actions of PLAN §17.2: each wraps something Accord
     /// already does, so the token, the rate limiter and the person's own
     /// permissions stay here.
     SetStatus {
@@ -321,7 +321,7 @@ pub enum AppCall {
         message: String,
     },
     /// The reactions the open timeline holds for a message, with their
-    /// counts. Who gave them is a request Yapfast makes, not state it keeps.
+    /// counts. Who gave them is a request Accord makes, not state it keeps.
     Reactors {
         room: String,
         message: String,

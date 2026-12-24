@@ -57,13 +57,13 @@ fn failed(error: &anyhow::Error) -> Progress {
         return Progress::Failed(if closed.code == 4004 {
             "Discord rejected this login. Try scanning a new code.".into()
         } else {
-            "Discord refused the Gateway configuration. Check for a Yapfast update.".into()
+            "Discord refused the Gateway configuration. Check for a Accord update.".into()
         });
     }
     match error.downcast_ref::<token::KeyringTrouble>() {
         Some(token::KeyringTrouble::Missing) => Progress::NoKeyring,
         Some(locked) => Progress::Failed(locked.to_string()),
-        None => Progress::Failed(format!("Yapfast couldn't link Discord: {error}")),
+        None => Progress::Failed(format!("Accord couldn't link Discord: {error}")),
     }
 }
 

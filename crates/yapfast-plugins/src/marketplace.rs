@@ -54,7 +54,7 @@ use super::page::{Installed, Kind, Listing, Origin, Update};
 /// The scheme a listing's icon is asked for under: `plugin-icon://<id>`.
 pub const ICON_SCHEME: &str = "plugin-icon://";
 
-/// The Yapfast organization's registry.
+/// The Accord organization's registry.
 pub const REGISTRY: &str = "https://github.com/yapfast/plugins";
 
 /// Where that registry was published before it moved to [`REGISTRY`], as the
@@ -236,13 +236,13 @@ pub struct Delisted {
     pub security: bool,
 }
 
-/// Why an entry, or the index, isn't one Yapfast can list. Each says what is
+/// Why an entry, or the index, isn't one Accord can list. Each says what is
 /// wrong with it, because the person who can fix it is the one who wrote it.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub enum Refusal {
     /// The file isn't a JSON object, and why.
     NotJson(String),
-    /// It names an API version this Yapfast doesn't speak; `None` when it
+    /// It names an API version this Accord doesn't speak; `None` when it
     /// names none.
     Api(Option<u64>),
     /// Its `id` isn't the id its file name gives, or isn't a plugin id.
@@ -258,7 +258,7 @@ pub enum Refusal {
     /// No `source` link, or one that doesn't name the repository listing
     /// fetched: review can't have read what nobody links to.
     Source(String),
-    /// The repository the plugin comes from isn't one Yapfast may fetch.
+    /// The repository the plugin comes from isn't one Accord may fetch.
     Repository(String),
     /// A folder inside the repository that isn't one.
     Path(String),
@@ -277,9 +277,9 @@ pub enum Refusal {
 impl Refusal {
     pub fn text(&self) -> String {
         match self {
-            Refusal::NotJson(why) => format!("it isn't JSON Yapfast reads: {why}"),
+            Refusal::NotJson(why) => format!("it isn't JSON Accord reads: {why}"),
             Refusal::Api(Some(api)) => {
-                format!("it is for plugin API {api}, and this Yapfast speaks API {API_VERSION}")
+                format!("it is for plugin API {api}, and this Accord speaks API {API_VERSION}")
             }
             Refusal::Api(None) => "it doesn't name its plugin API".into(),
             Refusal::Id(written) => {
@@ -307,7 +307,7 @@ impl Refusal {
                  isn't the code review read"
             ),
             Refusal::Repository(written) => format!(
-                "`{written}` isn't a repository Yapfast may fetch: an https:// address, or a \
+                "`{written}` isn't a repository Accord may fetch: an https:// address, or a \
                  file:// one for development"
             ),
             Refusal::Path(written) => format!(
@@ -323,7 +323,7 @@ impl Refusal {
             ),
             Refusal::Duplicate(written) => format!("`{written}` is listed twice"),
             Refusal::Kind(written) => format!(
-                "`{written}` isn't a kind this Yapfast lists: an entry is a `plugin` or a `theme`"
+                "`{written}` isn't a kind this Accord lists: an entry is a `plugin` or a `theme`"
             ),
             Refusal::ThemePermissions => {
                 "it is a theme and asks for permissions, and a theme has no code to use them".into()
@@ -384,7 +384,7 @@ impl Entry {
             other => return Err(Refusal::Api(other)),
         }
         // No `kind` is a plugin: registries listed nothing else before themes.
-        // A kind a later Yapfast adds is refused here rather than offered as
+        // A kind a later Accord adds is refused here rather than offered as
         // something this one can't install.
         let kind = match written.kind.as_deref() {
             None | Some("plugin") => Kind::Plugin,
@@ -443,7 +443,7 @@ impl Entry {
         {
             return Err(Refusal::Icon(icon.clone()));
         }
-        // A map this Yapfast can't read leaves the plugin listed: only
+        // A map this Accord can't read leaves the plugin listed: only
         // bringing its settings over is lost.
         let import =
             written
@@ -508,7 +508,7 @@ fn non_empty(text: Option<String>) -> Option<String> {
         .filter(|text| !text.is_empty())
 }
 
-/// Whether the address is one Yapfast may fetch: https over the network, or
+/// Whether the address is one Accord may fetch: https over the network, or
 /// this disk for development (`fetch::parse` says the same).
 fn fetchable(url: &str) -> bool {
     (url.starts_with("https://") && url.len() > "https://".len())
@@ -606,7 +606,7 @@ pub struct Catalog {
     pub delisted: Vec<Delisted>,
     /// Each listing's icon, by plugin id, as the registry holds it.
     icons: BTreeMap<String, Arc<[u8]>>,
-    /// Entries the registry lists that Yapfast refused, in its own words, for
+    /// Entries the registry lists that Accord refused, in its own words, for
     /// the log. They aren't shown: a listing is a promise, and a broken one
     /// keeps nothing.
     pub refused: Vec<String>,
@@ -944,7 +944,7 @@ mod tests {
             &entries,
             &icons,
         )
-        .expect("a registry Yapfast reads")
+        .expect("a registry Accord reads")
     }
 
     #[test]
@@ -1101,7 +1101,7 @@ mod tests {
         assert_eq!(theme.kind, Kind::Theme);
         assert_eq!(theme.listing(true).kind, Kind::Theme);
 
-        // A kind from a later Yapfast is one row this one doesn't offer.
+        // A kind from a later Accord is one row this one doesn't offer.
         assert_eq!(
             Entry::parse(&with("sound-pack"), file),
             Err(Refusal::Kind("sound-pack".into()))
@@ -1348,7 +1348,7 @@ mod tests {
             "https://github.com/6gah/yapfast-plugins-catalog/",
             "https://github.com/6gah/yapfast-plugins-catalog.git",
             "https://github.com/6gah/yapfast-plugins-catalog-2",
-            "https://github.com/6gah/Yapfast-Plugins-Catalog",
+            "https://github.com/6gah/Accord-Plugins-Catalog",
             "http://github.com/6gah/yapfast-plugins-catalog",
             "https://codeberg.org/6gah/yapfast-plugins-catalog",
             "",

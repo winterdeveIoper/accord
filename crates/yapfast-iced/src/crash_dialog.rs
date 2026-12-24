@@ -1,7 +1,6 @@
 use std::path::Path;
 
-const TITLE: &str = "Yapfast crashed";
-const ISSUE: &str = "https://github.com/yapfast/yapfast/issues/new?template=bug_report.yml";
+const TITLE: &str = "Accord crashed";
 
 /// The crash reporter starts without the main application or GPU renderer.
 pub fn show_crash_dialog(report: Option<&Path>) {
@@ -17,55 +16,40 @@ pub fn show_crash_dialog(report: Option<&Path>) {
 
 #[cfg(any(windows, target_os = "macos"))]
 fn show(details: String) {
-    use rfd::{MessageButtons, MessageDialog, MessageDialogResult, MessageLevel};
+    use rfd::{MessageButtons, MessageDialog, MessageLevel};
 
-    let answer = MessageDialog::new()
+    MessageDialog::new()
         .set_level(MessageLevel::Error)
         .set_title(TITLE)
-        .set_description(format!("{details}\n\nOpen GitHub to create a bug report?"))
-        .set_buttons(MessageButtons::YesNo)
+        .set_description(details)
+        .set_buttons(MessageButtons::Ok)
         .show();
-    if answer == MessageDialogResult::Yes {
-        crate::browser::open(ISSUE);
-    }
 }
 
 #[cfg(not(any(windows, target_os = "macos")))]
 fn show(details: String) {
     use iced::{
         Element, Task,
-        widget::{button, column, row, scrollable, text},
+        widget::{button, column, scrollable, text},
     };
 
     #[derive(Debug, Clone)]
-    enum Action {
-        OpenIssue,
-        Close,
-    }
+    struct Close;
 
     struct CrashReport(String);
 
-    fn view(report: &CrashReport) -> Element<'_, Action> {
+    fn view(report: &CrashReport) -> Element<'_, Close> {
         column![
             text(TITLE).size(24),
             scrollable(text(report.0.as_str())).height(iced::Fill),
-            row![
-                button("Open GitHub").on_press(Action::OpenIssue),
-                button("Close").on_press(Action::Close),
-            ]
-            .spacing(8),
+            button("Close").on_press(Close),
         ]
         .padding(20)
         .spacing(16)
         .into()
     }
 
-    let update = |_: &mut CrashReport, action| {
-        if matches!(action, Action::OpenIssue) {
-            crate::browser::open(ISSUE);
-        }
-        iced::exit()
-    };
+    let update = |_: &mut CrashReport, Close| iced::exit();
     crate::renderer::choose(false);
     if let Err(error) = iced::application(
         move || (CrashReport(details.clone()), Task::none()),
@@ -77,6 +61,6 @@ fn show(details: String) {
     .centered()
     .run()
     {
-        eprintln!("Could not show the Yapfast crash dialog: {error}");
+        eprintln!("Could not show the Accord crash dialog: {error}");
     }
 }

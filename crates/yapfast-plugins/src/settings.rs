@@ -3,7 +3,7 @@
 //! `<data>/plugins/data/<id>/settings.json` by a [`Store`], and the form
 //! Settings → Plugins draws from them ([`Form`]).
 //!
-//! A schema is strict: a field a setting doesn't take, a type Yapfast
+//! A schema is strict: a field a setting doesn't take, a type Accord
 //! doesn't know, a default its own rules refuse or a cap passed refuses the
 //! whole manifest, so a mistake fails loudly where the plugin's author sees
 //! it. Values are forgiving: a stored value the schema refuses is dropped and
@@ -92,9 +92,9 @@ pub struct Setting {
 pub enum Picked {
     /// Someone, by their Discord user id.
     Person,
-    /// A channel, by Yapfast's room id (`discord:<server>:<channel>`).
+    /// A channel, by Accord's room id (`discord:<server>:<channel>`).
     Channel,
-    /// A server, by Yapfast's id for it (`discord:<server>`).
+    /// A server, by Accord's id for it (`discord:<server>`).
     Server,
     /// A role, as `<server id>:<role id>` (`discord:<server>:<role>`).
     Role,
@@ -1163,7 +1163,7 @@ pub fn colour_code(code: &str) -> bool {
     })
 }
 
-/// An id a picker holds: Discord's digits, or Yapfast's `discord:` ids, with
+/// An id a picker holds: Discord's digits, or Accord's `discord:` ids, with
 /// nothing that isn't printable.
 fn picked_id(id: &str) -> bool {
     !id.is_empty()
@@ -1674,7 +1674,7 @@ enum Message {
 /// waits on a disk: a change is written after [`DEBOUNCE`] without
 /// another, only if the file would change, through a temporary file renamed
 /// over it. The thread starts with the first change and ends after
-/// 30 seconds of none, so a Yapfast whose settings don't change has none.
+/// 30 seconds of none, so a Accord whose settings don't change has none.
 pub struct Store {
     folder: PathBuf,
     writer: Arc<Mutex<Option<mpsc::Sender<Message>>>>,
@@ -1736,7 +1736,7 @@ impl Store {
 }
 
 impl Drop for Store {
-    /// Writes what's waiting, as Yapfast quits.
+    /// Writes what's waiting, as Accord quits.
     fn drop(&mut self) {
         let running = self
             .writer

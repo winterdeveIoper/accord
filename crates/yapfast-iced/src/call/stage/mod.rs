@@ -716,7 +716,7 @@ fn join_view(app: &App) -> Element<'_, Message> {
     if !encrypted {
         panel = panel.push(
             text(tr(
-                "This channel is unencrypted. Yapfast only joins encrypted voice channels.",
+                "This channel is unencrypted. Accord only joins encrypted voice channels.",
             ))
             .size(15)
             .color(theme.accent)
@@ -1516,7 +1516,7 @@ fn call_controls(app: &App) -> Element<'_, Message> {
         iced::widget::tooltip::Position::Top,
     )
     .gap(6);
-    // The buttons plugins add to a call, apart from Yapfast's own controls
+    // The buttons plugins add to a call, apart from Accord's own controls
     // and before Leave, each naming its plugin (`call.actions`).
     #[cfg(feature = "plugins")]
     if let Some(plugins) = crate::plugin_slots::buttons(

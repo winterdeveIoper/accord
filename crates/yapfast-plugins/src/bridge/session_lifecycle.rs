@@ -216,7 +216,7 @@ impl Session {
                 }) => {
                     if api != API_VERSION {
                         return Err(format!(
-                            "the helper speaks plugin API {api}, and this Yapfast speaks {API_VERSION}"
+                            "the helper speaks plugin API {api}, and this Accord speaks {API_VERSION}"
                         ));
                     }
                     tracing::debug!(%version, applied = ?sandbox.applied, "the plugin helper is up");

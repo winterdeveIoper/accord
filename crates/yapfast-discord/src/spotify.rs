@@ -468,7 +468,7 @@ impl Watch {
         }
         tracing::warn!(%error, "Discord gave no Spotify token");
         // Asking again wouldn't change a refusal, and refusals count against
-        // everything else Yapfast asks of Discord.
+        // everything else Accord asks of Discord.
         match error.downcast_ref::<Refused>() {
             Some(Refused(status))
                 if status.is_client_error() && *status != StatusCode::TOO_MANY_REQUESTS =>
@@ -712,7 +712,7 @@ fn clip(text: &str) -> String {
     cut + "..."
 }
 
-/// What a plugin asks of the linked Spotify's player, through Yapfast.
+/// What a plugin asks of the linked Spotify's player, through Accord.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub enum Command {
     /// What plays now.
@@ -769,7 +769,7 @@ impl std::fmt::Display for Refusal {
     }
 }
 
-/// Spotify's player, as a plugin controls it: Yapfast asks with the token
+/// Spotify's player, as a plugin controls it: Accord asks with the token
 /// Discord lends the linked account, as the follower above does and as
 /// Discord's own client and Vencord's SpotifyControls do, and the token never
 /// leaves this crate.
@@ -1503,7 +1503,7 @@ mod tests {
         assert_eq!(shown["sync_id"], "song");
         let (mut socket, asked) = dealer_connects(&dealer).await;
         assert_eq!(asked, "/?access_token=fresh", "the renewed token");
-        // Spotify says which connection this is; Yapfast asks for its changes.
+        // Spotify says which connection this is; Accord asks for its changes.
         let hello = json!({"type": "message", "uri": "hm://pusher/v1/connections/abc%3D"});
         socket.send(Message::text(hello.to_string())).await.unwrap();
         until_seen(&seen, |line| {

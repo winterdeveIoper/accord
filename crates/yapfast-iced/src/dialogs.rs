@@ -282,7 +282,7 @@ pub fn close_sign_in(app: &mut App) -> Task<Message> {
 
 /// The dialog a sign-in through a service's own server waits in: the plugin
 /// and the service named, and a field for what the service's page gave back,
-/// for when it can't hand it to Yapfast by a link itself. Escape and Cancel
+/// for when it can't hand it to Accord by a link itself. Escape and Cancel
 /// end the sign-in.
 #[cfg(feature = "plugins")]
 pub fn sign_in_view<'a>(pasted: &'a str, cx: Ctx<'a>) -> Option<Element<'a, Message>> {
@@ -357,7 +357,7 @@ pub fn answer_consent(app: &mut App, allow: bool, remember: bool) -> Task<Messag
 
 /// The question a plugin's request waits on when it asks for a site it didn't
 /// declare and nobody has allowed: who asks (its name and id), the site, and
-/// Deny, Allow once and Always allow. It is drawn in Yapfast's own look,
+/// Deny, Allow once and Always allow. It is drawn in Accord's own look,
 /// wherever the person is, and Escape denies for this time.
 #[cfg(feature = "plugins")]
 pub fn consent_view<'a>(cx: Ctx<'a>) -> Option<Element<'a, Message>> {
@@ -625,7 +625,7 @@ pub fn leaving_view<'a>(
     #[cfg(not(feature = "plugins"))]
     let offers: Option<Element<'a, Message>> = None;
     let mut body = column![
-        text(tr("Leaving Yapfast"))
+        text(tr("Leaving Accord"))
             .size(18)
             .font(BOLD)
             .color(theme.text),

@@ -201,7 +201,7 @@ impl Application {
     /// §17.2's `identity.decorate`: one answer per (person, server), kept by
     /// the plugin system, and applied here because the card is the surface
     /// that shows a person today. A card opened before the answer comes is
-    /// drawn as Yapfast knows them and drawn again when it does.
+    /// drawn as Accord knows them and drawn again when it does.
     #[cfg(feature = "plugins")]
     fn plugin_dressed(
         &mut self,
@@ -218,7 +218,7 @@ impl Application {
         profile
     }
 
-    /// Opens a profile card with what Yapfast knows, and fetches the rest of a
+    /// Opens a profile card with what Accord knows, and fetches the rest of a
     /// Discord profile.
     pub(super) fn open_profile(
         &mut self,
@@ -600,7 +600,7 @@ pub(super) fn dm_profile(room: &ChatRoom, person: String) -> Profile {
 
 /// How many activities' Rich Presence button addresses are kept, one a
 /// person: those of the cards looked at lately. Discord's client sets no
-/// such bound; this is Yapfast's own.
+/// such bound; this is Accord's own.
 const ACTIVITY_LINKS: usize = 16;
 
 /// The addresses Discord gave for people's Rich Presence buttons, one

@@ -243,12 +243,12 @@ fn a_call_that_runs_late_is_cancelled_and_faulted() {
 }
 
 /// Limitless Screenshare on test12, Windows: Go live faulted it with
-/// "yf_input: timeout". Its input waited on `voice.go_live`, Yapfast answered
+/// "yf_input: timeout". Its input waited on `voice.go_live`, Accord answered
 /// late, and the wait woke on Windows' timer tick after the input's 250 ms
 /// deadline; the watchdog cancelled a guest that had only waited.
 ///
 /// Here the host call holds the input for 300 ms, past its deadline, as that
-/// late wake did. The time is Yapfast's, so nothing is cancelled or faulted,
+/// late wake did. The time is Accord's, so nothing is cancelled or faulted,
 /// and the next event reaches the same instance.
 #[test]
 fn a_guest_held_past_its_deadline_by_a_host_call_is_not_faulted() {
@@ -282,7 +282,7 @@ fn a_guest_held_past_its_deadline_by_a_host_call_is_not_faulted() {
         !reports
             .iter()
             .any(|report| matches!(report, FromHelper::Fault { .. })),
-        "a guest held by Yapfast is not faulted for it: {reports:?}"
+        "a guest held by Accord is not faulted for it: {reports:?}"
     );
     assert!(
         !harness.saw_log("cancel:com.example.a"),
@@ -2084,7 +2084,7 @@ struct FakeLog {
     /// How long each call takes, to run past a deadline.
     sleep: Mutex<Duration>,
     /// How long each call is held by a host call it waits on, before its own
-    /// `sleep`: what a guest's `yf_call` does while Yapfast is slow to answer.
+    /// `sleep`: what a guest's `yf_call` does while Accord is slow to answer.
     held: Mutex<Duration>,
     /// Where the runtime would report a guest's waits; the scheduler installs
     /// it, and a test writes through it the way a guest's host call does.

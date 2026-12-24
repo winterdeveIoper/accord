@@ -55,7 +55,7 @@ pub struct Key {
     /// As settings show it, such as "V" or "Right Ctrl".
     pub name: String,
     /// Its XKB keysym name, such as "v" or "Control_R", from which the
-    /// GlobalShortcuts portal gets the shortcut Yapfast would like.
+    /// GlobalShortcuts portal gets the shortcut Accord would like.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub trigger: Option<String>,
 }
@@ -279,7 +279,7 @@ pub struct PluginAction {
 }
 
 /// Whether `keys` is already bound to something else: another keybind, or
-/// push to talk's key. A plugin's action never takes keys Yapfast uses, so
+/// push to talk's key. A plugin's action never takes keys Accord uses, so
 /// recording one for it refuses keys that are taken.
 pub fn taken<'a>(keys: &Shortcut, others: impl IntoIterator<Item = &'a Shortcut>) -> bool {
     let codes = |shortcut: &Shortcut| {
@@ -371,12 +371,12 @@ pub enum Reach {
     /// Asking the desktop for them.
     #[default]
     Asking,
-    /// In every app, as Yapfast hears every key.
+    /// In every app, as Accord hears every key.
     Everywhere,
     /// In every app, as the desktop runs them: it may give them other keys,
     /// or none until it's asked to allow them; see [`Status::given`].
     Desktop,
-    /// Only while Yapfast's window has the focus, for this reason, which
+    /// Only while Accord's window has the focus, for this reason, which
     /// the note goes on from.
     Focused(&'static str),
 }
@@ -395,7 +395,7 @@ impl Status {
     pub fn talk_note(&self) -> String {
         match &self.reach {
             Reach::Asking => {
-                "Asking your desktop to let Yapfast use the key in every app...".into()
+                "Asking your desktop to let Accord use the key in every app...".into()
             }
             Reach::Everywhere => "Hold the key in any app to talk.".into(),
             Reach::Desktop => match self.given.get(TALK_SHORTCUT) {
@@ -405,7 +405,7 @@ impl Status {
                 _ => "Your desktop hasn't allowed this shortcut yet. Approve it in your system's global shortcuts settings.".into(),
             },
             Reach::Focused(why) => format!(
-                "{why}, so push to talk works only while Yapfast's window is in front."
+                "{why}, so push to talk works only while Accord's window is in front."
             ),
         }
     }
@@ -414,12 +414,12 @@ impl Status {
     pub fn page_note(&self) -> String {
         match &self.reach {
             Reach::Asking => {
-                "Asking your desktop to let Yapfast use these keybinds in every app...".into()
+                "Asking your desktop to let Accord use these keybinds in every app...".into()
             }
             Reach::Everywhere => "Keybinds work in any app.".into(),
             Reach::Desktop => "Your desktop runs these keybinds in every app: it may ask you to allow each, or give one other keys. Change them in your system's global shortcuts settings.".into(),
             Reach::Focused(why) => {
-                format!("{why}, so keybinds work only while Yapfast's window is in front.")
+                format!("{why}, so keybinds work only while Accord's window is in front.")
             }
         }
     }
@@ -598,11 +598,11 @@ mod tests {
             status.given_note("keybind-2").as_deref(),
             Some("Your desktop hasn't allowed it yet.")
         );
-        status.reach = Reach::Focused("Your desktop doesn't offer Yapfast global shortcuts");
+        status.reach = Reach::Focused("Your desktop doesn't offer Accord global shortcuts");
         assert_eq!(status.given_note("keybind-2"), None);
         assert_eq!(
             status.page_note(),
-            "Your desktop doesn't offer Yapfast global shortcuts, so keybinds work only while Yapfast's window is in front."
+            "Your desktop doesn't offer Accord global shortcuts, so keybinds work only while Accord's window is in front."
         );
     }
 }

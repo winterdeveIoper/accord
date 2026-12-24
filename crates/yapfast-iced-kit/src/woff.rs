@@ -1,6 +1,6 @@
 //! Reading WOFF 1 fonts: a web font is an sfnt (TrueType or OpenType) whose
 //! tables are each deflated and wrapped with a small header. [`to_sfnt`]
-//! unwraps one into the plain font file the rest of Yapfast reads, in memory.
+//! unwraps one into the plain font file the rest of Accord reads, in memory.
 //!
 //! The input is a file the person chose, so nothing in it is trusted: every
 //! offset and length is checked, the output is capped at [`MOST_SFNT`] and
@@ -26,7 +26,7 @@ const ENTRY: usize = 20;
 /// allocated for it.
 const MOST_RATIO: usize = 1032;
 
-/// Why a file isn't a WOFF 1 font Yapfast can unwrap.
+/// Why a file isn't a WOFF 1 font Accord can unwrap.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Error {
     /// It doesn't start with `wOFF`.

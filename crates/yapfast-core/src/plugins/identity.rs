@@ -76,7 +76,7 @@ impl Identities {
 
     /// How this person looks, when a plugin changed anything about them. An
     /// entry that says nobody did answers `None` like an absent one: the
-    /// caller draws Yapfast's own view either way.
+    /// caller draws Accord's own view either way.
     ///
     /// A stale answer is still the answer until a new one replaces it
     /// ([`Self::needs`] says to ask): dropping it first would draw the person

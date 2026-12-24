@@ -4,14 +4,14 @@
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
 
-/// `ui.mark_place`: what a plugin puts on a place Yapfast lists that isn't a
+/// `ui.mark_place`: what a plugin puts on a place Accord lists that isn't a
 /// channel's row. `place` is `server`, `folder`, `home` (no `id`),
 /// `rail_item` (the plugin's own rail button, by its action) or `friend`.
 ///
 /// `badges` are member badges' shapes (`text`, `tone`, `look`, `icon`,
 /// `colour`, `text_colour`) and `tooltip` some lines on hover; both are the
 /// plugin's own marks and need no capability. `hidden`, `name`, `icon`,
-/// `unread`, `colour` and `order` change Yapfast's own list and need
+/// `unread`, `colour` and `order` change Accord's own list and need
 /// `ui.modify`. A place marked with nothing takes the plugin's mark away.
 #[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
@@ -69,12 +69,12 @@ pub struct ClearPlaces {
 
 /// `ui.picker_options`: how the expression picker and the `:` suggestions
 /// behave while the plugin runs, with `ui.modify`. Each field left out stays
-/// as Yapfast has it; where two plugins ask, the first wins, and the servers
+/// as Accord has it; where two plugins ask, the first wins, and the servers
 /// they hide add up. A call replaces the plugin's last; `{}` takes it back.
 #[derive(Clone, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
 pub struct PickerOptions {
-    /// `send` (Yapfast's) or `insert`: a picked GIF's link goes into the
+    /// `send` (Accord's) or `insert`: a picked GIF's link goes into the
     /// composer instead of being sent.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub gif_pick: Option<String>,
@@ -94,7 +94,7 @@ pub struct PickerOptions {
     /// The account's favourite emoji first among the suggestions.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub favourites_first: Option<bool>,
-    /// `trending` (Yapfast's) or `favourites`: what the GIF tab opens on.
+    /// `trending` (Accord's) or `favourites`: what the GIF tab opens on.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub gif_tab: Option<String>,
     /// Custom emoji this account can't use where it writes (another
@@ -138,7 +138,7 @@ impl PickerOptions {
 }
 
 /// `ui.set_suggestions`: what the plugin offers after `:` and two letters,
-/// among Yapfast's emoji, in place of its last list; an empty list takes
+/// among Accord's emoji, in place of its last list; an empty list takes
 /// them away. Needs no capability: choosing one writes its `insert` where
 /// the person was typing, and nothing else.
 #[derive(Clone, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
@@ -161,7 +161,7 @@ pub struct SuggestionItem {
 }
 
 impl SuggestionItem {
-    /// The longest name, in characters, as a `:name` Yapfast looks up.
+    /// The longest name, in characters, as a `:name` Accord looks up.
     pub const NAME_CHARS: usize = 32;
     /// The most a suggestion writes, in characters: Discord's message.
     pub const INSERT_CHARS: usize = 2000;
@@ -170,7 +170,7 @@ impl SuggestionItem {
 }
 
 /// `ui.media_options`: how the picture viewer and the players behave while
-/// the plugin runs, with `ui.modify`. Each field left out stays as Yapfast
+/// the plugin runs, with `ui.modify`. Each field left out stays as Accord
 /// has it; the first plugin to set one wins. `{}` takes them back.
 #[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
@@ -193,7 +193,7 @@ pub struct MediaOptions {
     /// A voice message starts again when it ends, until it is paused.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub voice_loop: Option<bool>,
-    /// How fast voice messages play: 0.5 to 2 times, the range Yapfast's
+    /// How fast voice messages play: 0.5 to 2 times, the range Accord's
     /// player keeps its pitch over.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub voice_speed: Option<f32>,
@@ -251,7 +251,7 @@ pub struct PinMessage {
 }
 
 /// `voice.set_person_volume`: how loud a person sounds in calls, or their
-/// stream's sound with `stream`, on Yapfast's own volume slider's scale:
+/// stream's sound with `stream`, on Accord's own volume slider's scale:
 /// 0 to 400 percent, 100 as they come. With `voice.control`.
 #[derive(Clone, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
@@ -350,7 +350,7 @@ pub struct ReactionUsers {
 /// author line, by its day, in moment.js's tokens (`YYYY`, `MMMM`, `MMM`,
 /// `MM`, `M`, `DD`, `D`, `Do`, `dddd`, `ddd`, `HH`, `H`, `hh`, `h`, `mm`,
 /// `m`, `ss`, `s`, `A`, `a`, words in `[brackets]`), with `ui.modify`. A day
-/// left out keeps Yapfast's own words; `{}` takes them all back.
+/// left out keeps Accord's own words; `{}` takes them all back.
 #[derive(Clone, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
 pub struct TimeOptions {
@@ -616,7 +616,7 @@ pub struct VoiceDecline {
 }
 
 /// `voice.ignore_call`, with `voice.control`: with `ignore` (the default), a
-/// call in `room` neither rings nor notifies on this device while Yapfast
+/// call in `room` neither rings nor notifies on this device while Accord
 /// runs (the room still shows the call, and `call_incoming` is still told,
 /// so the plugin may decline it); `false` takes it back. The list is the
 /// plugin's to keep across runs. Answers `true`.
@@ -628,11 +628,11 @@ pub struct VoiceIgnoreCall {
     pub ignore: bool,
 }
 
-/// `ui.open_page`: opens one of Yapfast's own pages, as a click on it does.
+/// `ui.open_page`: opens one of Accord's own pages, as a click on it does.
 /// `page` is one of [`Self::PAGES`], or `settings/<section>` with a section
 /// of [`Self::SETTINGS`]. Behind a click, as `discord.open_room` is; a plugin
-/// with `startup.open` opens one page once as Yapfast starts (what
-/// StartUpPage does). Answers `true`. Yapfast has no Discover, Shop or Quests
+/// with `startup.open` opens one page once as Accord starts (what
+/// StartUpPage does). Answers `true`. Accord has no Discover, Shop or Quests
 /// page.
 #[derive(Clone, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
@@ -673,7 +673,7 @@ impl UiOpenPage {
         }
     }
 
-    /// Whether `page` is one Yapfast has.
+    /// Whether `page` is one Accord has.
     pub fn known(&self) -> bool {
         self.page == "favourites"
             || Self::PAGES.contains(&self.page.as_str())
@@ -737,7 +737,7 @@ impl UiHideParts {
 /// laid over the person's theme while the plugin runs, in place of its last;
 /// `{}` takes them back. A colour that would leave text hard to read is left
 /// out as a manifest's is, and the screens no plugin may restyle keep the
-/// person's own. Answers `true`; a token Yapfast has no colour by, a locked
+/// person's own. Answers `true`; a token Accord has no colour by, a locked
 /// one (the danger tones) or a value that isn't a colour is an error naming
 /// it, and nothing changes.
 #[derive(Clone, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
@@ -758,7 +758,7 @@ pub struct UiColors {}
 /// idle while the plugin runs, as Vencord's CustomIdle has it.
 /// `after_minutes` is how long after the person's last input Discord shows
 /// them idle (Discord's client: 10; `0` never shows idle; left out keeps
-/// Yapfast's), and `stay` keeps them shown idle once they're back until the
+/// Accord's), and `stay` keeps them shown idle once they're back until the
 /// plugin calls `presence.wake` (or its options go). `{}` takes the options
 /// back. Answers `true`.
 #[derive(Clone, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
@@ -785,7 +785,7 @@ pub struct PresenceWake {}
 
 /// `ui.set_tabs`, with `ui.modify`: the tab strip a plugin keeps over the
 /// conversation (or under it), as a browser's tabs. The window draws it in
-/// Yapfast's own look, scrolls it when the tabs outgrow the window, and tells
+/// Accord's own look, scrolls it when the tabs outgrow the window, and tells
 /// the plugin what the person does with it: `tab_select` (a click, or a
 /// bookmark's), `tab_close` (its close button or a middle click),
 /// `tab_reorder` (a drag) and `tab_add` (the plus button), each an input of
@@ -822,7 +822,7 @@ pub struct UiSetTabs {
     /// false leaves the opening to the plugin.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub opens_rooms: Option<bool>,
-    /// How wide a tab is, in percent of Yapfast's own width (50 to 200).
+    /// How wide a tab is, in percent of Accord's own width (50 to 200).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub width_percent: Option<u16>,
 }

@@ -93,8 +93,8 @@ pub const MAX_OPENED_FILE_BYTES: u64 = 64 << 20;
 pub const MAX_SAVED_FILE_NAME_CHARS: usize = 128;
 
 /// `net.socket`: how many connections one plugin holds open at once. Not a
-/// policy: each one is a task and a buffer in Yapfast, so this keeps a plugin
-/// that opens them in a loop from taking Yapfast's memory with it.
+/// policy: each one is a task and a buffer in Accord, so this keeps a plugin
+/// that opens them in a loop from taking Accord's memory with it.
 pub const MAX_SOCKETS: usize = 64;
 /// `net.socket`: the most one `net.send`, or one piece handed to the plugin,
 /// carries, so a piece always fits a frame on the pipe with room to spare.

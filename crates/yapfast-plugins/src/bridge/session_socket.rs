@@ -44,8 +44,8 @@ impl Session {
             return;
         }
         let open = sockets.entry(plugin.clone()).or_default();
-        // Each connection is a task and a buffer in Yapfast; this keeps a
-        // plugin that opens them in a loop from taking Yapfast down with it.
+        // Each connection is a task and a buffer in Accord; this keeps a
+        // plugin that opens them in a loop from taking Accord down with it.
         if open.len() >= limits::MAX_SOCKETS {
             drop(sockets);
             self.reply(
@@ -53,7 +53,7 @@ impl Session {
                 id,
                 HostReturn::Error {
                     message: format!(
-                        "{plugin} has {} connections open, which is as many as Yapfast keeps \
+                        "{plugin} has {} connections open, which is as many as Accord keeps \
                          for one plugin; close one first",
                         limits::MAX_SOCKETS
                     ),

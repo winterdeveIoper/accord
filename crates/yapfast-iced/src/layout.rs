@@ -105,12 +105,12 @@ pub struct Layout {
     /// The plugin devtools show on each plugin's page (Settings → Plugins →
     /// Advanced); off until turned on.
     pub plugin_devtools: bool,
-    /// The plugins whose changes to Yapfast's own interface (colours, sizes,
+    /// The plugins whose changes to Accord's own interface (colours, sizes,
     /// hidden parts) are turned off, by id: each runs, and draws in its
     /// slots, without them.
     pub plugin_looks_off: BTreeSet<String>,
     /// The Installed tab's order: `name` (or nothing), `cpu` (the last ten
-    /// seconds), `memory` or `total` (processor time since Yapfast started).
+    /// seconds), `memory` or `total` (processor time since Accord started).
     pub plugin_sort: String,
     /// The marketplace lists plugins as tiles (cards) rather than as rows;
     /// rows until turned on.
@@ -132,7 +132,7 @@ pub struct Layout {
     /// Whether what plugins draw says whose it is in a small line over it
     /// (a card under a message, a notice, a dialog, a picker tab, "Styled by"
     /// under styled words), as well as on hover. Off by default: plugins'
-    /// drawings look as Yapfast's own, and say whose they are on hover.
+    /// drawings look as Accord's own, and say whose they are on hover.
     pub plugin_credits: bool,
     /// Settings → Plugins' "From another client": its hint on Installed was
     /// closed, and the whole of it hidden (Advanced). Nothing of another
@@ -239,7 +239,7 @@ pub struct Layout {
     pub system_title_bar: Option<bool>,
     /// Discord's bar (Back and Forward, where you are, Inbox and Help)
     /// shows unless turned off: under the desktop's title bar, or in
-    /// Yapfast's own, which then keeps only the window's buttons.
+    /// Accord's own, which then keeps only the window's buttons.
     pub discord_bar: Option<bool>,
     /// The window's size, its place and whether it was maximized, for the
     /// next start.
@@ -431,7 +431,7 @@ pub struct Prefs {
     /// Messages in the conversation in front sound too.
     pub sound_in_current_channel: bool,
     /// Advanced: rendering with the GPU from the next start, closing to the
-    /// tray, starting another Yapfast rather than showing this one.
+    /// tray, starting another Accord rather than showing this one.
     pub gpu_rendering: bool,
     pub close_to_tray: Option<bool>,
     pub multiple_windows: bool,
@@ -513,7 +513,7 @@ impl AnimationKind {
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
 #[serde(rename_all = "lowercase")]
 pub enum Animate {
-    /// While Yapfast's window has the focus, as in Discord.
+    /// While Accord's window has the focus, as in Discord.
     #[default]
     Focused,
     Always,
@@ -542,7 +542,7 @@ impl FontSmoothing {
 }
 
 /// The text sizes in chat Accessibility offers, in pixels, as Discord's
-/// `FONT_SIZES`; 15 is Yapfast's default, where Discord's is 16.
+/// `FONT_SIZES`; 15 is Accord's default, where Discord's is 16.
 pub const TEXT_SIZES: [u8; 7] = [12, 14, 15, 16, 18, 20, 24];
 pub const DEFAULT_TEXT_SIZE: u8 = 15;
 
@@ -810,7 +810,7 @@ pub struct Voice {
     pub enhanced_live_preview: bool,
     /// Omit the mouse pointer from shared screens and windows.
     pub hide_share_cursor: bool,
-    /// Yapfast's sounds: their instrument, how loud as a slider's
+    /// Accord's sounds: their instrument, how loud as a slider's
     /// percentage, and each one's own volume while adjusted.
     pub sound_set: yapfast_core::sounds::SoundSet,
     /// Discord's sounds are the set, once downloaded, in place of the
@@ -819,7 +819,7 @@ pub struct Voice {
     pub sound_volume: Option<u8>,
     pub adjust_each_sound: bool,
     pub each_sound: std::collections::BTreeMap<yapfast_core::sounds::Sound, u8>,
-    /// Sound files of the user's own in place of Yapfast's sounds and call
+    /// Sound files of the user's own in place of Accord's sounds and call
     /// tones, while on; off unless turned on.
     pub custom_sound_set: Option<bool>,
     /// Which sounds play their file; one with a file and no choice does.
@@ -895,7 +895,7 @@ impl Voice {
         yapfast_core::volume::set_speakers(gain(self.speaker_volume));
     }
 
-    /// How loud one of Yapfast's sounds plays, as a gain.
+    /// How loud one of Accord's sounds plays, as a gain.
     pub fn sound_gain(&self, sound: yapfast_core::sounds::Sound) -> f32 {
         use yapfast_core::sounds::gain;
         let each = if self.adjust_each_sound {

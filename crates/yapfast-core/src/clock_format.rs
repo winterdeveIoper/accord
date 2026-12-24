@@ -10,7 +10,7 @@ use std::sync::RwLock;
 use chrono::{DateTime, Datelike, Local, TimeZone, Timelike};
 
 /// The patterns for a message's time by how long ago it was sent; one left
-/// out keeps Yapfast's own words for that day.
+/// out keeps Accord's own words for that day.
 #[derive(Clone, Debug, Default, PartialEq, Eq)]
 pub struct TimeFormats {
     pub same_day: Option<String>,
@@ -30,7 +30,7 @@ impl TimeFormats {
 
 static FORMATS: RwLock<Option<TimeFormats>> = RwLock::new(None);
 
-/// Sets the patterns for what follows; none goes back to Yapfast's own.
+/// Sets the patterns for what follows; none goes back to Accord's own.
 pub fn set(formats: Option<TimeFormats>) {
     *FORMATS
         .write()

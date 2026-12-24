@@ -551,7 +551,7 @@ pub fn clock(seconds: u64) -> String {
     }
 }
 
-/// The colours a profile is drawn in: Yapfast's own, or its theme's, as
+/// The colours a profile is drawn in: Accord's own, or its theme's, as
 /// Discord's client works them out. A theme is light when its first
 /// colour's brightness is at least half; it lies under a 60% wash, white
 /// on a light one and black on a dark one, and takes dark or white text.

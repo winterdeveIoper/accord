@@ -88,7 +88,7 @@ impl Network {
         net::set_prime(prime);
     }
 
-    /// Both, as Yapfast starts: the proxy before any connection is made.
+    /// Both, as Accord starts: the proxy before any connection is made.
     pub fn apply_at_start(&self) {
         self.apply_prime();
         let proxy = self.proxy().unwrap_or_else(|error| {

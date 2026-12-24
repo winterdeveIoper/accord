@@ -1,4 +1,4 @@
-//! Every list that scrolls: iced's scrollable with Yapfast's own wheel and
+//! Every list that scrolls: iced's scrollable with Accord's own wheel and
 //! touchpad motion ([`scroll_view`], [`flick`]).
 //!
 //! iced's scrollable moves by each wheel event's whole distance at once.

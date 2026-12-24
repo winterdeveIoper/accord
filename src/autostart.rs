@@ -1,4 +1,4 @@
-//! Starting Yapfast when the person signs in to their computer: a value in the
+//! Starting Accord when the person signs in to their computer: a value in the
 //! registry's Run key on Windows, an XDG autostart entry on Linux. The entry is
 //! the setting, so one turned off in Task Manager, or a deleted file, shows as
 //! off in Settings too. The tray mode adds the `--background` argument.
@@ -7,20 +7,20 @@ use std::path::PathBuf;
 
 use yapfast_iced::Autostart;
 
-/// Whether this platform can start Yapfast at sign-in.
+/// Whether this platform can start Accord at sign-in.
 pub const SUPPORTED: bool = cfg!(any(target_os = "linux", windows));
 
 /// The name the entry goes by: the Run key's value, and the Inno Setup
 /// installer's, which writes the same one.
 #[cfg(windows)]
-const NAME: &str = "Yapfast";
+const NAME: &str = "Accord";
 
-/// How Yapfast starts when the person signs in.
+/// How Accord starts when the person signs in.
 pub fn mode() -> Autostart {
     platform::mode()
 }
 
-/// Changes how Yapfast starts at sign-in.
+/// Changes how Accord starts at sign-in.
 pub fn set(mode: Autostart) -> std::io::Result<()> {
     match mode {
         Autostart::Off => platform::remove(),
@@ -28,7 +28,7 @@ pub fn set(mode: Autostart) -> std::io::Result<()> {
     }
 }
 
-/// Points an entry at this Yapfast, after its folder moved or an update.
+/// Points an entry at this Accord, after its folder moved or an update.
 pub fn refresh() {
     let mode = mode();
     if mode != Autostart::Off
@@ -38,7 +38,7 @@ pub fn refresh() {
     }
 }
 
-/// What starts Yapfast with the data folder this one uses.
+/// What starts Accord with the data folder this one uses.
 fn command(mode: Autostart) -> std::io::Result<Vec<String>> {
     let program = std::env::current_exe()?;
     #[cfg(target_os = "linux")]
@@ -208,8 +208,8 @@ mod linux {
             .map(|argument| desktop_entry::quoted(argument))
             .collect();
         let text = format!(
-            "[Desktop Entry]\nType=Application\nName=Yapfast\n\
-             Comment=Starts Yapfast when you sign in\n\
+            "[Desktop Entry]\nType=Application\nName=Accord\n\
+             Comment=Starts Accord when you sign in\n\
              Exec={}\nIcon={}\nTerminal=false\nX-GNOME-Autostart-enabled=true\n",
             exec.join(" "),
             crate::icon::APP_ID,
@@ -226,7 +226,7 @@ mod linux {
             let config = tempfile::tempdir().unwrap();
             assert_eq!(entry_mode(config.path()), Autostart::Off);
             let command = [
-                "/opt/Yapfast Builds/yapfast".to_owned(),
+                "/opt/Accord Builds/accord".to_owned(),
                 "--background".to_owned(),
                 "--data-dir".to_owned(),
                 "/home/a/100% $data".to_owned(),
@@ -235,15 +235,15 @@ mod linux {
             assert_eq!(entry_mode(config.path()), Autostart::Tray);
             let text = std::fs::read_to_string(entry(config.path())).unwrap();
             assert!(text.contains(
-                r#"Exec="/opt/Yapfast Builds/yapfast" --background --data-dir "/home/a/100%% \$data""#
+                r#"Exec="/opt/Accord Builds/accord" --background --data-dir "/home/a/100%% \$data""#
             ));
-            assert!(text.contains("Name=Yapfast\n"));
+            assert!(text.contains("Name=Accord\n"));
         }
 
         #[test]
         fn an_entry_a_desktop_turned_off_is_off() {
             let config = tempfile::tempdir().unwrap();
-            write_entry(config.path(), &["yapfast".to_owned()]).unwrap();
+            write_entry(config.path(), &["accord".to_owned()]).unwrap();
             assert_eq!(entry_mode(config.path()), Autostart::Window);
             let path = entry(config.path());
             let text = std::fs::read_to_string(&path).unwrap();
@@ -401,7 +401,7 @@ mod windows {
             remove().unwrap();
             assert_eq!(mode(), Autostart::Off);
             write(&[
-                r"C:\Program Files\Yapfast\yapfast.exe".into(),
+                r"C:\Program Files\Accord\accord.exe".into(),
                 "--background".into(),
             ])
             .unwrap();
@@ -416,7 +416,7 @@ mod windows {
                 .collect();
             assert_eq!(
                 String::from_utf16(&text).unwrap(),
-                r#""C:\Program Files\Yapfast\yapfast.exe" --background"#
+                r#""C:\Program Files\Accord\accord.exe" --background"#
             );
             // Task Manager turns it off with an odd first byte.
             let disabled = [3u8, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
@@ -433,7 +433,7 @@ mod windows {
             };
             checked(status).unwrap();
             assert_eq!(mode(), Autostart::Off);
-            write(&["yapfast.exe".into()]).unwrap();
+            write(&["accord.exe".into()]).unwrap();
             assert_eq!(mode(), Autostart::Window);
             remove().unwrap();
             assert_eq!(mode(), Autostart::Off);
@@ -471,15 +471,15 @@ mod tests {
         use super::{Autostart, command_mode};
 
         assert_eq!(
-            command_mode(r#""C:\Program Files\Yapfast\yapfast.exe" --background"#),
+            command_mode(r#""C:\Program Files\Accord\accord.exe" --background"#),
             Autostart::Tray,
         );
         assert_eq!(
-            command_mode(r#""/opt/Yapfast \"local\"/yapfast" --background --data-dir /tmp/data"#),
+            command_mode(r#""/opt/Accord \"local\"/accord" --background --data-dir /tmp/data"#),
             Autostart::Tray,
         );
         assert_eq!(
-            command_mode(r#"yapfast --data-dir "/tmp/ --background files""#),
+            command_mode(r#"accord --data-dir "/tmp/ --background files""#),
             Autostart::Window,
         );
     }
@@ -488,8 +488,8 @@ mod tests {
     fn quotes_windows_arguments_as_windows_splits_them() {
         assert_eq!(windows_argument("--background"), "--background");
         assert_eq!(
-            windows_argument(r"C:\Users\A B\Yapfast\yapfast.exe"),
-            r#""C:\Users\A B\Yapfast\yapfast.exe""#
+            windows_argument(r"C:\Users\A B\Accord\accord.exe"),
+            r#""C:\Users\A B\Accord\accord.exe""#
         );
         assert_eq!(windows_argument(r"C:\A B\"), r#""C:\A B\\""#);
         assert_eq!(windows_argument(r#"say "hi""#), r#""say \"hi\"""#);
@@ -499,12 +499,12 @@ mod tests {
     #[test]
     fn quotes_a_program_whether_or_not_it_needs_it() {
         assert_eq!(
-            windows_program(r"C:\Apps\Yapfast\yapfast.exe"),
-            r#""C:\Apps\Yapfast\yapfast.exe""#
+            windows_program(r"C:\Apps\Accord\accord.exe"),
+            r#""C:\Apps\Accord\accord.exe""#
         );
         assert_eq!(
-            windows_program(r"C:\A B\yapfast.exe"),
-            r#""C:\A B\yapfast.exe""#
+            windows_program(r"C:\A B\accord.exe"),
+            r#""C:\A B\accord.exe""#
         );
     }
 }

@@ -1,7 +1,7 @@
 //! Starting the `yapfast-plugins` helper, and starting it again after a crash.
 //!
 //! The helper is disposable. It is started the first time a plugin has
-//! something to do and ends with the last instance, so a Yapfast whose plugins
+//! something to do and ends with the last instance, so a Accord whose plugins
 //! are all idle pays neither its memory nor its threads, and one that crashed
 //! can be replaced by a fresh process rather than repaired.
 //!
@@ -14,7 +14,7 @@
 //! instruction runs ([`windows`]): the helper is created suspended inside an
 //! **AppContainer**, a token that reaches only the files its SID is granted (the
 //! store to read, the sandbox scratch folder to write, the helper's own folder to run
-//! from) and no network, and inside a **job object** that ends with Yapfast's
+//! from) and no network, and inside a **job object** that ends with Accord's
 //! handle to it, allows one process, refuses the desktop, and caps committed
 //! memory at the plugin budget plus [`JOB_HEADROOM_BYTES`]; then it is resumed.
 //! The budget moves with the setting ([`Job::set_memory_budget`]). When the
@@ -24,7 +24,7 @@
 //! that isn't on.
 //!
 //! Every helper process, the long-lived `run` and the short `fetch` and
-//! `catalog`, is started through [`command`]: Yapfast is a windowed program and
+//! `catalog`, is started through [`command`]: Accord is a windowed program and
 //! the helper a console one, so on Windows each start would otherwise open a
 //! console window of its own.
 
@@ -38,7 +38,7 @@ use std::time::{Duration, Instant};
 use anyhow::{Context, Result, bail};
 use yapfast_plugin_api::limits;
 
-/// The helper's file name, beside the running Yapfast.
+/// The helper's file name, beside the running Accord.
 const PROGRAM: &str = if cfg!(windows) {
     "yapfast-plugins.exe"
 } else {
@@ -78,7 +78,7 @@ pub enum Stderr {
 }
 
 impl Stderr {
-    /// The log file when Yapfast writes one, else the app's standard error.
+    /// The log file when Accord writes one, else the app's standard error.
     pub fn from_log(file: Option<File>) -> Self {
         file.map_or(Stderr::Inherit, Stderr::File)
     }
@@ -196,7 +196,7 @@ pub fn start(data_dir: &Path, stderr: Stderr, memory_bytes: u64) -> Result<Helpe
     // the helper runs at Low (an AppContainer always does) and a Low process
     // can neither write an unlabelled folder nor label one.
     let store = data_dir.join("plugins").join("store");
-    // There, too, the store and the cache get Yapfast's own DACL, so nothing
+    // There, too, the store and the cache get Accord's own DACL, so nothing
     // the folders above hold (another app's package ACE) keeps a Low helper out.
     #[cfg(windows)]
     prepare_folders(&store, &cache);
@@ -263,7 +263,7 @@ pub const START_PLAN: [Start; 4] = [
 ];
 
 impl Start {
-    /// The start in plain words, for the sandbox check: only what Yapfast
+    /// The start in plain words, for the sandbox check: only what Accord
     /// chose (the AppContainer or not, and how much the helper may put on
     /// itself). What the helper's own steps then did is the `in short:` line,
     /// read back from the kernel, since each step is left off when it would
@@ -310,7 +310,7 @@ pub fn cache_note() -> Option<String> {
 fn prepare_folders(store: &Path, cache: &Path) {
     let note = match windows::prepare_folders(store, cache) {
         Ok(outcome) => format!(
-            "{}; store and cache have Yapfast's own DACL",
+            "{}; store and cache have Accord's own DACL",
             outcome.describe()
         ),
         Err(reason) => {
@@ -624,7 +624,7 @@ pub fn environment() -> Vec<(OsString, OsString)> {
     pairs
 }
 
-/// What a Windows helper is given of Yapfast's environment, besides the two
+/// What a Windows helper is given of Accord's environment, besides the two
 /// above: where Windows and the person's profile are, nothing else (no token,
 /// no PATH). `SystemRoot` for Winsock and the loader. The profile folders for
 /// the AppContainer start: `CreateProcessW` points `TEMP`, `TMP`,
@@ -750,7 +750,7 @@ fn plain(
         #[cfg(windows)]
         if breakaway {
             use std::os::windows::process::CommandExt;
-            // Out of whatever job Yapfast itself was started in (a launcher's,
+            // Out of whatever job Accord itself was started in (a launcher's,
             // a terminal's), so the helper's own job can hold it: a process
             // that is in another job often can't be put in a second one.
             command.creation_flags(windows::CREATE_NO_WINDOW | windows::CREATE_BREAKAWAY_FROM_JOB);
@@ -766,7 +766,7 @@ fn plain(
     let mut child = match build(true).spawn() {
         Ok(child) => child,
         Err(error) => {
-            tracing::warn!(%error, "the plugin helper could not break away from Yapfast's job; starting it inside it");
+            tracing::warn!(%error, "the plugin helper could not break away from Accord's job; starting it inside it");
             build(false)
                 .spawn()
                 .with_context(|| format!("could not start {}", program.display()))?
@@ -852,7 +852,7 @@ pub fn command(program: &Path) -> Command {
 ///
 /// `YAPFAST_PLUGINS` names it outright, which is how a build of the helper in a
 /// target directory is tried without installing it. Otherwise it sits beside
-/// the running Yapfast, which is where a package puts it, and keeps it the same
+/// the running Accord, which is where a package puts it, and keeps it the same
 /// version as the window it talks to.
 pub fn program() -> Result<PathBuf> {
     if let Some(program) = std::env::var_os("YAPFAST_PLUGINS") {
@@ -872,15 +872,15 @@ pub fn program() -> Result<PathBuf> {
     Ok(beside)
 }
 
-/// The directory the running Yapfast was started from.
+/// The directory the running Accord was started from.
 ///
 /// On Linux this reads `/proc/self/exe` rather than asking for the current
-/// executable, because an update replaces Yapfast's file: the path through
+/// executable, because an update replaces Accord's file: the path through
 /// `/proc` still names the directory the package installed into, while the
 /// answered path names a file that no longer exists.
 fn running_dir() -> Result<PathBuf> {
     let exe = if cfg!(target_os = "linux") {
-        let exe = std::fs::read_link("/proc/self/exe").context("could not find Yapfast")?;
+        let exe = std::fs::read_link("/proc/self/exe").context("could not find Accord")?;
         // A deleted binary is reported as `/path/to/yapfast (deleted)`.
         match exe
             .to_str()
@@ -890,11 +890,11 @@ fn running_dir() -> Result<PathBuf> {
             None => exe,
         }
     } else {
-        std::env::current_exe().context("could not find Yapfast")?
+        std::env::current_exe().context("could not find Accord")?
     };
     exe.parent()
         .map(Path::to_path_buf)
-        .context("Yapfast has no directory to look for the plugin helper in")
+        .context("Accord has no directory to look for the plugin helper in")
 }
 
 /// What to do after the helper ended without being asked to.
@@ -983,7 +983,7 @@ mod tests {
 
     #[test]
     fn the_helper_is_looked_for_beside_the_running_program() {
-        // The path a packaged Yapfast looks for, without needing the helper to
+        // The path a packaged Accord looks for, without needing the helper to
         // be there: the directory is the test binary's, which plainly exists.
         let directory = running_dir().expect("the test binary has a directory");
         assert!(directory.is_dir(), "{}", directory.display());

@@ -67,7 +67,7 @@ const INVOKE_BUDGET: Duration = Duration::from_secs(2);
 /// The environment variable a test harness that starts the helper itself
 /// sets to stretch every per-call budget above, by a whole factor from 1 to 10:
 /// a test on a loaded machine (a compile beside it) otherwise trips a 250 ms
-/// wall-clock budget that has nothing to do with what it tests. Yapfast never
+/// wall-clock budget that has nothing to do with what it tests. Accord never
 /// passes it (the helper's environment is an allow-list), so a person's
 /// helper keeps the budgets as written. Hook budgets are the request's own and
 /// aren't stretched.
@@ -97,14 +97,14 @@ const DECORATE_BUDGET: Duration = Duration::from_millis(16);
 /// second is enough to send, draw or answer through a host call, and short
 /// enough that a hung plugin is noticed while the person still remembers
 /// clicking. Like every budget here it is the guest's own time: a host call
-/// that holds it waiting for Yapfast's answer moves the deadline later
+/// that holds it waiting for Accord's answer moves the deadline later
 /// (`answers::Clock`), so a click that starts something slow, such as a share,
-/// never faults the plugin for Yapfast's lateness.
+/// never faults the plugin for Accord's lateness.
 const INPUT_BUDGET: Duration = Duration::from_millis(250);
 
 /// How long one plugin's `yf_identity` may run. The answer is kept and used by
 /// every surface that shows that person, so it is asked once and not per row;
-/// it still runs in the background lane, and the person is drawn as Yapfast
+/// it still runs in the background lane, and the person is drawn as Accord
 /// already knows them until it comes.
 const IDENTITY_BUDGET: Duration = Duration::from_millis(16);
 
@@ -1076,7 +1076,7 @@ impl<B: Backend + 'static> Shared<B> {
                         // A later plugin can't let go of another's hold.
                         attachment.hold |= holder.is_some();
                     }
-                    // What Yapfast said of a draft (its locked emoji and
+                    // What Accord said of a draft (its locked emoji and
                     // stickers, the permissions) goes on as it said it, and a
                     // sticker may be taken out but not put in: the next
                     // plugin reads the same facts, whatever this one answered.
@@ -1889,7 +1889,7 @@ impl<B: Backend + 'static> Shared<B> {
 
     fn report(&self, report: &FromHelper) {
         if let Err(error) = self.outbox.report(report) {
-            warn!(%error, "a report never reached Yapfast");
+            warn!(%error, "a report never reached Accord");
         }
     }
 
@@ -1902,7 +1902,7 @@ impl<B: Backend + 'static> Shared<B> {
         match self.outbox.reply(id, report) {
             Ok(()) => true,
             Err(error) => {
-                warn!(%error, "an answer never reached Yapfast");
+                warn!(%error, "an answer never reached Accord");
                 false
             }
         }
@@ -2263,7 +2263,7 @@ struct Running {
     /// watchdog when the deadline passes.
     triggers: Triggers,
     /// How long the host calls the guest waited on held it, which moves the
-    /// deadline later: a guest is charged for its own time, never Yapfast's.
+    /// deadline later: a guest is charged for its own time, never Accord's.
     clock: Arc<crate::backend::answers::Clock>,
 }
 

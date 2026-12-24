@@ -158,7 +158,7 @@ impl Session {
                     Some(tree)
                 }
                 Err(refusal) => {
-                    tracing::warn!(%plugin, %refusal, "a plugin drew a message decoration Yapfast refused");
+                    tracing::warn!(%plugin, %refusal, "a plugin drew a message decoration Accord refused");
                     // Kept as no answer, so the same refusal isn't asked for
                     // again every time the row comes into view.
                     shared.decorated().answered(plugin, message, None);
@@ -416,7 +416,7 @@ impl Session {
             Some(value) => match crate::slots::Badge::parse(&value) {
                 Ok(badge) => Some(badge),
                 Err(refusal) => {
-                    tracing::warn!(%plugin, %refusal, "a plugin answered with a member badge Yapfast refused");
+                    tracing::warn!(%plugin, %refusal, "a plugin answered with a member badge Accord refused");
                     return;
                 }
             },

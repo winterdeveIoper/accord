@@ -1,7 +1,7 @@
 //! Safe mode: what a session leaves behind when it ends badly, and what the
 //! next start makes of it.
 //!
-//! While plugins are on, each running Yapfast keeps a small record in
+//! While plugins are on, each running Accord keeps a small record in
 //! `<data>/plugins/sessions/`: which plugins are on, which it turned on,
 //! updated, installed, rolled back or loaded from a folder (newest last), the
 //! plugin whose answer the window was handling when it stopped responding, a
@@ -152,7 +152,7 @@ pub struct Record {
 pub enum Why {
     /// The window stopped responding while it handled the plugin's answer.
     Hung,
-    /// Yapfast panicked while it handled the plugin's answer.
+    /// Accord panicked while it handled the plugin's answer.
     Panicked,
     TurnedOn,
     Updated,
@@ -193,7 +193,7 @@ pub struct Crash {
     #[serde(default)]
     pub on: usize,
     /// The plugins this start held off until the person answers, which a
-    /// start does only when a plugin is named: a plugin that crashes Yapfast
+    /// start does only when a plugin is named: a plugin that crashes Accord
     /// as it starts would otherwise crash it again before the question is
     /// read.
     #[serde(default)]
@@ -352,7 +352,7 @@ impl Store {
     }
 
     /// Writes what safe mode keeps, taking the field out when it keeps
-    /// nothing. A Yapfast with nothing installed has no lock file, and gets
+    /// nothing. A Accord with nothing installed has no lock file, and gets
     /// none for an empty field.
     pub fn set_safe_mode(&self, kept: &Kept) -> Result<()> {
         if *kept == Kept::default() && !self.lock_path().exists() {
@@ -406,7 +406,7 @@ static HUNG_SESSIONS: AtomicUsize = AtomicUsize::new(0);
 /// may not allocate or take a lock.
 static ENDING: OnceLock<(CString, CString)> = OnceLock::new();
 
-/// One running Yapfast's record. Clones share it.
+/// One running Accord's record. Clones share it.
 #[derive(Clone)]
 pub struct Session {
     inner: Arc<Inner>,
@@ -512,7 +512,7 @@ impl Drop for Handling<'_> {
 
 impl Session {
     /// Starts this run's record under `plugins_dir` with the plugins on, by id
-    /// and name. Nothing is written while none is on, so a Yapfast without
+    /// and name. Nothing is written while none is on, so a Accord without
     /// plugins leaves no folder behind.
     pub fn begin(plugins_dir: &Path, on: BTreeMap<String, String>) -> Session {
         let started = now_ms();
@@ -686,7 +686,7 @@ impl Session {
     }
 }
 
-/// Every running session ends cleanly: Yapfast is quitting on purpose.
+/// Every running session ends cleanly: Accord is quitting on purpose.
 pub fn end_all() {
     let live: Vec<Arc<Inner>> = LIVE
         .lock()
@@ -706,7 +706,7 @@ pub fn hung_now() -> bool {
 }
 
 /// The first session's record and lock file as C strings, for a signal
-/// handler that deletes them when the system ends Yapfast with nothing hung.
+/// handler that deletes them when the system ends Accord with nothing hung.
 /// Safe in a signal handler once set: one atomic load.
 pub fn ending_files() -> Option<&'static (CString, CString)> {
     ENDING.get()
@@ -742,7 +742,7 @@ pub fn previous(plugins_dir: &Path) -> Option<Record> {
         if let Ok(file) = File::open(&lock)
             && file.try_lock().is_err()
         {
-            // Another Yapfast holds it: running, not dead.
+            // Another Accord holds it: running, not dead.
             continue;
         }
         let record = std::fs::read(&path)

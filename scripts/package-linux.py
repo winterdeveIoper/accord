@@ -91,7 +91,7 @@ def main():
             *(path for path in appdir.rglob("*") if path.is_dir() and not path.is_symlink()),
         ]:
             directory.chmod(0o755)
-        executable = appdir / "usr/bin/yapfast"
+        executable = appdir / "usr/bin/accord"
         with (
             executable.open("rb") as stream,
             mmap(stream.fileno(), 0, access=ACCESS_READ) as contents,

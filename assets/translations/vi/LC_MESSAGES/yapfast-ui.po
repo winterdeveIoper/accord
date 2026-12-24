@@ -594,8 +594,8 @@ msgid "Add:"
 msgstr "Thêm:"
 
 #: crates/yapfast-iced/src/profile/full.rs
-msgid "Adding more from Yapfast is coming soon."
-msgstr "Tăng thêm từ Yapfast sẽ sớm tới."
+msgid "Adding more from Accord is coming soon."
+msgstr "Tăng thêm từ Accord sẽ sớm tới."
 
 #: crates/yapfast-iced/src/header_popovers.rs
 msgid "Adding..."
@@ -634,8 +634,8 @@ msgid "Advanced Permissions"
 msgstr "Quyền Nâng Cao"
 
 #: crates/yapfast-iced/src/settings/catalog.rs
-msgid "After 10 minutes without using Yapfast, as in Discord."
-msgstr "Sau 10 phút không sử dụng Yapfast, như trong Discord"
+msgid "After 10 minutes without using Accord, as in Discord."
+msgstr "Sau 10 phút không sử dụng Accord, như trong Discord"
 
 #: crates/yapfast-iced/src/channel_settings.rs
 msgid "Age-Restricted Channel"
@@ -1418,8 +1418,8 @@ msgid "Automatically move members to this channel and mute them when they have b
 msgstr "Tự động di chuyển các thành viên có thời gian không hoạt động lâu hơn thời hạn cho phép đến kênh này và tắt âm họ. Cài đặt này không ảnh hưởng đến trình duyệt."
 
 #: crates/yapfast-iced/src/settings/catalog.rs
-msgid "Automatically open Yapfast when your computer starts up"
-msgstr "Tự động mở Yapfast khi máy tính khởi động"
+msgid "Automatically open Accord when your computer starts up"
+msgstr "Tự động mở Accord khi máy tính khởi động"
 
 #: crates/yapfast-core/src/application/server_settings/audit_log.rs
 msgid "AutoMod Block Message"
@@ -1826,8 +1826,8 @@ msgid "CHANNELS"
 msgstr "Kênh"
 
 #: crates/yapfast-iced/src/settings/catalog.rs
-msgid "Channels you read in Yapfast show as read in the Discord apps too."
-msgstr "Các kênh bạn đã đọc trên Yapfast sẽ được hiển thị là đã đọc trên các ứng dụng Discord."
+msgid "Channels you read in Accord show as read in the Discord apps too."
+msgstr "Các kênh bạn đã đọc trên Accord sẽ được hiển thị là đã đọc trên các ứng dụng Discord."
 
 #: crates/yapfast-iced/src/settings/catalog.rs
 msgid "Chat message display"
@@ -2002,8 +2002,8 @@ msgid "Click to see what's new."
 msgstr "Nhấn để xem những điều mới nhất"
 
 #: crates/yapfast-iced/src/settings/catalog.rs
-msgid "Clicks, hovers, menus and send. Only while Yapfast is in front, never in Do Not Disturb."
-msgstr "Nhấp, di chuột, mở menu và gửi. Chỉ khi Yapfast ở phía trước, không bao giờ trong chế độ Không bị gián đoạn"
+msgid "Clicks, hovers, menus and send. Only while Accord is in front, never in Do Not Disturb."
+msgstr "Nhấp, di chuột, mở menu và gửi. Chỉ khi Accord ở phía trước, không bao giờ trong chế độ Không bị gián đoạn"
 
 #: crates/yapfast-iced/src/bot_modal.rs crates/yapfast-iced/src/forum.rs crates/yapfast-iced/src/header_popovers.rs crates/yapfast-iced/src/image_viewer.rs crates/yapfast-iced/src/link_dialogs.rs crates/yapfast-iced/src/profile/editor/mod.rs crates/yapfast-iced/src/profile/name_style.rs crates/yapfast-iced/src/server_dialogs.rs crates/yapfast-iced/src/sidebar/boosts.rs crates/yapfast-iced/src/thread.rs crates/yapfast-iced-kit/src/dialog.rs
 msgid "Close"
@@ -2042,8 +2042,8 @@ msgid "Close {}"
 msgstr "Đóng {}"
 
 #: crates/yapfast-iced/src/settings/catalog.rs
-msgid "Closing the window keeps Yapfast running in the system tray, with any call."
-msgstr "Đóng cửa sổ sẽ giữ Yapfast chạy trong thanh hệ thống, với bất kỳ cuộc gọi nào"
+msgid "Closing the window keeps Accord running in the system tray, with any call."
+msgstr "Đóng cửa sổ sẽ giữ Accord chạy trong thanh hệ thống, với bất kỳ cuộc gọi nào"
 
 #: crates/yapfast-iced/src/unreads.rs
 msgid "Collapse"
@@ -2774,16 +2774,16 @@ msgid "Discord asks for a captcha first. Solve it in your browser."
 msgstr "Discord yêu cầu giải captcha trước. Giải ở trình duyệt của bạn."
 
 #: crates/yapfast-iced/src/mfa.rs
-msgid "Discord asks for a passkey or security key, which Yapfast can't use. Confirm in Discord's app, then try again."
-msgstr "Discord yêu cầu một khóa truy cập hoặc thiết bị bảo mật, mà Yapfast không thể sử dụng. Xác nhận trong ứng dụng Discord, sau đó thử lại."
+msgid "Discord asks for a passkey or security key, which Accord can't use. Confirm in Discord's app, then try again."
+msgstr "Discord yêu cầu một khóa truy cập hoặc thiết bị bảo mật, mà Accord không thể sử dụng. Xác nhận trong ứng dụng Discord, sau đó thử lại."
 
 #: crates/yapfast-iced/src/signin.rs
-msgid "Discord doesn't allow apps like Yapfast on personal accounts. Linking puts your account at some risk of being suspended."
-msgstr "Discord không cho phép dùng các ứng dụng như Yapfast với tài khoản cá nhân. Nếu liên kết, tài khoản của bạn có thể bị đình chỉ."
+msgid "Discord doesn't allow apps like Accord on personal accounts. Linking puts your account at some risk of being suspended."
+msgstr "Discord không cho phép dùng các ứng dụng như Accord với tài khoản cá nhân. Nếu liên kết, tài khoản của bạn có thể bị đình chỉ."
 
 #: crates/yapfast-iced/src/composer.rs
-msgid "Discord is disconnected. Yapfast is reconnecting."
-msgstr "Discord đã bị ngắt kết nối. Yapfast đang nối lại."
+msgid "Discord is disconnected. Accord is reconnecting."
+msgstr "Discord đã bị ngắt kết nối. Accord đang nối lại."
 
 #: crates/yapfast-iced/src/mfa.rs
 msgid "Discord is sending a code to your phone."
@@ -2814,8 +2814,8 @@ msgid "Discord voice and its level aren't available on this system yet."
 msgstr "Chức năng âm thanh Discord và mức độ chưa được hỗ trợ trên hệ thống này."
 
 #: crates/yapfast-iced/src/signin.rs
-msgid "Discord wants to check you're a person before it links your account. Yapfast opened the check in your browser; linking finishes once it's solved."
-msgstr "Discord muốn kiểm tra bạn là người thật trước khi liên kết tài khoản. Yapfast đã mở kiểm tra trong trình duyệt của bạn; việc liên kết sẽ hoàn tất khi bạn giải quyết xong."
+msgid "Discord wants to check you're a person before it links your account. Accord opened the check in your browser; linking finishes once it's solved."
+msgstr "Discord muốn kiểm tra bạn là người thật trước khi liên kết tài khoản. Accord đã mở kiểm tra trong trình duyệt của bạn; việc liên kết sẽ hoàn tất khi bạn giải quyết xong."
 
 #: crates/yapfast-iced/src/settings/catalog.rs
 msgid "Discord's own app sends the channel's bitrate, 64 kbps unless the server changes it, and at most 384 kbps on a server with three boosts, which is as far as this goes."
@@ -2914,8 +2914,8 @@ msgid "Drag a handle or use the buttons to change which plugin runs first. Plugi
 msgstr ""
 
 #: crates/yapfast-iced/src/settings/font.rs
-msgid "Draw all of Yapfast in your own font. Code and emoji keep their fonts."
-msgstr "Vẽ toàn bộ Yapfast bằng font của bạn. Mã và biểu tượng giữ nguyên font gốc."
+msgid "Draw all of Accord in your own font. Code and emoji keep their fonts."
+msgstr "Vẽ toàn bộ Accord bằng font của bạn. Mã và biểu tượng giữ nguyên font gốc."
 
 #: crates/yapfast-iced/src/settings/catalog.rs
 msgid "Draw role colour gradients"
@@ -3448,8 +3448,8 @@ msgid "Font smoothing"
 msgstr "Làm mịn chữ"
 
 #: crates/yapfast-iced/src/settings/font.rs
-msgid "Font smoothing changes when Yapfast restarts. Restarting leaves any call."
-msgstr "Cài đặt làm mịn font sẽ thay đổi khi Yapfast khởi động lại. Khởi động lại sẽ làm mất các thay đổi."
+msgid "Font smoothing changes when Accord restarts. Restarting leaves any call."
+msgstr "Cài đặt làm mịn font sẽ thay đổi khi Accord khởi động lại. Khởi động lại sẽ làm mất các thay đổi."
 
 #: crates/yapfast-iced/src/settings/font.rs
 msgid "Fonts"
@@ -3484,8 +3484,8 @@ msgid "For Discord's messages, pictures, captchas and the connections calls star
 msgstr "Với tin nhắn, hình ảnh, captcha và các cuộc gọi bắt đầu trên Discord."
 
 #: crates/yapfast-iced/src/settings/catalog.rs
-msgid "For new messages while Yapfast isn't in front. Clicking one opens the conversation."
-msgstr "Thông báo tin nhắn mới khi Yapfast không đang hiển thị. Nhấn vào một tin nhắn để mở cuộc trò chuyện."
+msgid "For new messages while Accord isn't in front. Clicking one opens the conversation."
+msgstr "Thông báo tin nhắn mới khi Accord không đang hiển thị. Nhấn vào một tin nhắn để mở cuộc trò chuyện."
 
 #: crates/yapfast-iced/src/members.rs
 msgid "for {} d"
@@ -3688,8 +3688,8 @@ msgid "GPU encoding is unavailable for this stream. Using H.264 on the CPU."
 msgstr "Mã hóa GPU không khả dụng cho dòng phát sóng này. Sử dụng H.264 trên CPU."
 
 #: crates/yapfast-iced/src/graphics.rs
-msgid "GPU rendering failed to start, so Yapfast is using software rendering."
-msgstr "Không thể khởi động hiển thị GPU, nên Yapfast đang sử dụng hiển thị phần mềm."
+msgid "GPU rendering failed to start, so Accord is using software rendering."
+msgstr "Không thể khởi động hiển thị GPU, nên Accord đang sử dụng hiển thị phần mềm."
 
 #: crates/yapfast-iced/src/profile/name_style.rs
 msgid "Gradient"
@@ -3724,16 +3724,16 @@ msgid "Happening now"
 msgstr "Đang Diễn Ra"
 
 #: crates/yapfast-iced/src/settings/catalog.rs
-msgid "Hardware acceleration. Off, Yapfast draws on the processor, which uses about half the memory."
-msgstr "Tăng tốc phần cứng. Tắt, Yapfast vẽ trên bộ xử lý, sử dụng khoảng một nửa bộ nhớ."
+msgid "Hardware acceleration. Off, Accord draws on the processor, which uses about half the memory."
+msgstr "Tăng tốc phần cứng. Tắt, Accord vẽ trên bộ xử lý, sử dụng khoảng một nửa bộ nhớ."
 
 #: crates/yapfast-iced/src/looks.rs crates/yapfast-iced/src/profile/name_style.rs
 msgid "Headbang"
 msgstr "Headbang"
 
 #: crates/yapfast-iced/src/settings/theme_page.rs
-msgid "Heavy animations stay still, the rest run at up to 30 frames a second and pause while Yapfast isn't focused."
-msgstr "Các hiệu ứng nặng vẫn đứng yên, phần còn lại chạy ở tốc độ tối đa 30 khung mỗi giây và tạm dừng khi Yapfast không được tập trung."
+msgid "Heavy animations stay still, the rest run at up to 30 frames a second and pause while Accord isn't focused."
+msgstr "Các hiệu ứng nặng vẫn đứng yên, phần còn lại chạy ở tốc độ tối đa 30 khung mỗi giây và tạm dừng khi Accord không được tập trung."
 
 #: crates/yapfast-iced/src/header.rs crates/yapfast-iced/src/window_bar.rs
 msgid "Help"
@@ -3828,8 +3828,8 @@ msgid "How far the mouse wheel or touchpad moves lists and message fields."
 msgstr "Khoảng cách cuộn chuột hoặc bàn phím cảm ứng hiển thị danh sách và các trường tin nhắn."
 
 #: crates/yapfast-iced/src/settings/catalog.rs
-msgid "How letter edges are smoothed. Changes take effect after restarting Yapfast."
-msgstr "Cách làm mịn các cạnh chữ. Thay đổi có hiệu lực sau khi khởi động lại Yapfast."
+msgid "How letter edges are smoothed. Changes take effect after restarting Accord."
+msgstr "Cách làm mịn các cạnh chữ. Thay đổi có hiệu lực sau khi khởi động lại Accord."
 
 #: crates/yapfast-iced/src/settings/catalog.rs
 msgid "How long your microphone keeps sending after you let go of the key."
@@ -3856,8 +3856,8 @@ msgid "How loud the theme's interface sounds play."
 msgstr "Mức độ âm thanh của các âm thanh giao diện chủ đề."
 
 #: crates/yapfast-iced/src/settings/catalog.rs
-msgid "How much data your voice takes. Yapfast sends 128 kbps unless changed."
-msgstr "Lượng dữ liệu giọng nói của bạn. Yapfast gửi 128 kbps trừ khi thay đổi."
+msgid "How much data your voice takes. Accord sends 128 kbps unless changed."
+msgstr "Lượng dữ liệu giọng nói của bạn. Accord gửi 128 kbps trừ khi thay đổi."
 
 #: crates/yapfast-iced/src/settings/catalog.rs
 msgid "How much of an installed theme runs: every animation, the light ones, or none."
@@ -3876,8 +3876,8 @@ msgid "How much of your desktop shows through the window's background. Text, men
 msgstr "Tỷ lệ phần desktop hiển thị qua nền cửa sổ. Văn bản, menu và cửa sổ bật lên vẫn rõ ràng. 0% là cửa sổ rắn."
 
 #: crates/yapfast-iced/src/settings/catalog.rs
-msgid "How much Yapfast writes to its log."
-msgstr "Lượng dữ liệu Yapfast ghi vào nhật ký."
+msgid "How much Accord writes to its log."
+msgstr "Lượng dữ liệu Accord ghi vào nhật ký."
 
 #: crates/yapfast-iced/src/server_settings/ownership.rs
 msgid "I acknowledge that by transferring ownership of this server to {}, it officially belongs to them."
@@ -4116,8 +4116,8 @@ msgid "It holds whatever Performance is set to."
 msgstr "Giữ giá trị tương ứng với cài đặt Hiệu suất."
 
 #: crates/yapfast-iced/src/settings/catalog.rs
-msgid "It takes almost no processor time and looks better at low bitrates. Off, or without one, Yapfast encodes on the processor."
-msgstr "Tiêu tốn gần như không thời gian xử lý và có vẻ đẹp hơn ở tốc độ bit thấp. Khi tắt hoặc không có, Yapfast mã hóa trên bộ xử lý."
+msgid "It takes almost no processor time and looks better at low bitrates. Off, or without one, Accord encodes on the processor."
+msgstr "Tiêu tốn gần như không thời gian xử lý và có vẻ đẹp hơn ở tốc độ bit thấp. Khi tắt hoặc không có, Accord mã hóa trên bộ xử lý."
 
 #: crates/yapfast-iced/src/active_now.rs
 msgid "It's quiet for now..."
@@ -4376,8 +4376,8 @@ msgid "Leaving voice..."
 msgstr "Đang rời khỏi âm thanh..."
 
 #: crates/yapfast-iced/src/dialogs.rs
-msgid "Leaving Yapfast"
-msgstr "Đang rời khỏi Yapfast"
+msgid "Leaving Accord"
+msgstr "Đang rời khỏi Accord"
 
 #: crates/yapfast-iced/src/settings/pages/connected_apps.rs
 msgid "Less"
@@ -4444,8 +4444,8 @@ msgid "Link again"
 msgstr "Liên kết lại"
 
 #: crates/yapfast-iced/src/settings/pages/discord.rs
-msgid "Link your Discord account to see its servers and DMs in Yapfast, and join its calls. The login stays on this computer."
-msgstr "Liên kết tài khoản Discord để xem các server và tin nhắn riêng của nó trên Yapfast, và tham gia các cuộc gọi. Đăng nhập sẽ được giữ lại trên máy tính này."
+msgid "Link your Discord account to see its servers and DMs in Accord, and join its calls. The login stays on this computer."
+msgstr "Liên kết tài khoản Discord để xem các server và tin nhắn riêng của nó trên Accord, và tham gia các cuộc gọi. Đăng nhập sẽ được giữ lại trên máy tính này."
 
 #: crates/yapfast-iced/src/accounts.rs crates/yapfast-iced/src/signin.rs
 msgid "Link your Discord account with your phone."
@@ -4928,8 +4928,8 @@ msgid "Messages will not be filtered for sensitive image-based media."
 msgstr "Các tin nhắn sẽ không bị lọc đối với nội dung đa phương tiện có hình ảnh nhạy cảm."
 
 #: crates/yapfast-iced/src/settings/catalog.rs
-msgid "Messages, names, channels and what you type use Yapfast's own font in every theme."
-msgstr "Tin nhắn, tên, kênh và nội dung bạn nhập đều sử dụng font riêng của Yapfast trong mọi chủ đề"
+msgid "Messages, names, channels and what you type use Accord's own font in every theme."
+msgstr "Tin nhắn, tên, kênh và nội dung bạn nhập đều sử dụng font riêng của Accord trong mọi chủ đề"
 
 #: crates/yapfast-iced/src/settings/catalog.rs
 msgid "Mic test"
@@ -5148,8 +5148,8 @@ msgid "NAME"
 msgstr "Tên"
 
 #: crates/yapfast-iced/src/settings/pages/games.rs
-msgid "Name a game by its executable, a file name or a full path (Browse finds one), and what to show after Playing. These come before the games Yapfast knows, but a game's Rich Presence comes first."
-msgstr "Tên một trò chơi bằng tên file, tên tệp hoặc đường dẫn đầy đủ (Browse tìm thấy một), và nội dung hiển thị sau khi đang chơi. Những điều này xuất hiện trước các trò chơi mà Yapfast biết, nhưng thông tin hiện tại của trò chơi (Rich Presence) sẽ xuất hiện trước."
+msgid "Name a game by its executable, a file name or a full path (Browse finds one), and what to show after Playing. These come before the games Accord knows, but a game's Rich Presence comes first."
+msgstr "Tên một trò chơi bằng tên file, tên tệp hoặc đường dẫn đầy đủ (Browse tìm thấy một), và nội dung hiển thị sau khi đang chơi. Những điều này xuất hiện trước các trò chơi mà Accord biết, nhưng thông tin hiện tại của trò chơi (Rich Presence) sẽ xuất hiện trước."
 
 #: crates/yapfast-iced/src/profile/editor/styles.rs
 msgid "Nameplate"
@@ -5484,8 +5484,8 @@ msgid "No System Messages"
 msgstr "Không có Tin Nhắn Hệ Thống"
 
 #: crates/yapfast-iced/src/settings/pages/window.rs
-msgid "No system tray is running, so closing the window quits Yapfast."
-msgstr "Không có thanh hệ thống đang chạy, do đó việc đóng cửa sổ sẽ kết thúc Yapfast."
+msgid "No system tray is running, so closing the window quits Accord."
+msgstr "Không có thanh hệ thống đang chạy, do đó việc đóng cửa sổ sẽ kết thúc Accord."
 
 #: crates/yapfast-iced/src/settings/theme_page.rs
 msgid "No themes yet"
@@ -5548,8 +5548,8 @@ msgid "Not sending"
 msgstr "Đang không gửi"
 
 #: crates/yapfast-iced/src/message/mod.rs
-msgid "Not sent yet. Yapfast sends it when the connection returns."
-msgstr "Chưa được gửi. Yapfast sẽ gửi khi kết nối trở lại."
+msgid "Not sent yet. Accord sends it when the connection returns."
+msgstr "Chưa được gửi. Accord sẽ gửi khi kết nối trở lại."
 
 #: crates/yapfast-iced/src/message/mod.rs
 msgid "Not sent."
@@ -5816,8 +5816,8 @@ msgid "Open chat"
 msgstr "Mở Trò Chuyện"
 
 #: crates/yapfast-iced/src/settings/catalog.rs
-msgid "Open Discord links in Yapfast"
-msgstr "Mở liên kết Discord trong Yapfast"
+msgid "Open Discord links in Accord"
+msgstr "Mở liên kết Discord trong Accord"
 
 #: crates/yapfast-iced/src/composer.rs
 msgid "Open GIF picker"
@@ -5872,8 +5872,8 @@ msgid "Open Voice"
 msgstr "Mở Thoại"
 
 #: src/tray.rs
-msgid "Open Yapfast"
-msgstr "Mở Yapfast"
+msgid "Open Accord"
+msgstr "Mở Accord"
 
 #: crates/yapfast-iced/src/server_settings/soundboard.rs
 msgid "Optional emoji"
@@ -5888,8 +5888,8 @@ msgid "Other people's profiles"
 msgstr "Hồ sơ người khác"
 
 #: crates/yapfast-iced/src/settings/catalog.rs
-msgid "Other sounds are sent when they're 18 dB louder still. The bar is your microphone after noise suppression and at its volume, as Yapfast hears it to decide."
-msgstr "Các âm thanh khác sẽ được gửi khi chúng lớn hơn 18 dB. Biểu đồ là loa của bạn sau khi xử lý tiếng ồn và ở mức âm lượng hiện tại, như Yapfast nghe để quyết định."
+msgid "Other sounds are sent when they're 18 dB louder still. The bar is your microphone after noise suppression and at its volume, as Accord hears it to decide."
+msgstr "Các âm thanh khác sẽ được gửi khi chúng lớn hơn 18 dB. Biểu đồ là loa của bạn sau khi xử lý tiếng ồn và ở mức âm lượng hiện tại, như Accord nghe để quyết định."
 
 #: crates/yapfast-iced/src/settings/catalog.rs
 msgid "Others still show here when they type."
@@ -6009,8 +6009,8 @@ msgid_plural "Permissions: {n} permissions enabled"
 msgstr[0] "Số quyền đã bật: {n}"
 
 #: crates/yapfast-iced/src/settings/theme_page.rs
-msgid "Pick a colour or a picture and Yapfast works out the rest, keeping text readable. Then shape it: message style, corners, fonts, glass. It's saved with your themes, and Export makes it a package you can share."
-msgstr "Chọn một màu hoặc một hình ảnh và Yapfast sẽ tính toán phần còn lại, đảm bảo văn bản dễ đọc. Sau đó định hình: phong cách tin nhắn, góc cạnh, font chữ, kính. Chủ đề này được lưu trong các chủ đề của bạn, và chức năng Xuất tạo thành một gói có thể chia sẻ."
+msgid "Pick a colour or a picture and Accord works out the rest, keeping text readable. Then shape it: message style, corners, fonts, glass. It's saved with your themes, and Export makes it a package you can share."
+msgstr "Chọn một màu hoặc một hình ảnh và Accord sẽ tính toán phần còn lại, đảm bảo văn bản dễ đọc. Sau đó định hình: phong cách tin nhắn, góc cạnh, font chữ, kính. Chủ đề này được lưu trong các chủ đề của bạn, và chức năng Xuất tạo thành một gói có thể chia sẻ."
 
 #: crates/yapfast-iced/src/picker/emoji.rs
 msgid "Pick an emoji for your message."
@@ -6685,8 +6685,8 @@ msgid "RESOLVING INVITE"
 msgstr "ĐANG GIẢI QUYẾT MÃ MỜI"
 
 #: src/tray.rs crates/yapfast-iced/src/settings/font.rs crates/yapfast-iced/src/settings/pages/advanced.rs
-msgid "Restart Yapfast"
-msgstr "Khởi động lại Yapfast"
+msgid "Restart Accord"
+msgstr "Khởi động lại Accord"
 
 #: src/desktop.rs
 msgid "Restarting…"
@@ -6705,8 +6705,8 @@ msgid "Retry saved session"
 msgstr "Thử lại phiên bản đã lưu"
 
 #: crates/yapfast-iced/src/call/popout.rs
-msgid "Return to Yapfast"
-msgstr "Quay về Yapfast"
+msgid "Return to Accord"
+msgstr "Quay về Accord"
 
 #: crates/yapfast-iced/src/settings/theme_page.rs
 msgid "Revert"
@@ -7437,8 +7437,8 @@ msgid "Sign in"
 msgstr "Đăng Nhập"
 
 #: crates/yapfast-iced/src/signin.rs
-msgid "Sign in to Yapfast"
-msgstr "Đăng nhập vào Yapfast"
+msgid "Sign in to Accord"
+msgstr "Đăng nhập vào Accord"
 
 #: crates/yapfast-iced/src/signin.rs
 msgid "Sign in with your Matrix password. Single sign-on isn't available yet."
@@ -7449,16 +7449,16 @@ msgid "Sign out"
 msgstr "Đăng xuất"
 
 #: crates/yapfast-iced/src/settings/pages/account.rs
-msgid "Sign out of Yapfast"
-msgstr "Đăng xuất khỏi Yapfast"
+msgid "Sign out of Accord"
+msgstr "Đăng xuất khỏi Accord"
 
 #: crates/yapfast-iced/src/server_settings/people.rs
 msgid "SIGNALS"
 msgstr "Tín hiệu"
 
 #: crates/yapfast-iced/src/settings/pages/discord.rs
-msgid "Signs Yapfast out of Discord on this computer."
-msgstr "Đăng xuất Yapfast khỏi Discord trên máy tính này."
+msgid "Signs Accord out of Discord on this computer."
+msgstr "Đăng xuất Accord khỏi Discord trên máy tính này."
 
 #: crates/yapfast-iced/src/onboarding.rs
 msgid "Skip"
@@ -7513,8 +7513,8 @@ msgid "Some networks that block calls let them through after a few small packets
 msgstr "Một số mạng chặn cuộc gọi cho phép chúng đi qua sau khi nhận được một vài gói dữ liệu nhỏ"
 
 #: crates/yapfast-iced/src/settings/pages/games.rs
-msgid "Some programs Yapfast takes for games aren't. Name one by its executable, a file name or a full path (Browse finds one), or by the name shown after Playing, and it isn't shown as the game you play."
-msgstr "Một số chương trình Yapfast coi là trò chơi không phải là trò chơi. Nhập tên một chương trình bằng tên file, tên tệp hoặc đường dẫn đầy đủ (Browse tìm thấy một), hoặc tên hiển thị sau \"Đang chơi\", và nó sẽ không được hiển thị như trò chơi bạn đang chơi."
+msgid "Some programs Accord takes for games aren't. Name one by its executable, a file name or a full path (Browse finds one), or by the name shown after Playing, and it isn't shown as the game you play."
+msgstr "Một số chương trình Accord coi là trò chơi không phải là trò chơi. Nhập tên một chương trình bằng tên file, tên tệp hoặc đường dẫn đầy đủ (Browse tìm thấy một), hoặc tên hiển thị sau \"Đang chơi\", và nó sẽ không được hiển thị như trò chơi bạn đang chơi."
 
 #: crates/yapfast-iced/src/settings/catalog.rs
 msgid "Some routers or internet service providers may misbehave when this is set. Takes effect when you rejoin the call."
@@ -7689,12 +7689,12 @@ msgid "Start watching multiple streams"
 msgstr "Bắt đầu xem nhiều stream khác nhau"
 
 #: crates/yapfast-iced/src/settings/catalog.rs
-msgid "Start Yapfast in the background, out of your way."
-msgstr "Bắt đầu Yapfast ở nền, không làm phiền bạn."
+msgid "Start Accord in the background, out of your way."
+msgstr "Bắt đầu Accord ở nền, không làm phiền bạn."
 
 #: crates/yapfast-iced/src/settings/catalog.rs
-msgid "Start Yapfast minimized"
-msgstr "Bắt đầu Yapfast ở chế độ thu nhỏ"
+msgid "Start Accord minimized"
+msgstr "Bắt đầu Accord ở chế độ thu nhỏ"
 
 #: crates/yapfast-iced/src/header_popovers.rs
 msgid "Started by "
@@ -7713,8 +7713,8 @@ msgid "Starting the conversation..."
 msgstr "Đang bắt đầu cuộc trò chuyện..."
 
 #: crates/yapfast-iced/src/settings/catalog.rs
-msgid "Starting Yapfast while it runs opens another Yapfast, with its own window and tray icon."
-msgstr "Khi bắt đầu Yapfast trong khi nó đang chạy, sẽ mở một phiên bản khác của Yapfast, với cửa sổ và biểu tượng thanh hệ thống riêng."
+msgid "Starting Accord while it runs opens another Accord, with its own window and tray icon."
+msgstr "Khi bắt đầu Accord trong khi nó đang chạy, sẽ mở một phiên bản khác của Accord, với cửa sổ và biểu tượng thanh hệ thống riêng."
 
 #: crates/yapfast-iced/src/settings/voice.rs
 msgid "Starting your camera..."
@@ -7841,8 +7841,8 @@ msgid "Such as avatars and profile banners."
 msgstr "Như hình đại diện và banner hồ sơ."
 
 #: crates/yapfast-iced/src/settings/catalog.rs
-msgid "Such as their own noise suppression. Off, Yapfast skips them, as they can muffle your voice on top of Yapfast's. Turn it on if your microphone sounds worse without them, as some laptop microphones can."
-msgstr "Như chức năng giảm tiếng ồn của chính họ. Tắt, Yapfast sẽ bỏ qua chúng, vì chúng có thể làm mờ giọng nói của bạn trên top của chức năng giảm tiếng ồn của Yapfast. Bật nếu micro của bạn nghe tệ hơn khi không dùng chúng, vì một số micro của máy tính xách tay có thể."
+msgid "Such as their own noise suppression. Off, Accord skips them, as they can muffle your voice on top of Accord's. Turn it on if your microphone sounds worse without them, as some laptop microphones can."
+msgstr "Như chức năng giảm tiếng ồn của chính họ. Tắt, Accord sẽ bỏ qua chúng, vì chúng có thể làm mờ giọng nói của bạn trên top của chức năng giảm tiếng ồn của Accord. Bật nếu micro của bạn nghe tệ hơn khi không dùng chúng, vì một số micro của máy tính xách tay có thể."
 
 #: crates/yapfast-iced/src/place_menus.rs
 msgid "Suppress @everyone and @here"
@@ -8065,8 +8065,8 @@ msgid "The frost's light wash over the blur."
 msgstr "Ánh sáng của tuyết phủ lên lớp mờ."
 
 #: crates/yapfast-iced/src/settings/catalog.rs
-msgid "The instrument Yapfast's sounds play on."
-msgstr "Thiết bị mà âm thanh của Yapfast phát ra."
+msgid "The instrument Accord's sounds play on."
+msgstr "Thiết bị mà âm thanh của Accord phát ra."
 
 #: crates/yapfast-iced/src/settings/catalog.rs
 msgid "The keys you hold while you talk."
@@ -8189,8 +8189,8 @@ msgid "The theme's art, colours and layout stay."
 msgstr "Hình ảnh, màu sắc và bố cục của chủ đề được giữ nguyên."
 
 #: crates/yapfast-iced/src/settings/catalog.rs
-msgid "The theme's sounds for messages, mentions and calls, in place of Yapfast's."
-msgstr "Âm thanh của chủ đề cho tin nhắn, nhắc nhở và cuộc gọi, thay thế cho Yapfast."
+msgid "The theme's sounds for messages, mentions and calls, in place of Accord's."
+msgstr "Âm thanh của chủ đề cho tin nhắn, nhắc nhở và cuộc gọi, thay thế cho Accord."
 
 #: src/update/install.rs
 msgid "The update stopped partway."
@@ -8237,8 +8237,8 @@ msgid "Themes"
 msgstr "Chủ đề"
 
 #: crates/yapfast-iced/src/settings/theme_page.rs
-msgid "Themes restyle Yapfast: its colours, fonts, shapes, art and sounds. A theme is data, never code, and you see what one changes before it's installed."
-msgstr "Chủ đề: thay đổi màu sắc, font, hình dạng, hình ảnh và âm thanh của Yapfast. Một chủ đề là dữ liệu, không phải mã nguồn, bạn có thể xem thay đổi trước khi cài đặt."
+msgid "Themes restyle Accord: its colours, fonts, shapes, art and sounds. A theme is data, never code, and you see what one changes before it's installed."
+msgstr "Chủ đề: thay đổi màu sắc, font, hình dạng, hình ảnh và âm thanh của Accord. Một chủ đề là dữ liệu, không phải mã nguồn, bạn có thể xem thay đổi trước khi cài đặt."
 
 #: crates/yapfast-iced/src/settings/theme_page.rs
 msgid "THEMES THAT COULDN'T BE OPENED"
@@ -8281,8 +8281,8 @@ msgid "There's no Windows installer for this version yet."
 msgstr "Chưa có trình cài đặt Windows cho phiên bản này."
 
 #: crates/yapfast-iced/src/forward.rs
-msgid "There's nowhere to forward to yet. Yapfast forwards Matrix messages only into encrypted conversations."
-msgstr "Chưa có nơi để chuyển tiếp. Yapfast chỉ chuyển các tin nhắn Matrix vào các cuộc trò chuyện được mã hóa."
+msgid "There's nowhere to forward to yet. Accord forwards Matrix messages only into encrypted conversations."
+msgstr "Chưa có nơi để chuyển tiếp. Accord chỉ chuyển các tin nhắn Matrix vào các cuộc trò chuyện được mã hóa."
 
 #: crates/yapfast-iced/src/settings/pages/connected_apps.rs
 msgid "These are accounts from other platforms. Connecting them here can unlock new features on Discord, like the ability to share what you're currently listening to, get paid safely and securely, and more."
@@ -8309,8 +8309,8 @@ msgid "They play when pointed at, as in Discord. Off, they hold still."
 msgstr "Chúng sẽ phát khi bạn di chuột vào, giống như trên Discord. Tắt thì sẽ đứng yên."
 
 #: crates/yapfast-iced/src/settings/theme_page.rs
-msgid "They stay installed, but Yapfast won't use files it can't check."
-msgstr "Chúng vẫn được cài đặt, nhưng Yapfast sẽ không sử dụng các tệp mà nó không thể kiểm tra."
+msgid "They stay installed, but Accord won't use files it can't check."
+msgstr "Chúng vẫn được cài đặt, nhưng Accord sẽ không sử dụng các tệp mà nó không thể kiểm tra."
 
 #: crates/yapfast-iced/src/server_dialogs.rs
 msgid "They'll land in {}."
@@ -8329,8 +8329,8 @@ msgid "This channel doesn't have any pinned messages yet."
 msgstr "Kênh này chưa có tin nhắn được cố định."
 
 #: crates/yapfast-iced/src/call/stage/mod.rs
-msgid "This channel is unencrypted. Yapfast only joins encrypted voice channels."
-msgstr "Kênh này không được mã hóa. Yapfast chỉ tham gia các kênh nói được mã hóa."
+msgid "This channel is unencrypted. Accord only joins encrypted voice channels."
+msgstr "Kênh này không được mã hóa. Accord chỉ tham gia các kênh nói được mã hóa."
 
 #: crates/yapfast-iced/src/header_popovers.rs
 msgid "This conversation doesn't have any pinned messages yet."
@@ -8345,8 +8345,8 @@ msgid "This device"
 msgstr "Thiết bị này"
 
 #: crates/yapfast-iced/src/bot_modal.rs
-msgid "This form has a part Yapfast can't fill yet. Use it in Discord."
-msgstr "Form này có phần Yapfast chưa thể điền. Sử dụng trong Discord."
+msgid "This form has a part Accord can't fill yet. Use it in Discord."
+msgstr "Form này có phần Accord chưa thể điền. Sử dụng trong Discord."
 
 #: crates/yapfast-iced/src/header_popovers.rs
 msgid "This group has no room for more."
@@ -9097,8 +9097,8 @@ msgid "Use your existing Matrix account."
 msgstr "Sử dụng tài khoản Matrix hiện có của bạn."
 
 #: crates/yapfast-iced/src/signin.rs
-msgid "Use your Matrix recovery key, or verify Yapfast in another client and check again."
-msgstr "Sử dụng khóa phục hồi Matrix của bạn, hoặc xác thực Yapfast trên một ứng dụng khác và kiểm tra lại."
+msgid "Use your Matrix recovery key, or verify Accord in another client and check again."
+msgstr "Sử dụng khóa phục hồi Matrix của bạn, hoặc xác thực Accord trên một ứng dụng khác và kiểm tra lại."
 
 #: crates/yapfast-iced/src/mfa.rs
 msgid "Use your password"
@@ -9469,8 +9469,8 @@ msgid "Which helps when you write apps that use the Discord API."
 msgstr "Giúp khi bạn phát triển các ứng dụng sử dụng API của Discord."
 
 #: crates/yapfast-iced/src/settings/pages/accessibility.rs
-msgid "While Yapfast is focused"
-msgstr "Khi Yapfast đang được tập trung"
+msgid "While Accord is focused"
+msgstr "Khi Accord đang được tập trung"
 
 #: crates/yapfast-iced/src/settings/catalog.rs
 msgid "Whispers and shouts still come through as they are."
@@ -9493,8 +9493,8 @@ msgid "With a message's menu open, 1 to 4 add the four reactions at its top."
 msgstr "Khi mở menu của một tin nhắn, 1 đến 4 sẽ thêm bốn phản ứng ở phía trên."
 
 #: crates/yapfast-iced/src/settings/catalog.rs
-msgid "With a notification, until you come back to Yapfast."
-msgstr "Khi có thông báo, cho đến khi bạn quay lại Yapfast."
+msgid "With a notification, until you come back to Accord."
+msgstr "Khi có thông báo, cho đến khi bạn quay lại Accord."
 
 #: crates/yapfast-iced/src/active_now.rs
 msgid "with {}"
@@ -9513,112 +9513,112 @@ msgid "Write your answer..."
 msgstr "Viết câu trả lời của bạn..."
 
 #: crates/yapfast-iced/src/bot_modal.rs
-msgid "Yapfast can't fill this part yet."
-msgstr "Yapfast chưa thể điền phần này."
+msgid "Accord can't fill this part yet."
+msgstr "Accord chưa thể điền phần này."
 
 #: crates/yapfast-iced/src/settings/voice.rs
-msgid "Yapfast can't play your voice back."
-msgstr "Yapfast không thể phát lại giọng nói của bạn."
+msgid "Accord can't play your voice back."
+msgstr "Accord không thể phát lại giọng nói của bạn."
 
 #: crates/yapfast-iced/src/settings/voice.rs
-msgid "Yapfast can't read this microphone."
-msgstr "Yapfast không thể đọc micro của bạn."
+msgid "Accord can't read this microphone."
+msgstr "Accord không thể đọc micro của bạn."
 
 #: crates/yapfast-iced/src/call/popups/device.rs crates/yapfast-iced/src/settings/voice.rs
-msgid "Yapfast can't read this microphone. Check that it's connected, or choose another."
-msgstr "Yapfast không thể đọc micro này. Kiểm tra việc kết nối hoặc chọn thiết bị khác."
+msgid "Accord can't read this microphone. Check that it's connected, or choose another."
+msgstr "Accord không thể đọc micro này. Kiểm tra việc kết nối hoặc chọn thiết bị khác."
 
 #: crates/yapfast-iced/src/components.rs
-msgid "Yapfast can't show this part of the message yet."
-msgstr "Yapfast chưa thể hiển thị phần này của tin nhắn."
+msgid "Accord can't show this part of the message yet."
+msgstr "Accord chưa thể hiển thị phần này của tin nhắn."
 
 #: src/keybinds.rs
-msgid "Yapfast can't watch keys in other apps on this system yet"
-msgstr "Yapfast hiện chưa thể theo dõi các phím trong các ứng dụng khác trên hệ thống này"
+msgid "Accord can't watch keys in other apps on this system yet"
+msgstr "Accord hiện chưa thể theo dõi các phím trong các ứng dụng khác trên hệ thống này"
 
 #: src/update/install.rs
-msgid "Yapfast can't write to its own folder."
-msgstr "Yapfast không thể ghi vào thư mục của chính nó."
+msgid "Accord can't write to its own folder."
+msgstr "Accord không thể ghi vào thư mục của chính nó."
 
 #: src/update/install.rs
-msgid "Yapfast can't write to the AppImage's folder."
-msgstr "Yapfast không thể ghi vào thư mục của AppImage."
+msgid "Accord can't write to the AppImage's folder."
+msgstr "Accord không thể ghi vào thư mục của AppImage."
 
 #: src/keybinds.rs
-msgid "Yapfast couldn't watch keys in other apps"
-msgstr "Yapfast không thể theo dõi các phím trong các ứng dụng khác"
+msgid "Accord couldn't watch keys in other apps"
+msgstr "Accord không thể theo dõi các phím trong các ứng dụng khác"
 
 #: crates/yapfast-iced/src/settings/pages/window.rs
-msgid "Yapfast doesn't open when your computer starts."
-msgstr "Yapfast không khởi động khi máy tính bạn khởi động."
+msgid "Accord doesn't open when your computer starts."
+msgstr "Accord không khởi động khi máy tính bạn khởi động."
 
 #: crates/yapfast-iced/src/signin.rs
-msgid "Yapfast forgot this login locally without asking Discord to sign out the original app."
-msgstr "Yapfast đã xóa thông tin đăng nhập này trên thiết bị mà không yêu cầu Discord đăng xuất bạn khỏi ứng dụng ban đầu."
+msgid "Accord forgot this login locally without asking Discord to sign out the original app."
+msgstr "Accord đã xóa thông tin đăng nhập này trên thiết bị mà không yêu cầu Discord đăng xuất bạn khỏi ứng dụng ban đầu."
 
 #: src/update/install.rs
-msgid "Yapfast has no folder."
-msgstr "Yapfast không có thư mục nào."
+msgid "Accord has no folder."
+msgstr "Accord không có thư mục nào."
 
 #: crates/yapfast-iced/src/info_cards.rs
-msgid "Yapfast hasn't seen anyone with this role yet."
-msgstr "Yapfast chưa thấy ai có vai trò này"
+msgid "Accord hasn't seen anyone with this role yet."
+msgstr "Accord chưa thấy ai có vai trò này"
 
 #: crates/yapfast-iced/src/settings/pages/account.rs
-msgid "Yapfast is offline"
-msgstr "Yapfast đang không online"
+msgid "Accord is offline"
+msgstr "Accord đang không online"
 
 #: crates/yapfast-iced/src/settings/voice.rs
-msgid "Yapfast isn't detecting any input from your mic."
-msgstr "Yapfast không phát hiện được đầu vào từ micro của bạn."
+msgid "Accord isn't detecting any input from your mic."
+msgstr "Accord không phát hiện được đầu vào từ micro của bạn."
 
 #: crates/yapfast-iced/src/signin.rs
-msgid "Yapfast keeps your login in the system keyring, and none is running. It can keep it in a file that only your user can read instead."
-msgstr "Yapfast lưu đăng nhập vào kho chìa khóa hệ thống, và không có phiên nào đang chạy. Nó có thể lưu trữ trong một tệp chỉ người dùng của bạn mới có thể đọc."
+msgid "Accord keeps your login in the system keyring, and none is running. It can keep it in a file that only your user can read instead."
+msgstr "Accord lưu đăng nhập vào kho chìa khóa hệ thống, và không có phiên nào đang chạy. Nó có thể lưu trữ trong một tệp chỉ người dùng của bạn mới có thể đọc."
 
 #: crates/yapfast-iced/src/settings/catalog.rs
-msgid "Yapfast looks for games among the programs running, and on Linux takes the Rich Presence games send."
-msgstr "Yapfast tìm các trò chơi đang chạy trên hệ thống, và trên Linux sẽ lấy các trò chơi Rich Presence để gửi."
+msgid "Accord looks for games among the programs running, and on Linux takes the Rich Presence games send."
+msgstr "Accord tìm các trò chơi đang chạy trên hệ thống, và trên Linux sẽ lấy các trò chơi Rich Presence để gửi."
 
 #: src/keybinds.rs
-msgid "Yapfast lost the X server's keys"
-msgstr "Yapfast đã mất các khóa của X server"
+msgid "Accord lost the X server's keys"
+msgstr "Accord đã mất các khóa của X server"
 
 #: crates/yapfast-iced/src/settings/voice.rs
-msgid "Yapfast sends your microphone only while you hold a key."
-msgstr "Yapfast chỉ gửi micro của bạn khi bạn nhấn phím."
+msgid "Accord sends your microphone only while you hold a key."
+msgstr "Accord chỉ gửi micro của bạn khi bạn nhấn phím."
 
 #: crates/yapfast-iced/src/settings/voice.rs
-msgid "Yapfast sends your voice when it hears you speak."
-msgstr "Yapfast gửi giọng nói của bạn khi nghe bạn nói."
+msgid "Accord sends your voice when it hears you speak."
+msgstr "Accord gửi giọng nói của bạn khi nghe bạn nói."
 
 #: crates/yapfast-iced/src/settings/catalog.rs
-msgid "Yapfast sends your voice when it's louder than the handle."
-msgstr "Yapfast gửi giọng nói của bạn khi nó lớn hơn mức độ âm lượng của tay cầm."
+msgid "Accord sends your voice when it's louder than the handle."
+msgstr "Accord gửi giọng nói của bạn khi nó lớn hơn mức độ âm lượng của tay cầm."
 
 #: crates/yapfast-iced/src/settings/pages/advanced.rs
-msgid "Yapfast switches to the GPU when it restarts. Restarting leaves any call."
-msgstr "Yapfast chuyển sang GPU khi khởi động lại. Khởi động lại sẽ hủy bỏ mọi cuộc gọi."
+msgid "Accord switches to the GPU when it restarts. Restarting leaves any call."
+msgstr "Accord chuyển sang GPU khi khởi động lại. Khởi động lại sẽ hủy bỏ mọi cuộc gọi."
 
 #: crates/yapfast-iced/src/settings/pages/advanced.rs
-msgid "Yapfast switches to the processor when it restarts. Restarting leaves any call."
-msgstr "Yapfast chuyển sang bộ xử lý khi khởi động lại. Khởi động lại sẽ hủy bỏ mọi cuộc gọi."
+msgid "Accord switches to the processor when it restarts. Restarting leaves any call."
+msgstr "Accord chuyển sang bộ xử lý khi khởi động lại. Khởi động lại sẽ hủy bỏ mọi cuộc gọi."
 
 #: crates/yapfast-iced/src/settings/appearance.rs
-msgid "Yapfast theme"
-msgstr "Chủ đề Yapfast"
+msgid "Accord theme"
+msgstr "Chủ đề Accord"
 
 #: crates/yapfast-iced/src/updates.rs
-msgid "Yapfast {} is available"
-msgstr "Yapfast {} sẵn sàng"
+msgid "Accord {} is available"
+msgstr "Accord {} sẵn sàng"
 
 #: crates/yapfast-iced/src/settings/updates.rs
-msgid "Yapfast {} is available."
-msgstr "Yapfast {} đã sẵn sàng."
+msgid "Accord {} is available."
+msgstr "Accord {} đã sẵn sàng."
 
 #: crates/yapfast-iced/src/settings/catalog.rs
-msgid "Yapfast's voice processing hears one channel, so stereo goes out raw. Others hear stereo in Discord's desktop app and Yapfast. The browser and phones may play it as mono."
-msgstr "Yapfast xử lý âm thanh chỉ một kênh, nên âm thanh stereo sẽ được phát nguyên bản. Các thiết bị khác sẽ nghe stereo qua ứng dụng desktop của Discord và Yapfast. Trình duyệt và điện thoại có thể phát âm thanh mono."
+msgid "Accord's voice processing hears one channel, so stereo goes out raw. Others hear stereo in Discord's desktop app and Accord. The browser and phones may play it as mono."
+msgstr "Accord xử lý âm thanh chỉ một kênh, nên âm thanh stereo sẽ được phát nguyên bản. Các thiết bị khác sẽ nghe stereo qua ứng dụng desktop của Discord và Accord. Trình duyệt và điện thoại có thể phát âm thanh mono."
 
 #: crates/yapfast-iced/src/settings/pages/language_time.rs
 msgid "Year-Month-Day"
@@ -9714,8 +9714,8 @@ msgid "You haven't blocked anyone."
 msgstr "Bạn chưa chặn ai."
 
 #: crates/yapfast-iced/src/settings/updates.rs
-msgid "You installed Yapfast with {}, so update it there."
-msgstr "Bạn đã cài đặt Yapfast bằng {}, hãy cập nhật tại đó."
+msgid "You installed Accord with {}, so update it there."
+msgstr "Bạn đã cài đặt Accord bằng {}, hãy cập nhật tại đó."
 
 #: crates/yapfast-iced/src/settings/pages/sounds.rs
 msgid "You leave the call"
@@ -9830,12 +9830,12 @@ msgid "YOU'VE BEEN INVITED, BUT"
 msgstr "Bạn đã được mời, nhưng"
 
 #: src/keybinds.rs
-msgid "Your desktop doesn't offer Yapfast global shortcuts"
-msgstr "Máy tính của bạn không hỗ trợ các phím tắt toàn cục cho Yapfast"
+msgid "Your desktop doesn't offer Accord global shortcuts"
+msgstr "Máy tính của bạn không hỗ trợ các phím tắt toàn cục cho Accord"
 
 #: crates/yapfast-iced/src/settings/catalog.rs
-msgid "Your desktop draws the window's title bar and buttons. Off, Yapfast draws its own."
-msgstr "Giao diện bàn phím của bạn sẽ hiển thị thanh tiêu đề và nút. Tắt, Yapfast sẽ tự vẽ riêng."
+msgid "Your desktop draws the window's title bar and buttons. Off, Accord draws its own."
+msgstr "Giao diện bàn phím của bạn sẽ hiển thị thanh tiêu đề và nút. Tắt, Accord sẽ tự vẽ riêng."
 
 #: crates/yapfast-iced/src/settings/catalog.rs
 msgid "Your Discord account keeps this setting, so it's the same in Discord's apps."
@@ -10217,8 +10217,8 @@ msgid "{} left"
 msgstr "{} đã rời"
 
 #: src/desktop.rs
-msgid "{} MB. Yapfast restarts when it's done."
-msgstr "{} MB. Yapfast sẽ khởi động lại khi hoàn tất."
+msgid "{} MB. Accord restarts when it's done."
+msgstr "{} MB. Accord sẽ khởi động lại khi hoàn tất."
 
 #: crates/yapfast-iced/src/message/mod.rs
 msgid "{} Member"

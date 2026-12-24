@@ -87,8 +87,8 @@ impl Session {
             call::method::VOICE_STATE => Some(Capability::VoiceRead),
             // A plugin's slots, notices, toasts and dialogs need no
             // capability: each is the plugin's own surface and is drawn under
-            // its name, so nothing it shows can pass for Yapfast's. `ui.modify`
-            // is for changing Yapfast's own interface, which says so at
+            // its name, so nothing it shows can pass for Accord's. `ui.modify`
+            // is for changing Accord's own interface, which says so at
             // install in the danger tone; asking it for a panel made every
             // plugin that draws one look as though it rewrote the window.
             call::method::WINDOW_SET_TITLE => Some(Capability::WindowTitle),
@@ -572,7 +572,7 @@ impl Session {
                 {
                     return HostReturn::Denied {
                         reason: format!(
-                            "`{}` draws in place of Yapfast's own, which needs `ui.modify` and \
+                            "`{}` draws in place of Accord's own, which needs `ui.modify` and \
                              the part in the manifest's `ui.parts.replace`",
                             request.slot
                         ),
@@ -599,7 +599,7 @@ impl Session {
                         Ok(request) => request,
                         Err(error) => return wrong_payload(method, error),
                     };
-                    // Sorting the DM list or renaming a row changes Yapfast's
+                    // Sorting the DM list or renaming a row changes Accord's
                     // own list, which the review names as an interface change.
                     if (request.order.is_some()
                         || request.name.is_some()
@@ -608,7 +608,7 @@ impl Session {
                         && crate::permissions::check(permissions, Capability::UiModify).is_err()
                     {
                         return HostReturn::Denied {
-                            reason: "an order, a name, a colour or a section changes Yapfast's \
+                            reason: "an order, a name, a colour or a section changes Accord's \
                                      own list, which needs `ui.modify`"
                                 .to_owned(),
                         };
@@ -650,7 +650,7 @@ impl Session {
                     Ok(request) => request,
                     Err(error) => return wrong_payload(method, error),
                 };
-                // A person named is shown as Yapfast knows them: what a
+                // A person named is shown as Accord knows them: what a
                 // plugin is told of them is unchanged.
                 let person = request
                     .person

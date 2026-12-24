@@ -112,7 +112,7 @@ const FORWARD: u64 = 1;
 /// The most messages one history request returns.
 pub const PAGE: usize = 50;
 /// The most mentions one request to the Mentions inbox returns: Discord's
-/// whole page, up to which Yapfast keeps them.
+/// whole page, up to which Accord keeps them.
 pub const MENTIONS_PAGE: usize = 100;
 
 /// How many archived threads a page of a channel's list of threads holds,
@@ -291,7 +291,7 @@ impl std::error::Error for Stalled {}
 /// How long a download may wait for Discord's next bytes. A connection lost
 /// to a network change or sleep sends nothing more, and without a limit its
 /// downloads would hold their turns, and every download after them would
-/// wait, until Yapfast closed.
+/// wait, until Accord closed.
 const STALL: std::time::Duration = std::time::Duration::from_secs(20);
 
 /// Discord's own code and words for a refusal, in its error's chain: `{:#}`
@@ -318,8 +318,8 @@ pub fn code(error: &anyhow::Error) -> Option<u64> {
 }
 
 /// Whether a failed [`Api::download`] may work if tried later: Discord was
-/// out of reach, failed or asked Yapfast to slow down, rather than refusing the
-/// file or Yapfast refusing what came.
+/// out of reach, failed or asked Accord to slow down, rather than refusing the
+/// file or Accord refusing what came.
 pub fn may_work_later(error: &anyhow::Error) -> bool {
     match error.downcast_ref::<Refused>() {
         Some(Refused(status)) => {
@@ -375,7 +375,7 @@ pub struct Api {
     on_captcha: Option<CaptchaCallback>,
 }
 
-/// The most files Yapfast downloads from Discord at once. They share one HTTP/2
+/// The most files Accord downloads from Discord at once. They share one HTTP/2
 /// connection, as a browser's requests to one host do.
 const DOWNLOADS: usize = 8;
 
@@ -425,7 +425,7 @@ impl Api {
     }
 
     /// The same API, its requests made for `asker`: the login, the limits and
-    /// the downloads are the one Yapfast has, so what a plugin asks counts
+    /// the downloads are the one Accord has, so what a plugin asks counts
     /// against the same buckets, and each request tells the asker how it met
     /// them.
     pub fn asking_for(&self, asker: limits::Asker) -> Self {
@@ -457,7 +457,7 @@ impl Api {
     /// Reads the web client's current build number from its page, as a
     /// browser loads that page before the client connects, and keeps it on
     /// disk for the next start. Once a run is enough; until then, and if the
-    /// page can't be read, Yapfast sends the last one it knew.
+    /// page can't be read, Accord sends the last one it knew.
     pub async fn learn_build_number(&self) {
         /// The page sets it near the top; the whole page is about 75 KiB.
         const READ: usize = 256 << 10;
@@ -1006,7 +1006,7 @@ impl Api {
     ) -> Result<Upload> {
         let file = tokio::fs::File::open(path)
             .await
-            .with_context(|| format!("Yapfast could not open {filename}."))?;
+            .with_context(|| format!("Accord could not open {filename}."))?;
         let size = file.metadata().await?.len();
         if expected.is_some_and(|expected| size != expected) {
             bail!("{filename} changed size. Attach it again to send it.");
@@ -2470,7 +2470,7 @@ impl Api {
 
     /// A gift code, with the subscription plan it grants, as Discord's
     /// client asks for a gift link in a message: without the SKU's
-    /// application, which Yapfast doesn't show.
+    /// application, which Accord doesn't show.
     pub async fn gift_code(&self, code: &str) -> Result<Value> {
         let path = format!(
             "/entitlements/gift-codes/{}?with_application=false&with_subscription_plan=true",
@@ -2971,7 +2971,7 @@ impl Api {
             }
             if let Some(wait) = self.refusals.wait() {
                 bail!(
-                    "Discord refused too many of Yapfast's requests lately, so Yapfast stopped asking. Try again in {} min.",
+                    "Discord refused too many of Accord's requests lately, so Accord stopped asking. Try again in {} min.",
                     wait.as_secs().div_ceil(60)
                 );
             }
@@ -2984,7 +2984,7 @@ impl Api {
                     ..limits::RateNote::default()
                 });
                 bail!(
-                    "Discord asks Yapfast to slow down. Try again in {} s.",
+                    "Discord asks Accord to slow down. Try again in {} s.",
                     wait.as_secs()
                 );
             }
@@ -3020,7 +3020,7 @@ impl Api {
                     let body = body(response).await;
                     // MFA and permissions can refuse one operation without invalidating the login.
                     if body["code"] == 0 && self.reject(&sent) {
-                        tracing::warn!("Discord refused the login; Yapfast stops asking");
+                        tracing::warn!("Discord refused the login; Accord stops asking");
                     }
                     return Err(refusal(status, &body));
                 }
@@ -3204,7 +3204,7 @@ fn refusal(status: StatusCode, body: &Value) -> anyhow::Error {
         (_, Some(UNKNOWN_EVENT)) => anyhow!("This event doesn't exist."),
         (_, Some(mfa::INVALID_MFA)) => anyhow!("That didn't work. Check it and try again."),
         (_, Some(mfa::MFA_REQUIRED)) => {
-            anyhow!("Discord asks for two-factor authentication, which Yapfast can't do here.")
+            anyhow!("Discord asks for two-factor authentication, which Accord can't do here.")
         }
         (_, Some(MISSING_PERMISSIONS)) => {
             anyhow!("You don't have permission to do that in this server.")
@@ -3228,7 +3228,7 @@ fn refusal(status: StatusCode, body: &Value) -> anyhow::Error {
             }
             StatusCode::TOO_MANY_REQUESTS => {
                 let wait = body["retry_after"].as_f64().unwrap_or(1.0).ceil();
-                anyhow!("Discord asks Yapfast to slow down. Try again in {wait} s.")
+                anyhow!("Discord asks Accord to slow down. Try again in {wait} s.")
             }
             StatusCode::BAD_REQUEST if body["captcha_key"].is_array() => {
                 let message = "Discord asked for a captcha. Do this in the Discord app for now.";
@@ -3284,7 +3284,7 @@ fn form_errors(body: &Value) -> Option<String> {
     (!found.is_empty()).then(|| found.join(" "))
 }
 
-/// Discord's error codes that Yapfast words itself.
+/// Discord's error codes that Accord words itself.
 const REQUESTS_CLOSED: u64 = 80000;
 const UNKNOWN_USERNAME: u64 = 80004;
 const ALREADY_FRIENDS: u64 = 80007;

@@ -41,7 +41,7 @@ pub struct Participant {
     pub person: String,
     pub local: bool,
     pub muted: bool,
-    /// Not hearing the call. MatrixRTC doesn't share this, so in Yapfast calls
+    /// Not hearing the call. MatrixRTC doesn't share this, so in Accord calls
     /// only this account's own shows.
     pub deafened: bool,
     /// Muted or deafened by a Discord server, which shows in red; `muted`
@@ -56,7 +56,7 @@ pub struct Participant {
     /// example when their client crashed. Their membership stays listed until
     /// it expires. A participant who never unmuted shows no media connection.
     pub connected: bool,
-    /// Why audio may not flow with this participant, if Yapfast can tell.
+    /// Why audio may not flow with this participant, if Accord can tell.
     pub problem: Option<String>,
     /// Sharing their screen.
     pub streaming: bool,
@@ -334,7 +334,7 @@ pub struct State {
     pub quality: StreamQuality,
     pub stream_audio: StreamAudio,
     /// The application chosen for the stream's sound, by its program's
-    /// name, which outlives its windows and Yapfast: `stream_audio` is one
+    /// name, which outlives its windows and Accord: `stream_audio` is one
     /// of its windows once the share menu finds one, and everything until
     /// then.
     pub stream_app: Option<String>,
@@ -514,7 +514,7 @@ pub enum Command {
     /// Stop watching the stream of the participant with this id.
     StopWatching(String),
     /// Remove memberships this device left in voice channels, for example
-    /// after Yapfast was killed. Ignored during a call.
+    /// after Accord was killed. Ignored during a call.
     LeaveStale,
 }
 
@@ -524,7 +524,7 @@ pub(crate) struct Calls {
     #[cfg(feature = "matrix")]
     pub session: SessionLease,
     /// The linked Discord account, which linking or unlinking changes while
-    /// Yapfast runs.
+    /// Accord runs.
     #[cfg(feature = "discord")]
     pub discord: watch::Receiver<Option<Discord>>,
 }
@@ -549,6 +549,21 @@ impl Controller {
             discord: watch::channel(None).1,
         };
         Self::start_remembering(calls, None)
+    }
+
+    /// Calls on `discord` alone, for the terminal client, which has no backend.
+    #[cfg(feature = "discord")]
+    pub fn on_discord(discord: Discord, devices: PathBuf) -> Result<Self> {
+        #[cfg(feature = "matrix")]
+        {
+            let _ = (discord, devices);
+            anyhow::bail!("Calls in the terminal need a build without Matrix.")
+        }
+        #[cfg(not(feature = "matrix"))]
+        {
+            let discord = watch::channel(Some(discord)).1;
+            Self::start_remembering(Calls { discord }, Some(devices))
+        }
     }
 
     /// Starts with the devices chosen earlier on this machine, and saves each
@@ -582,9 +597,8 @@ impl Controller {
                     ),
                     Err(_) => {
                         states.send_modify(|state| {
-                            state.error = Some(
-                                "Could not start voice. Restart Yapfast and try again.".into(),
-                            );
+                            state.error =
+                                Some("Could not start voice. Restart Accord and try again.".into());
                         });
                     }
                 }
@@ -702,7 +716,7 @@ async fn worker(
 }
 
 /// glibc keeps the heap a call freed for reuse, 17-20 MiB in a fake Discord
-/// call with the microphone on, so Yapfast would stay at its size in the call.
+/// call with the microphone on, so Accord would stay at its size in the call.
 /// Return it once the call has finished freeing it: its audio threads and
 /// connections close on their own after it ends, and a Discord call had freed
 /// everything 2 s after leaving. Turning a camera off frees its picture
@@ -749,12 +763,10 @@ async fn join(
     return crate::matrix_voice::call(&calls.session, id, state, commands, snapshots, remembered)
         .await;
     #[cfg(not(feature = "matrix"))]
-    Err(anyhow::anyhow!(
-        "This build of Yapfast has no Matrix voice."
-    ))
+    Err(anyhow::anyhow!("This build of Accord has no Matrix voice."))
 }
 
-/// The file in Yapfast's data folder that remembers the chosen devices.
+/// The file in Accord's data folder that remembers the chosen devices.
 pub const DEVICES: &str = "devices.json";
 
 /// The devices, stream quality and stream audio chosen on this machine,
@@ -898,7 +910,7 @@ pub(crate) fn device_id(guid: &str, name: &str) -> String {
 /// Marks a device id made from the device's name.
 pub const NAMED: &str = "name:";
 
-/// What the voice panel says for `error`. Yapfast's own messages are
+/// What the voice panel says for `error`. Accord's own messages are
 /// sentences and show as they are; a library's or the system's words, such
 /// as PipeWire's "error input enum formats: No such file or directory" or
 /// "No such file or directory (os error 2)", go to the log, and the panel
@@ -919,7 +931,7 @@ pub fn said(error: &str, failed: &str, missing: &str) -> String {
     if gone { missing } else { failed }.to_owned()
 }
 
-/// Whether `text` is one of Yapfast's messages: a capitalised sentence with
+/// Whether `text` is one of Accord's messages: a capitalised sentence with
 /// its stop, and no error code. A library's words start lowercase, as in
 /// `context: cause` chains, or lack the stop.
 fn is_sentence(text: &str) -> bool {
@@ -941,7 +953,7 @@ mod tests {
                 "No camera found. Connect one and try again.",
             )
         };
-        // Yapfast's own sentences stay as they are.
+        // Accord's own sentences stay as they are.
         assert_eq!(
             camera("Could not start your camera. It may be in use by another app."),
             "Could not start your camera. It may be in use by another app."

@@ -116,7 +116,7 @@ pub enum MoreCall {
     VoiceDecline(call::VoiceDecline),
     /// `voice.ignore_call`: a room whose calls stay quiet here, or not.
     VoiceIgnoreCall(call::VoiceIgnoreCall),
-    /// `ui.open_page`: one of Yapfast's pages, checked to be one.
+    /// `ui.open_page`: one of Accord's pages, checked to be one.
     UiOpenPage(call::UiOpenPage),
     /// `privacy.request`: the plugin's say in streamer mode, its reason cut
     /// to [`call::PrivacyRequest::REASON`] characters.
@@ -412,7 +412,7 @@ pub(super) fn parse(request: &HostCall) -> Result<MoreCall, HostReturn> {
             let asked = parsed::<call::PersonVolume>(request)?;
             if asked.percent > 400 {
                 return Err(HostReturn::Error {
-                    message: "a person's volume is 0 to 400 percent, as Yapfast's slider goes"
+                    message: "a person's volume is 0 to 400 percent, as Accord's slider goes"
                         .to_owned(),
                 });
             }
@@ -612,7 +612,7 @@ pub(super) fn parse(request: &HostCall) -> Result<MoreCall, HostReturn> {
             if !asked.known() {
                 return Err(HostReturn::Error {
                     message: format!(
-                        "`{}` isn't a page Yapfast has: one of {}, or settings/<section>",
+                        "`{}` isn't a page Accord has: one of {}, or settings/<section>",
                         asked.page,
                         call::UiOpenPage::PAGES.join(", ")
                     ),
@@ -650,7 +650,7 @@ pub(super) fn parse(request: &HostCall) -> Result<MoreCall, HostReturn> {
             if asked.colors.len() > crate::ui::COLOURS.len() {
                 return Err(HostReturn::Error {
                     message: format!(
-                        "Yapfast has {} colours; a plugin sets at most those",
+                        "Accord has {} colours; a plugin sets at most those",
                         crate::ui::COLOURS.len()
                     ),
                 });
@@ -732,7 +732,7 @@ pub(super) fn parse(request: &HostCall) -> Result<MoreCall, HostReturn> {
             let Some(event) = yapfast_plugin_api::account::builtin_sound(&asked.sound) else {
                 return Err(HostReturn::Error {
                     message: format!(
-                        "`{}` isn't one of the sounds Yapfast plays: {}, or Discord's {}",
+                        "`{}` isn't one of the sounds Accord plays: {}, or Discord's {}",
                         asked.sound,
                         yapfast_plugin_api::account::SOUND_EVENTS.join(", "),
                         yapfast_plugin_api::account::DISCORD_SOUNDS
@@ -1029,7 +1029,7 @@ pub enum ToastShown {
 /// What becomes of a held notification.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub enum Shown {
-    /// As Yapfast would show it, or not in Do Not Disturb.
+    /// As Accord would show it, or not in Do Not Disturb.
     AsIs,
     /// As a plugin rewrote it, shown when its `show` says.
     Changed(Box<yapfast_plugin_api::hook::NotificationPending>),

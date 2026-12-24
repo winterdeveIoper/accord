@@ -1,4 +1,4 @@
-// Yapfast's icon, which Explorer shows for yapfast.exe and its shortcuts, and the
+// Accord's icon, which Explorer shows for accord.exe and its shortcuts, and the
 // window loads by its number (src/icon.rs). scripts/make-windows-icon draws it.
 1 ICON "../../assets/icons/app/yapfast.ico"
 
@@ -14,11 +14,11 @@ BEGIN
     BEGIN
         BLOCK "040904B0"
         BEGIN
-            VALUE "FileDescription", "Yapfast\0"
+            VALUE "FileDescription", "Accord\0"
             VALUE "FileVersion", "@VERSION_STRING@\0"
-            VALUE "ProductName", "Yapfast\0"
+            VALUE "ProductName", "Accord\0"
             VALUE "ProductVersion", "@VERSION_STRING@\0"
-            VALUE "OriginalFilename", "yapfast.exe\0"
+            VALUE "OriginalFilename", "accord.exe\0"
         END
     END
     BLOCK "VarFileInfo"

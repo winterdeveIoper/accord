@@ -148,7 +148,7 @@ pub fn view<'a>(mfa: &'a Mfa, cx: Ctx<'a>) -> Option<Element<'a, Message>> {
         ),
         Some(MfaMethod::Passkey) | None => (
             tr(
-                "Discord asks for a passkey or security key, which Yapfast can't use. Confirm \
+                "Discord asks for a passkey or security key, which Accord can't use. Confirm \
              in Discord's app, then try again.",
             )
             .to_owned(),

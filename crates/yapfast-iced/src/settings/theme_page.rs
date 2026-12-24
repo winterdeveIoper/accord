@@ -72,7 +72,7 @@ impl<'a> Page<'a> {
             form::note(
                 theme,
                 tr(
-                    "Themes restyle Yapfast: its colours, fonts, shapes, art and sounds. A theme is data, never code, and you see what one changes before it's installed.",
+                    "Themes restyle Accord: its colours, fonts, shapes, art and sounds. A theme is data, never code, and you see what one changes before it's installed.",
                 ),
             ),
             self.theme_tabs(),
@@ -296,7 +296,7 @@ impl<'a> Page<'a> {
         }
     }
 
-    /// "by Yapfast · v3.5.0".
+    /// "by Accord · v3.5.0".
     fn byline(installed: &Installed) -> String {
         let authors = installed.authors.join(", ");
         match (authors.is_empty(), installed.version.is_empty()) {
@@ -657,7 +657,7 @@ impl<'a> Page<'a> {
             form::heading(theme, tr("THEMES THAT COULDN'T BE OPENED")),
             form::note(
                 theme,
-                tr("They stay installed, but Yapfast won't use files it can't check."),
+                tr("They stay installed, but Accord won't use files it can't check."),
             ),
             rows.into(),
         ])
@@ -715,7 +715,7 @@ impl<'a> Page<'a> {
             Icon::Palette,
             theme.accent_text(),
             tr("Make a theme of your own"),
-            Some(tr("Pick a colour or a picture and Yapfast works out the rest, keeping text readable. Then shape it: message style, corners, fonts, glass. It's saved with your themes, and Export makes it a package you can share.").into()),
+            Some(tr("Pick a colour or a picture and Accord works out the rest, keeping text readable. Then shape it: message style, corners, fonts, glass. It's saved with your themes, and Export makes it a package you can share.").into()),
             vec![self.ring(
                 Spot::NewTheme,
                 action(
@@ -913,7 +913,7 @@ impl<'a> Page<'a> {
         let said = match performance {
             0 => tr("Everything an installed theme has: every animation, at the rate it asks for."),
             1 => tr(
-                "Heavy animations stay still, the rest run at up to 30 frames a second and pause while Yapfast isn't focused.",
+                "Heavy animations stay still, the rest run at up to 30 frames a second and pause while Accord isn't focused.",
             ),
             _ => {
                 tr("Colours, fonts, shapes and spacing only: no theme animation, effect or motion.")

@@ -122,7 +122,7 @@ impl Channel {
     /// back through a pipe and a worker, but an account that heard of the call
     /// only after its answer had been filed would count a wait with no end, and
     /// the instance would never look idle again. A `send` that fails means the
-    /// pipe to Yapfast is gone, and the hold dies with the helper.
+    /// pipe to Accord is gone, and the hold dies with the helper.
     fn request(&self, call: HostCall) -> Result<HostReturn, Error> {
         let id = self.next_call();
         self.registered(&call);

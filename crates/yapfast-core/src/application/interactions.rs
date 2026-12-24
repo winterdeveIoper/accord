@@ -141,7 +141,7 @@ impl SelectMenu {
 /// A field of a bot's form: a text input ([`TEXT_INPUT`]), a select menu
 /// (3, 5-8), text to read ([`TEXT_DISPLAY`], Markdown in `value`), files
 /// ([`FILE_UPLOAD`]), options to pick one of ([`RADIO_GROUP`]) or some of
-/// ([`CHECKBOX_GROUP`]), a [`CHECKBOX`], or a part Yapfast can't fill
+/// ([`CHECKBOX_GROUP`]), a [`CHECKBOX`], or a part Accord can't fill
 /// ([`UNSUPPORTED`]), which shows as such and keeps the form from being sent.
 #[derive(Clone, Debug, Default, PartialEq, Eq)]
 pub struct ModalField {
@@ -185,7 +185,7 @@ fn picked_kind(kind: u64) -> bool {
     select_kind(kind) || matches!(kind, RADIO_GROUP | CHECKBOX_GROUP)
 }
 
-/// Whether a form field of this kind is one Yapfast fills.
+/// Whether a form field of this kind is one Accord fills.
 fn fillable(kind: u64) -> bool {
     picked_kind(kind) || matches!(kind, TEXT_INPUT | FILE_UPLOAD | CHECKBOX)
 }
@@ -199,7 +199,7 @@ pub struct InteractionModal {
     pub channel_id: String,
     pub custom_id: String,
     pub fields: Vec<ModalField>,
-    /// Every field is one Yapfast can fill.
+    /// Every field is one Accord can fill.
     pub supported: bool,
     pub error: Option<String>,
     /// The nonce it was sent with, until Discord answers.
@@ -214,9 +214,9 @@ impl InteractionModal {
     }
 
     /// The form INTERACTION_MODAL_CREATE gave, or none without what
-    /// submitting it takes. A part Yapfast doesn't know shows as one and
+    /// submitting it takes. A part Accord doesn't know shows as one and
     /// keeps it from being sent, rather than hiding the whole form.
-    fn parse(value: Value) -> Option<Self> {
+    pub fn parse(value: Value) -> Option<Self> {
         let mut parsed = Vec::new();
         let mut supported = true;
         let unsupported = |label: Option<&str>| ModalField {
@@ -340,7 +340,7 @@ impl InteractionModal {
         })
     }
 
-    fn valid(&self) -> bool {
+    pub fn valid(&self) -> bool {
         let count = |found: usize, field: &ModalField| {
             (!field.required && found == 0)
                 || (found >= field.min_values.max(1) && found <= field.max_values)
@@ -365,7 +365,7 @@ impl InteractionModal {
 
     /// What was entered, as Discord takes it, and the files its file
     /// uploads carry, which their `values` name by place.
-    fn submitted(&self) -> (Value, Vec<PathBuf>) {
+    pub fn submitted(&self) -> (Value, Vec<PathBuf>) {
         let mut rows = self.shape.clone();
         let mut files = Vec::new();
         for row in rows.as_array_mut().into_iter().flatten() {
@@ -909,7 +909,7 @@ impl Application {
 
     /// Opens a bot's form. Discord sends it only to the session whose
     /// interaction it answers, so it opens even after its control stopped
-    /// waiting. One Yapfast can't read says so rather than leaving the
+    /// waiting. One Accord can't read says so rather than leaving the
     /// click unanswered.
     pub(super) fn open_interaction_modal(&mut self, raw: Value) {
         let pending = raw["nonce"]
@@ -920,7 +920,7 @@ impl Application {
             self.command_answered(nonce, None, false);
         }
         let Some(mut modal) = InteractionModal::parse(raw) else {
-            self.state.notice = Some("Yapfast couldn't show this app's form.".into());
+            self.state.notice = Some("Accord couldn't show this app's form.".into());
             return;
         };
         if modal.guild_id.is_none() {
@@ -1323,7 +1323,7 @@ mod tests {
         assert!(app.state.interaction_modal.is_none());
         assert_eq!(
             app.state.notice.as_deref(),
-            Some("Yapfast couldn't show this app's form.")
+            Some("Accord couldn't show this app's form.")
         );
         assert!(app.state.interactions.pending.is_empty());
     }

@@ -72,7 +72,7 @@ pub enum Action {
     SetScopeOnly { plugin: PluginId, only: bool },
     /// The person closed the warning about a plugin and Discord's limits.
     DismissRateWarning,
-    /// The person answered "Yapfast didn't close properly"
+    /// The person answered "Accord didn't close properly"
     /// ([`super::AppState::plugin_crash`]).
     Crash(CrashAnswer),
     /// The person clicked Show Message on a message a plugin hid behind a
@@ -231,7 +231,7 @@ pub use account::{ActivityShown, RecordingShown};
 /// room, the caret and the selection, as byte offsets in the draft.
 pub type Caret = (String, usize, Option<(usize, usize)>);
 
-/// The timeline and the member list as Yapfast made them, and as plugins'
+/// The timeline and the member list as Accord made them, and as plugins'
 /// identities dressed them, with the count of identity changes they were
 /// dressed at: a sync that changed none of the three dresses nothing.
 #[derive(Default)]
@@ -983,7 +983,7 @@ impl Application {
             Ok(true) => {}
             Err(error) => {
                 self.state.notice = Some(format!(
-                    "Where {plugin} runs changed, and couldn't be written down, so it lasts until Yapfast closes: {error:#}"
+                    "Where {plugin} runs changed, and couldn't be written down, so it lasts until Accord closes: {error:#}"
                 ));
             }
         }
@@ -1275,7 +1275,7 @@ impl Application {
     }
 
     /// The network of the conversation on screen, for the events that are
-    /// about Yapfast rather than about a room: a plugin watching one network
+    /// about Accord rather than about a room: a plugin watching one network
     /// still hears that the window lost focus.
     fn on_screen_network(&self) -> PluginNetwork {
         self.state.selected.as_deref().map_or_else(
@@ -1311,7 +1311,7 @@ fn plugin_server(room: &str) -> Option<String> {
 
 /// Draws a profile as a plugin says its person looks.
 ///
-/// A field the plugin left out stays as Yapfast had it, which is why every
+/// A field the plugin left out stays as Accord had it, which is why every
 /// surface can apply an answer over what it already knows. The name colour is a
 /// style of one colour, the way the profile editor writes one.
 fn decorate_profile(
@@ -1450,7 +1450,7 @@ pub(crate) fn message_view(
         at: message.timestamp() * 1000,
         edited: message.edited,
         deleted: false,
-        // Each file with its address, which `media.get` reads once Yapfast
+        // Each file with its address, which `media.get` reads once Accord
         // has the bytes: a plugin gets no token, and the address is Discord's
         // signed CDN link, as the message itself carries it.
         attachments: message
@@ -1691,7 +1691,7 @@ fn upload_name(answered: &str, fallback: &str) -> String {
     if last.is_empty() || last == "." || last == ".." || last.chars().any(char::is_control) {
         return fallback.to_owned();
     }
-    // A name is bytes on every filesystem Yapfast writes to, and one answer is
+    // A name is bytes on every filesystem Accord writes to, and one answer is
     // one frame: a plugin can't hand over a name no file can have.
     let mut end = last.len().min(255);
     while end > 0 && !last.is_char_boundary(end) {
@@ -2719,7 +2719,7 @@ mod tests {
             ))]
         ));
 
-        // The game Discord sees this account play is the one activity Yapfast
+        // The game Discord sees this account play is the one activity Accord
         // has, so it is the one a plugin shows and clears.
         let (effects, _) = app.plugins_call(
             &plugin(),
@@ -3270,7 +3270,7 @@ mod tests {
         assert!(matches!(answer, HostReturn::Error { .. }));
     }
 
-    /// §17.2's messages group: the reactions Yapfast holds for a message.
+    /// §17.2's messages group: the reactions Accord holds for a message.
     #[test]
     fn a_plugin_reads_the_reactions_the_open_timeline_holds() {
         let mut message = a_message("m1");
@@ -3304,7 +3304,7 @@ mod tests {
         assert!(matches!(answer, HostReturn::Error { .. }));
     }
 
-    /// §17.2's servers group: Yapfast's own permissions decide, so a plugin
+    /// §17.2's servers group: Accord's own permissions decide, so a plugin
     /// gets no further than the person would.
     #[test]
     fn a_plugin_changes_a_server_only_where_the_person_may() {

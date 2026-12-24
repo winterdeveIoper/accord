@@ -13,7 +13,7 @@
 //! in the theme's popup motion, a fade alone with Reduce motion.
 //!
 //! Everything a card is drawn with is the theme's: the menus' ground and
-//! edge colour (as Yapfast's own popups), the `toast` surface's radius,
+//! edge colour (as Accord's own popups), the `toast` surface's radius,
 //! border and shadow, its art and glass (`theme_art::surface`), the text
 //! roles' faces and sizes, and its popup motion. A tree a plugin draws in the toast slot
 //! itself (`ui.set_slot("toast", …)`) is drawn as it is, in such a card.
@@ -699,7 +699,7 @@ fn chip<'a>(
 }
 
 /// The card's ground: the menus' (their colour or a theme's paint for them),
-/// as Yapfast's own popups are; a theme's toast art and glass go over it.
+/// as Accord's own popups are; a theme's toast art and glass go over it.
 fn ground(theme: &Theme) -> iced::Background {
     theme.surface_paint("menu")
 }

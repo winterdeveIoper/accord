@@ -727,7 +727,7 @@ fn review_source<'a>(look: crate::look::Look<'a>, review: &Review) -> Element<'a
 }
 
 pub(super) const POWERFUL_NOTICE: &str = "Only install plugins you trust. These permissions go beyond the sandbox. \
-     They require “Allow powerful plugins” in Advanced. Yapfast asks before the first use of each permission.";
+     They require “Allow powerful plugins” in Advanced. Accord asks before the first use of each permission.";
 
 /// The red box a powerful permission is said in: for each plugin that asks,
 /// its name and a sentence for each, and the box to tick that you understand.

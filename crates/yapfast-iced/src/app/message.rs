@@ -72,7 +72,7 @@ pub enum Message {
     /// page opened, or a second passed, which closes it after a while.
     #[cfg(feature = "plugins")]
     PluginRate(crate::plugin_slots::RateAct),
-    /// An answer to "Yapfast didn't close properly" (`plugin_safe`).
+    /// An answer to "Accord didn't close properly" (`plugin_safe`).
     #[cfg(feature = "plugins")]
     PluginCrash(yapfast_core::application::plugins::CrashAnswer),
     /// That question closed without an answer (`plugin_safe::later`).
@@ -135,7 +135,7 @@ pub enum Message {
     /// Someone's menu, at the pointer, by their id; the person dialog.
     PersonMenu(String, Point),
     /// A menu of only the rows plugins add, about an emoji or a role, which
-    /// Yapfast has no menu of its own for.
+    /// Accord has no menu of its own for.
     #[cfg(feature = "plugins")]
     PluginRows(yapfast_core::plugins::ui::Target, String),
     Person(crate::person_menu::Event),

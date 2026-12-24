@@ -169,7 +169,7 @@ async fn keeps_the_soundboards_settings() {
             .custom_status
             .as_ref()
             .map(|custom| custom.text.as_str()),
-        Some("Testing Yapfast")
+        Some("Testing Accord")
     );
 
     // Joining with Nitro, the server's own plays for the others.

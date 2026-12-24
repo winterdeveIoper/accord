@@ -13,7 +13,7 @@ fn onboarding_server(onboarding_needed: bool, pending: bool) -> Application {
     let mut app = Application::default();
     let server = Server {
         id: "10".into(),
-        name: "Yapfast".into(),
+        name: "Accord".into(),
         owner_id: Some("99".into()),
         community: true,
         onboarding: true,

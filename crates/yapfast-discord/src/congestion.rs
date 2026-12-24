@@ -1,6 +1,6 @@
 //! How fast a Go Live stream sends: a sender-side controller that keeps the
 //! uplink's queue short. Discord's client runs libwebrtc's delay-based
-//! control on transport-wide feedback; Yapfast reads the round trip and the
+//! control on transport-wide feedback; Accord reads the round trip and the
 //! loss from the receiver reports Discord's stream server sends about the
 //! video, which a queue at the sender's router lengthens too.
 //!
@@ -76,7 +76,7 @@ const BASELINE: Duration = Duration::from_secs(60);
 /// in percent: libwebrtc's pacer's 2.5, as a frame's.
 pub(crate) const PACE: u64 = 250;
 /// The most a copy put on the wire is assumed to still be on its way: half a
-/// round trip, and no more than this. A Yapfast viewer asks again every 100 ms
+/// round trip, and no more than this. A Accord viewer asks again every 100 ms
 /// while it holds a gap, and libwebrtc's a round trip after the last ask, so
 /// an answer held longer than this is one the request after it should get
 /// instead.

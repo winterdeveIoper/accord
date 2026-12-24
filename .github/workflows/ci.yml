@@ -185,7 +185,7 @@ jobs:
         if: matrix.name == 'tests'
         run: |
           cargo build --locked --profile fast --workspace
-          target/fast/yapfast --smoke-test
+          target/fast/accord --smoke-test
           python3 -B sdk/tests/smoke.py
       # Only main writes the cache; PRs just read it. Each run saves a new
       # entry and GitHub drops the oldest past the repo's 10 GB.

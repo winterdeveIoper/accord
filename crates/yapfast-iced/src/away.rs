@@ -1,5 +1,5 @@
 //! Whether someone is using the computer, judged as Discord's client
-//! judges it: a key, a click or the wheel in Yapfast's window counts, a
+//! judges it: a key, a click or the wheel in Accord's window counts, a
 //! passing pointer doesn't, and neither does anything done in another app
 //! on its own; but Discord's desktop client also asks the system how long
 //! it has been since anyone used it, so playing a game beside it counts
@@ -26,7 +26,7 @@ use yapfast_core::application::Action;
 
 use crate::app::{App, Message};
 
-/// How long without input before Yapfast tells Discord. Discord's shortest
+/// How long without input before Accord tells Discord. Discord's shortest
 /// AFK timeout that matters is a minute; its timeouts count from the last
 /// input, not from this.
 pub const QUIET: Duration = Duration::from_secs(15);

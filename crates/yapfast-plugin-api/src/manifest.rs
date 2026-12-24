@@ -1,6 +1,6 @@
 //! A plugin's manifest: what it is, what it needs, and what it adds.
 //!
-//! The manifest is strict JSON, read with the `serde_json` Yapfast already has.
+//! The manifest is strict JSON, read with the `serde_json` Accord already has.
 //! Everything the interface shows before a plugin runs — its
 //! commands, menu rows, settings — is here, so a plugin that has never been
 //! activated still appears.
@@ -469,7 +469,7 @@ pub const LABEL_CHARS: usize = 64;
 /// by copy and paste is caught before anyone installs it.
 pub const CHANGES: usize = 64;
 
-/// A button a plugin puts where Yapfast already draws a row of its own: a
+/// A button a plugin puts where Accord already draws a row of its own: a
 /// `rail_items` entry at the bottom of the server rail, and a `header_buttons`
 /// entry in a conversation's header.
 ///
@@ -483,9 +483,9 @@ pub struct ButtonDecl {
     pub label: String,
     /// What choosing it tells the plugin, as a plain name.
     pub action: String,
-    /// One of Yapfast's icons by name, the same names a widget's `icon`
+    /// One of Accord's icons by name, the same names a widget's `icon`
     /// takes: a header button with one is an icon button, its label the
-    /// tooltip, as Yapfast's own header buttons are. An unknown name is left
+    /// tooltip, as Accord's own header buttons are. An unknown name is left
     /// out.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub icon: Option<String>,
@@ -553,7 +553,7 @@ pub fn check_parts(parts: &[PartDecl]) -> Result<(), ManifestError> {
     Ok(())
 }
 
-/// A change to one of Yapfast's built-in menu rows, from a manifest's
+/// A change to one of Accord's built-in menu rows, from a manifest's
 /// `ui.menu`.
 ///
 /// `row` is the built-in row's id, and the row is hidden, relabelled or moved
@@ -592,13 +592,13 @@ pub struct UiParts {
     pub replace: Vec<String>,
 }
 
-/// A manifest's `ui` section: what a plugin changes in the interface Yapfast
+/// A manifest's `ui` section: what a plugin changes in the interface Accord
 /// already draws.
 ///
 /// It is here, with the rest of the manifest, because the interface draws it
 /// from the file alone: an install reads this and refuses what it can't draw.
 /// Which colours, sizes, parts and built-in rows exist is the interface's own
-/// business — it changes with Yapfast, not with the plugin ABI — so a name it
+/// business — it changes with Accord, not with the plugin ABI — so a name it
 /// doesn't have is refused there, on the plugin's page, with a sentence that
 /// says what it knew. Asking for any of it needs `ui.modify`, and a section
 /// without that capability changes nothing rather than refusing the plugin.
@@ -820,7 +820,7 @@ impl OnFailure {
 pub struct PluginManifest {
     /// The JSON Schema this file was written against, for an editor.
     ///
-    /// It means nothing to Yapfast: it is here so an editor checks the file as
+    /// It means nothing to Accord: it is here so an editor checks the file as
     /// it is typed, which is the same `deny_unknown_fields` strictness moved to
     /// where a misspelled key is cheap to find. Left out when written back.
     #[serde(default, rename = "$schema", skip_serializing_if = "Option::is_none")]
@@ -865,7 +865,7 @@ pub struct PluginManifest {
 
     #[serde(default)]
     pub commands: Vec<CommandDecl>,
-    /// Rows it adds to the menus of Yapfast's own interface.
+    /// Rows it adds to the menus of Accord's own interface.
     #[serde(default)]
     pub menus: Vec<MenuDecl>,
     /// Buttons it adds to the bottom of the server rail, drawn from the
@@ -875,7 +875,7 @@ pub struct PluginManifest {
     /// Buttons it adds to a conversation's header, the same way.
     #[serde(default)]
     pub header_buttons: Vec<ButtonDecl>,
-    /// What it changes in the interface Yapfast already draws.
+    /// What it changes in the interface Accord already draws.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub ui: Option<UiDecl>,
     /// The names it gives what it draws in its slots.
@@ -901,7 +901,7 @@ pub struct PluginManifest {
     /// `keybinds`. The plugin hears the action, never the key.
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub keybinds: Vec<crate::account::KeybindDecl>,
-    /// Yapfast's sound events it plays its own sound for, each naming one of
+    /// Accord's sound events it plays its own sound for, each naming one of
     /// its sound `assets`: `sounds.replace`.
     #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
     pub sounds: BTreeMap<String, String>,
@@ -1057,7 +1057,7 @@ impl PluginManifest {
 
     /// The keybind actions and the sounds a manifest names: each needs its
     /// capability, an action is a plain name with a label the Keybinds page
-    /// can show, and a sound replaces one of Yapfast's events with one of the
+    /// can show, and a sound replaces one of Accord's events with one of the
     /// package's own sound assets.
     fn check_account(&self) -> Result<(), ManifestError> {
         let unpaired = |field: &'static str, capability: &'static str| ManifestError::Unpaired {
@@ -1180,7 +1180,7 @@ impl PluginManifest {
                 return Err(ManifestError::Text {
                     field: "sounds",
                     why: format!(
-                        "`{event}` isn't a sound Yapfast plays; it plays {}",
+                        "`{event}` isn't a sound Accord plays; it plays {}",
                         crate::account::SOUND_EVENTS.join(", ")
                     ),
                 });
@@ -1199,7 +1199,7 @@ impl PluginManifest {
     /// review, the site question and everything it draws show, its description
     /// and its authors. One line each, no character that hides or turns text
     /// around ([`crate::text`]), a name of at most [`crate::text::NAME_CHARS`]
-    /// characters, and none that reads as Yapfast's own.
+    /// characters, and none that reads as Accord's own.
     fn check_words(&self) -> Result<(), ManifestError> {
         let name = self.name.trim();
         if name.is_empty() || name.chars().count() > crate::text::NAME_CHARS {
@@ -1547,7 +1547,7 @@ pub enum ManifestError {
         field: &'static str,
         why: String,
     },
-    /// A name that reads as Yapfast's own, such as `Yapfast Security`.
+    /// A name that reads as Accord's own, such as `Accord Security`.
     ReservedName,
 }
 
@@ -1564,7 +1564,7 @@ impl fmt::Display for ManifestError {
             ManifestError::UnsupportedApi { asked: 1, .. } => f.write_str(OLD_API),
             ManifestError::UnsupportedApi { asked, ours } => write!(
                 f,
-                "this plugin is for plugin API {asked}; this Yapfast speaks {ours}"
+                "this plugin is for plugin API {asked}; this Accord speaks {ours}"
             ),
             ManifestError::Path { field } => {
                 write!(f, "`{field}` must be a path inside the plugin's directory")
@@ -1581,7 +1581,10 @@ impl fmt::Display for ManifestError {
             ),
             ManifestError::Quota => f.write_str("a limit asks for more than consent may allow"),
             ManifestError::Unpaired { field, capability } => {
-                write!(f, "`{field}` goes with `{capability}`, which isn't declared")
+                write!(
+                    f,
+                    "`{field}` goes with `{capability}`, which isn't declared"
+                )
             }
             ManifestError::PortWithoutCapability => {
                 f.write_str("`local-port` needs the `network.local` capability")
@@ -1613,7 +1616,7 @@ impl fmt::Display for ManifestError {
             ManifestError::DependsOnItself => f.write_str("a plugin can't depend on itself"),
             ManifestError::Text { field, why } => write!(f, "`{field}` {why}"),
             ManifestError::ReservedName => f.write_str(
-                "a plugin's name can't say Yapfast, so nothing a plugin shows reads as Yapfast's own",
+                "a plugin's name can't say Accord, so nothing a plugin shows reads as Accord's own",
             ),
         }
     }
@@ -1673,7 +1676,7 @@ mod tests {
     }
 
     /// A name is what the install review and the site question show: one
-    /// that hides characters, turns the line around or reads as Yapfast's own
+    /// that hides characters, turns the line around or reads as Accord's own
     /// is refused, and so is a description that does.
     #[test]
     fn a_name_that_hides_text_or_reads_as_yapfast_is_refused() {
@@ -1685,8 +1688,8 @@ mod tests {
         };
         assert!(named("Word Filter").is_ok());
         for name in [
-            "Yapfast",
-            "Yapfast Security",
+            "Accord",
+            "Accord Security",
             "Word\u{202E}retliF",
             "Word\u{200B}Filter",
             "",
@@ -2209,7 +2212,7 @@ mod tests {
                 r#""sounds":{"login":"ding"}"#
             )
             .is_err(),
-            "an event Yapfast has no sound for"
+            "an event Accord has no sound for"
         );
         assert!(
             with(

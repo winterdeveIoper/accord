@@ -123,7 +123,7 @@ pub struct Picker {
     /// pressed, while it's dragged.
     width: f32,
     widen_from: Option<f32>,
-    /// A plugin's tab chosen in place of Yapfast's (`picker.tab`), by the
+    /// A plugin's tab chosen in place of Accord's (`picker.tab`), by the
     /// plugin's id.
     #[cfg(feature = "plugins")]
     pub plugin_tab: Option<String>,

@@ -1,5 +1,5 @@
 //! Which renderer draws: tiny-skia on the CPU or wgpu on the GPU, both in
-//! the one build, chosen once as Yapfast starts (`choose`), before any
+//! the one build, chosen once as Accord starts (`choose`), before any
 //! picture is made, as each takes its pixels in its own format. The CPU's
 //! unless chosen otherwise, as the tests draw.
 

@@ -1,15 +1,19 @@
 [package]
 name = "yapfast"
-default-run = "yapfast"
+default-run = "accord"
 version = "0.5.1"
 edition = "2024"
 rust-version = "1.100"
 publish = false
 license = "GPL-3.0-or-later"
 
+[[bin]]
+name = "accord"
+path = "src/main.rs"
+
 [workspace]
-members = ["crates/yapfast-core", "crates/yapfast-discord", "crates/yapfast-iced", "crates/yapfast-iced-kit", "crates/yapfast-plugin-api", "crates/yapfast-plugin-host", "crates/yapfast-plugins", "testing/hosts"]
-default-members = [".", "crates/yapfast-plugin-host"]
+members = ["crates/accord-tui", "crates/yapfast-core", "crates/yapfast-discord", "crates/yapfast-iced", "crates/yapfast-iced-kit", "crates/yapfast-plugin-api", "crates/yapfast-plugin-host", "crates/yapfast-plugins", "testing/hosts"]
+default-members = [".", "crates/accord-tui", "crates/yapfast-plugin-host"]
 exclude = ["vendor/matrix-rtc-livekit", "vendor/webrtc-sys", "vendor/webrtc-sys-build", "vendor/davey", "vendor/deep_filter", "vendor/x264-src", "vendor/ffmpeg-src", "vendor/smithay-clipboard"]
 # The dedicated plugin worker links QuickJS and Git separately from the desktop app.
 

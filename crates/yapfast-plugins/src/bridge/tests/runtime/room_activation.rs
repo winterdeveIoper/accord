@@ -167,7 +167,7 @@ fn a_call_takes_the_shapes_an_older_plugin_kept() {
 }
 
 /// A plugin with `startup.open` opens its room once without a click, as
-/// Yapfast starts; a second time, or a plugin without it, needs a click.
+/// Accord starts; a second time, or a plugin without it, needs a click.
 #[test]
 fn a_plugin_opens_its_room_once_as_yapfast_starts() {
     let open = |id: u64| HostCall {

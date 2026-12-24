@@ -16,7 +16,7 @@
 //! [`Spec::url`] writes back the address that names the same thing.
 //!
 //! Refused, each with a sentence saying what to paste instead: SSH, which needs
-//! a key Yapfast doesn't hold; `http`, `git://` and `ext::`, which either can't
+//! a key Accord doesn't hold; `http`, `git://` and `ext::`, which either can't
 //! be trusted or run a program the URL names; and a folder that isn't one inside
 //! the repository, since the install copies exactly that folder.
 
@@ -152,7 +152,7 @@ impl Error {
                 format!("That repository's yapfast-plugins.json can't be read: {why}.")
             }
             Error::IndexApi(Some(api)) => format!(
-                "That repository's yapfast-plugins.json is for plugin API {api}; this Yapfast \
+                "That repository's yapfast-plugins.json is for plugin API {api}; this Accord \
                  reads API {API}."
             ),
             Error::IndexApi(None) => {
@@ -178,7 +178,7 @@ pub fn parse(url: &str) -> Result<Spec, Error> {
         return Err(Error::Scheme("ext::".to_owned()));
     }
     let Some((scheme, after)) = text.split_once("://") else {
-        // `git@host:owner/repo`, which git reads as SSH and Yapfast can't.
+        // `git@host:owner/repo`, which git reads as SSH and Accord can't.
         return match (text.find('@'), text.find(':')) {
             (Some(at), Some(colon)) if at > 0 && at < colon => Err(Error::Ssh),
             _ => Err(Error::NotUrl(text.to_owned())),
@@ -213,7 +213,7 @@ pub fn parse_index(source: &str, text: &str) -> Result<Index, Error> {
     let Value::Object(listed) = &value else {
         return Err(Error::IndexNotJson("it isn't a JSON object".to_owned()));
     };
-    // The API version first: a file written for another Yapfast may mean
+    // The API version first: a file written for another Accord may mean
     // something else by everything below it.
     match listed.get("api").and_then(Value::as_u64) {
         Some(api) if api == u64::from(API) => {}

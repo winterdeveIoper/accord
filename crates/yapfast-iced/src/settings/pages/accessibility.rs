@@ -172,7 +172,7 @@ impl<'a> Page<'a> {
                 ))
                 .end(self.end_choice(
                     Drop::Animations,
-                    &[tr("While Yapfast is focused"), tr("Always"), tr("Never"), tr("On hover")],
+                    &[tr("While Accord is focused"), tr("Always"), tr("Never"), tr("On hover")],
                     animate,
                     form::ROW_END,
                     true,

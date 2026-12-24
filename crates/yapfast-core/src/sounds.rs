@@ -1,4 +1,4 @@
-//! Yapfast's own short sounds for calls and messages: joining, leaving and being
+//! Accord's own short sounds for calls and messages: joining, leaving and being
 //! moved, mute and deafen, the camera, a new message or mention, a stream
 //! starting or stopping, and someone starting or stopping watching one. They
 //! come in six sets with one character each, all in F major pentatonic so any two sound well together.
@@ -161,7 +161,7 @@ static THEMED: LazyLock<RwLock<HashMap<Sound, ThemedSound>>> =
     LazyLock::new(|| RwLock::new(HashMap::new()));
 static NEXT_THEMED: AtomicUsize = AtomicUsize::new(0);
 
-/// Replaces Yapfast's event sounds with the active theme's decoded files.
+/// Replaces Accord's event sounds with the active theme's decoded files.
 /// An empty map restores the selected built-in sound set.
 pub fn set_themed(sounds: HashMap<Sound, ThemedSound>) {
     if let Ok(mut themed) = THEMED.write() {

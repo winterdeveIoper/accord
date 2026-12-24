@@ -332,7 +332,7 @@ impl Application {
                 return vec![Effect::OpenPage(page)];
             }
             // A code that showed expired, so a new one replaces it. Without
-            // one, the service turned Yapfast away.
+            // one, the service turned Accord away.
             Progress::Expired if *link == DiscordLink::Starting => {
                 *link = DiscordLink::Failed(
                     "Discord's login service closed the connection. Try again.".into(),
@@ -348,7 +348,7 @@ impl Application {
             Progress::Linked(connection) => {
                 self.state.discord_link = None;
                 self.state.discord_linked = true;
-                // A running Yapfast connects the account; one without Matrix
+                // A running Accord connects the account; one without Matrix
                 // signs in with it.
                 return if self.state.account.is_some() {
                     vec![Effect::Backend(Command::Discord(DiscordCommand::Start(
@@ -589,7 +589,7 @@ impl Application {
     }
 
     /// Takes what the connected account says of itself into its row of the
-    /// switcher. The list is read when Yapfast starts, before the account
+    /// switcher. The list is read when Accord starts, before the account
     /// has connected, so a login linked before there could be several has
     /// no name or picture in it until now; the connection's own data fills
     /// them in, and keeps them current when they change.

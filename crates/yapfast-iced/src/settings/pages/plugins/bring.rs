@@ -7,7 +7,7 @@
 //! until Look for clients (or a folder they choose). The list that follows is
 //! the review: a plugin ticked is installed from the marketplace at its
 //! reviewed version, turned on and given the settings that line up, and a
-//! feature Yapfast has itself is offered as its own switch. Closing the tab
+//! feature Accord has itself is offered as its own switch. Closing the tab
 //! forgets everything read (`Request::ForgetClients`); only the hint's close
 //! and Advanced's switch that hides all of it are kept.
 
@@ -80,9 +80,9 @@ fn bring_message(event: BringEvent) -> Message {
     plugin_message(PluginEvent::Bring(event))
 }
 
-/// A feature Yapfast has itself that another client gets from a plugin, and
+/// A feature Accord has itself that another client gets from a plugin, and
 /// the switch that turns it on: the same settings event its own switch
-/// sends, so it takes effect at once. Only features checked in Yapfast's code
+/// sends, so it takes effect at once. Only features checked in Accord's code
 /// are here (`yapfast-work/plugin-import/BUILTINS.md` has each with its
 /// cites, and those checked and found missing).
 pub struct BuiltIn {
@@ -91,7 +91,7 @@ pub struct BuiltIn {
     pub what: &'static str,
     /// Where: the Settings page, or the part of the window.
     pub place: &'static str,
-    /// What of the plugin Yapfast doesn't do, or nothing.
+    /// What of the plugin Accord doesn't do, or nothing.
     pub partly: &'static str,
     /// The events that turn it on; `None` for one that is always on.
     pub turn: Option<fn() -> Vec<Event>>,
@@ -133,7 +133,7 @@ pub const BUILT_INS: &[BuiltIn] = &[
         place: "Settings > Messages",
         partly: "one switch for everywhere, without a per channel list",
         turn: Some(|| vec![Event::Pref(Pref::ShareTyping(false))]),
-        on: |layout| layout.prefs.share_typing == Some(false),
+        on: |layout| layout.prefs.share_typing != Some(true),
     },
     BuiltIn {
         names: &[(V, "NoReplyMention"), (E, "NoReplyMention")],
@@ -147,7 +147,7 @@ pub const BUILT_INS: &[BuiltIn] = &[
         names: &[(V, "ClearURLs"), (E, "ClearURLs")],
         what: "Remove tracking from links you send",
         place: "Settings > Messages",
-        partly: "Yapfast's own list of trackers, not ClearURLs' rules",
+        partly: "Accord's own list of trackers, not ClearURLs' rules",
         turn: Some(|| vec![Event::Pref(Pref::StripTracking(true))]),
         on: |layout| layout.prefs.strip_tracking.unwrap_or(true),
     },
@@ -322,7 +322,7 @@ pub const BUILT_INS: &[BuiltIn] = &[
     BuiltIn {
         names: &[(B, "DoNotTrack")],
         what: "No analytics or crash reports are sent",
-        place: "all of Yapfast",
+        place: "all of Accord",
         partly: "",
         turn: None,
         on: always,
@@ -644,7 +644,7 @@ impl<'a> Page<'a> {
                 Some(bring_message(BringEvent::SetHidden(shown))),
             )
             .description(
-                "The From another client tab and its hint on Installed. Yapfast never looks at \
+                "The From another client tab and its hint on Installed. Accord never looks at \
                  another client's folders on its own: only when you press Look for clients there.",
             )
             .view(self.cx.look)],
@@ -719,7 +719,7 @@ impl<'a> Page<'a> {
             form::group([
                 form::heading(theme, "BRING PLUGINS FROM ANOTHER CLIENT"),
                 text(
-                    "Yapfast can read which plugins you use in Vencord, Equicord, Vesktop, Equibop \
+                    "Accord can read which plugins you use in Vencord, Equicord, Vesktop, Equibop \
                      or BetterDiscord, and turn on its own versions of them, with their settings \
                      where they mean the same thing.",
                 )
@@ -728,7 +728,7 @@ impl<'a> Page<'a> {
                 .into(),
                 form::note(
                     theme,
-                    "When you press Look for clients, Yapfast reads those clients' plugin \
+                    "When you press Look for clients, Accord reads those clients' plugin \
                      lists and plugin settings, and only those. It only reads: nothing in their \
                      folders is changed, nothing leaves this computer, and nothing it read is \
                      kept once you leave this tab.",
@@ -931,7 +931,7 @@ impl<'a> Page<'a> {
         parts.push(form::note(
             theme,
             format!(
-                "Of the {} plugins on in {}: {} are in the marketplace, {} are built into Yapfast \
+                "Of the {} plugins on in {}: {} are in the marketplace, {} are built into Accord \
                  and {} aren't available yet. Ticked ones come over.",
                 ports_on.len() + built_ins.len() + missing_on.len(),
                 client.client,
@@ -950,7 +950,7 @@ impl<'a> Page<'a> {
             let installed = view.plugin(&listing.id);
             let mut sub = format!("{} in {}", row.their.name, client.client);
             match installed {
-                Some(plugin) if plugin.enabled => sub.push_str(" \u{b7} on in Yapfast already"),
+                Some(plugin) if plugin.enabled => sub.push_str(" \u{b7} on in Accord already"),
                 Some(_) => sub.push_str(" \u{b7} installed, off"),
                 None => {}
             }
@@ -1012,7 +1012,7 @@ impl<'a> Page<'a> {
                             .font(BOLD)
                             .color(theme.text),
                         text(format!(
-                            "Yapfast has this built in: {} ({})",
+                            "Accord has this built in: {} ({})",
                             built_in.what, built_in.place
                         ))
                         .size(12)
@@ -1164,8 +1164,8 @@ impl<'a> Page<'a> {
                 Some(bring_message(BringEvent::Settings(!settings_too))),
             )
             .description(
-                "Settings that mean the same thing in Yapfast come over. Anything that \
-                 doesn't is listed after, and the rest keep Yapfast's defaults.",
+                "Settings that mean the same thing in Accord come over. Anything that \
+                 doesn't is listed after, and the rest keep Accord's defaults.",
             )
             .view(look),
         ));
@@ -1309,7 +1309,7 @@ impl<'a> Page<'a> {
                     "Installed and turned on".to_owned()
                 };
                 let settings = match brought.applied.len() {
-                    0 => "its settings are Yapfast's defaults".to_owned(),
+                    0 => "its settings are Accord's defaults".to_owned(),
                     1 => "1 setting came over".to_owned(),
                     n => format!("{n} settings came over"),
                 };
@@ -1369,7 +1369,7 @@ impl<'a> Page<'a> {
             .collect();
         rows.extend(state.built_ins_done.iter().map(|what| {
             column![
-                text("Built into Yapfast")
+                text("Built into Accord")
                     .size(15)
                     .font(BOLD)
                     .color(theme.text),

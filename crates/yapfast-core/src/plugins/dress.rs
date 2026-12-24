@@ -4,9 +4,9 @@
 //!
 //! The answers are kept per person and server ([`super::identity`]); this
 //! takes what the window would draw and gives back the same with a plugin's
-//! name, colour, avatar and decoration in place of Yapfast's, copying only
+//! name, colour, avatar and decoration in place of Accord's, copying only
 //! the rows a plugin changed. The application keeps what it was given beside
-//! what it shows, so an answer that goes away puts Yapfast's own back.
+//! what it shows, so an answer that goes away puts Accord's own back.
 
 use std::sync::Arc;
 

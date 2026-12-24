@@ -577,7 +577,7 @@ impl Shared {
                 .lock()
                 .unwrap_or_else(PoisonError::into_inner)
                 .insert(plugin.clone());
-            // And the sounds it replaced while it ran are Yapfast's again.
+            // And the sounds it replaced while it ran are Accord's again.
             self.runtime_sounds
                 .lock()
                 .unwrap_or_else(PoisonError::into_inner)

@@ -1,10 +1,10 @@
-//! Text a plugin puts in Yapfast's own interface: its name, its labels, its
+//! Text a plugin puts in Accord's own interface: its name, its labels, its
 //! badges and the words in its drawings.
 //!
 //! `char::is_control` is only Unicode's `Cc`, so it lets through the format
 //! characters that change how a line reads without showing themselves: a
 //! right-to-left override that turns `moc.elgoog` into `google.com` on
-//! screen, isolates, a zero-width space inside `Yapfast` that makes a
+//! screen, isolates, a zero-width space inside `Accord` that makes a
 //! different name look the same, and a byte-order mark. Every check of plugin text goes through
 //! here so none of them can forget one.
 
@@ -126,15 +126,17 @@ fn joins_emoji(chars: &[char], at: usize) -> bool {
 pub const NAME_CHARS: usize = 48;
 
 /// Whether `name` is one a plugin may not take, because it would read as
-/// Yapfast's own: any name that spells "yapfast", ignoring case, spaces and
-/// punctuation, such as `Yapfast`, `Yapfast Security` or `Yap-fast Update`.
+/// Accord's own: any name that spells "yapfast", ignoring case, spaces and
+/// punctuation, such as `Accord`, `Accord Security` or `Yap-fast Update`.
 pub fn reserved(name: &str) -> bool {
     let letters: String = name
         .chars()
         .filter(|c| c.is_alphanumeric())
         .flat_map(char::to_lowercase)
         .collect();
-    letters.contains("yapfast")
+    ["accord", "yapfast"]
+        .iter()
+        .any(|own| letters.contains(own))
 }
 
 #[cfg(test)]
@@ -183,7 +185,7 @@ mod tests {
 
     #[test]
     fn a_name_that_spells_yapfast_is_reserved() {
-        for name in ["Yapfast", "yapfast security", "Yap-Fast Update", "YAP FAST"] {
+        for name in ["Accord", "yapfast security", "Yap-Fast Update", "YAP FAST"] {
             assert!(reserved(name), "{name} isn't reserved");
         }
         for name in ["Word Filter", "Fast Yap", "Yap"] {

@@ -1,0 +1,15 @@
+{
+  "api": 2,
+  "id": "com.example.panel",
+  "name": "Panel",
+  "version": "1.0.0",
+  "description": "Draws a dialog, a page and a line under messages, adds a menu row and counts messages: what a plugin shows wherever Accord runs.",
+  "license": "GPL-3.0-or-later",
+  "script": "plugin.js",
+  "limits": { "memory_pages": 64 },
+  "activation": { "on": ["command", "decorate", "menu", "event:message_create"] },
+  "permissions": { "capabilities": ["messages.read"] },
+  "commands": [{ "name": "panel", "description": "Opens the panel" }],
+  "menus": [{ "target": "message", "label": "Measure it", "action": "measure" }],
+  "settings": [{ "key": "loud", "type": "bool", "label": "Speak up", "default": false }]
+}

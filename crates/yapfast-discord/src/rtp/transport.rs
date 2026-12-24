@@ -37,7 +37,7 @@ pub enum TransportMode {
 }
 
 impl TransportMode {
-    /// The modes Yapfast asks for, best first.
+    /// The modes Accord asks for, best first.
     pub const PREFERRED: [Self; 2] = [Self::Aes256Gcm, Self::XChaCha20Poly1305];
 
     pub fn as_wire(self) -> &'static str {
@@ -51,7 +51,7 @@ impl TransportMode {
         Self::PREFERRED
             .into_iter()
             .find(|known| known.as_wire() == mode)
-            .ok_or_else(|| anyhow!("Discord chose an encryption mode Yapfast doesn't know: {mode}"))
+            .ok_or_else(|| anyhow!("Discord chose an encryption mode Accord doesn't know: {mode}"))
     }
 }
 

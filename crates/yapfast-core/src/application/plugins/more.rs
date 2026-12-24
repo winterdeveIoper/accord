@@ -60,7 +60,7 @@ impl Application {
             })
     }
 
-    /// A key went down (`down`) or came up while a Yapfast window had the
+    /// A key went down (`down`) or came up while a Accord window had the
     /// keyboard: the plugins subscribed to `key_down` or `key_up` are told
     /// its `code` (the web's `KeyboardEvent.code` name), `key` (the web's
     /// `KeyboardEvent.key`, only for a key that types nothing) and whether
@@ -439,7 +439,7 @@ impl Application {
         };
         match call {
             // The person's own slider moves with it, since it reads the same
-            // volume; it lasts until Yapfast closes, as a plugin's setting is
+            // volume; it lasts until Accord closes, as a plugin's setting is
             // its own to keep.
             MoreCall::SetPersonVolume {
                 person,
@@ -546,7 +546,7 @@ impl Application {
                 (Vec::new(), HostReturn::Ok(Value::Bool(set)))
             }
             MoreCall::UiLinkOptions(asked) => {
-                // Kept with the plugin's other asks of Yapfast's surfaces,
+                // Kept with the plugin's other asks of Accord's surfaces,
                 // which go when it stops.
                 let links =
                     (asked.ask_masked.is_some()).then_some(crate::plugins::prefs::LinkOptions {
@@ -655,7 +655,7 @@ impl Application {
                 }
                 self.plugins_set_look(plugin, crate::plugins::prefs::Pref::HiddenParts(parts))
             }
-            // Colours are checked as a manifest's `ui.colors` are: Yapfast's
+            // Colours are checked as a manifest's `ui.colors` are: Accord's
             // tokens, none of the locked ones, `#rgb`, `#rrggbb` or
             // `#rrggbbaa`. The window leaves out one that would make text
             // hard to read, as it does a manifest's.
@@ -668,7 +668,7 @@ impl Application {
                             Vec::new(),
                             HostReturn::Error {
                                 message: format!(
-                                    "Yapfast's warnings use `{name}`, so no plugin can set it"
+                                    "Accord's warnings use `{name}`, so no plugin can set it"
                                 ),
                             },
                         );
@@ -678,7 +678,7 @@ impl Application {
                             Vec::new(),
                             HostReturn::Error {
                                 message: format!(
-                                    "Yapfast has no colour named `{name}`; ui.colors lists them"
+                                    "Accord has no colour named `{name}`; ui.colors lists them"
                                 ),
                             },
                         );
@@ -852,7 +852,7 @@ impl Application {
                     return (
                         Vec::new(),
                         HostReturn::Error {
-                            message: format!("`{}` isn't one of Yapfast's sounds", asked.sound),
+                            message: format!("`{}` isn't one of Accord's sounds", asked.sound),
                         },
                     );
                 };
@@ -1018,7 +1018,7 @@ impl Application {
     }
 
     /// Holds a notification while the plugins that gate them answer; it
-    /// shows as Yapfast would when none is asked.
+    /// shows as Accord would when none is asked.
     pub(in crate::application) fn plugins_hold_alert(
         &mut self,
         notification: crate::chat::Notification,
@@ -1164,7 +1164,7 @@ impl Application {
                 let (_, mut alert, dnd) = plugins.held_alerts.remove(place);
                 // A plugin's buttons after Open: their presses are its own,
                 // and a click on the notification opens its room as
-                // Yapfast's own does.
+                // Accord's own does.
                 let shown = match shown {
                     Shown::Buttons(changed, plugin, buttons) => {
                         alert.plugin = Some(crate::chat::PluginAlert {

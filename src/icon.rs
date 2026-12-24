@@ -83,7 +83,7 @@ pub fn prepare(path: &Path) -> Result<Vec<u8>, String> {
 
 /// Replaces the saved copy only once the new file is complete.
 pub fn save(root: &Path, target: IconTarget, png: &[u8]) -> Result<(), String> {
-    let save = "Could not save the icon in Yapfast’s data folder.";
+    let save = "Could not save the icon in Accord’s data folder.";
     std::fs::create_dir_all(root).map_err(|_| save)?;
     let mut file = tempfile::NamedTempFile::new_in(root).map_err(|_| save)?;
     file.write_all(png).map_err(|_| save)?;
@@ -126,8 +126,8 @@ impl Artwork {
             Self::Default => rasterize(svg.as_bytes(), size),
             Self::Theme(theme) => {
                 let svg = svg
-                    .replace("#ffbf47", &format!("#{:06x}", theme.accent.rgb_part()))
-                    .replace("#1d1607", &format!("#{:06x}", theme.on_accent.rgb_part()));
+                    .replace("#6d5dfc", &format!("#{:06x}", theme.accent.rgb_part()))
+                    .replace("#ffffff", &format!("#{:06x}", theme.on_accent.rgb_part()));
                 rasterize(svg.as_bytes(), size)
             }
             Self::Custom(image) => Some(rgba(scale(image, size))),
@@ -176,7 +176,7 @@ impl Artwork {
 
     pub fn tray(&self, size: u32, unread: bool) -> Option<Rgba> {
         let accent = match self {
-            Self::Default => 0xffbf47,
+            Self::Default => 0x6d5dfc,
             Self::Theme(theme) => theme.accent.rgb_part(),
             Self::Custom(image) => {
                 let mut pixels = scale(image, size);
@@ -319,7 +319,7 @@ impl Drop for NativeIcon {
 #[cfg(windows)]
 type WindowIcons = [NativeIcon; 2];
 #[cfg(windows)]
-const ICON_PROPERTY: windows_sys::core::PCWSTR = windows_sys::w!("YapfastWindowIcons");
+const ICON_PROPERTY: windows_sys::core::PCWSTR = windows_sys::w!("AccordWindowIcons");
 
 /// Gives the running window its own icons at the Windows title bar and
 /// taskbar sizes. The window owns both until they are replaced or it closes.

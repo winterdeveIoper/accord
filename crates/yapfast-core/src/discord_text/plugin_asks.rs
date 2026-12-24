@@ -888,7 +888,7 @@ mod tests {
     fn sessions_are_read_as_discord_lists_them() {
         let answer = json!({"user_sessions": [
             {"id_hash": "abc", "approx_last_used_time": "2026-11-20T10:00:00Z",
-             "client_info": {"os": "Linux", "platform": "Yapfast", "location": "Berlin"}},
+             "client_info": {"os": "Linux", "platform": "Accord", "location": "Berlin"}},
             {"client_info": {}}
         ]});
         let sessions = sessions_of(&answer);

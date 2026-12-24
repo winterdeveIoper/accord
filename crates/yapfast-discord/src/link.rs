@@ -1,4 +1,4 @@
-//! Discord's own links that Yapfast can open without a browser.
+//! Discord's own links that Accord can open without a browser.
 
 use url::Url;
 
@@ -44,11 +44,11 @@ pub enum Route {
     PluginSignIn { plugin: String, query: String },
 }
 
-/// The route a Discord link names, when Yapfast can open it itself.
+/// The route a Discord link names, when Accord can open it itself.
 ///
 /// This takes Discord's web links, `discord://-/...` app links, and the
-/// same paths under `yapfast://` for a caller handing a link to Yapfast.
-/// It deliberately leaves pages Yapfast has no screen for, such as the
+/// same paths under `yapfast://` for a caller handing a link to Accord.
+/// It deliberately leaves pages Accord has no screen for, such as the
 /// shop and server templates, for their own handling or the browser.
 pub fn parse(link: &str) -> Option<Route> {
     parse_written(link).map(|(route, _)| route)
@@ -73,8 +73,10 @@ fn route(url: &Url) -> Option<Route> {
     if matches!(
         segments.as_slice(),
         ["oauth2", "authorize"] | ["api", "oauth2", "authorize"]
-    ) && matches!(url.scheme(), "http" | "https" | "discord" | "yapfast")
-    {
+    ) && matches!(
+        url.scheme(),
+        "http" | "https" | "discord" | "accord" | "yapfast"
+    ) {
         if matches!(url.scheme(), "http" | "https") && !web_host(url) {
             return None;
         }
@@ -83,7 +85,7 @@ fn route(url: &Url) -> Option<Route> {
             query: query.to_owned(),
         });
     }
-    if url.scheme() == "yapfast" && url.host_str() == Some("plugin-oauth") {
+    if matches!(url.scheme(), "accord" | "yapfast") && url.host_str() == Some("plugin-oauth") {
         return match segments.as_slice() {
             [plugin] if plugin.len() <= 128 => Some(Route::PluginSignIn {
                 plugin: (*plugin).to_owned(),
@@ -113,7 +115,7 @@ fn route(url: &Url) -> Option<Route> {
             }
             from_segments(&segments)
         }
-        "discord" | "yapfast" => {
+        "discord" | "accord" | "yapfast" => {
             match url.host_str() {
                 Some("-") | None => {}
                 Some(host) => segments.insert(0, host),
@@ -152,7 +154,7 @@ fn from_segments(segments: &[&str]) -> Option<Route> {
         ["invite", code] => invite(code),
         ["gifts", code] => gift(code),
         // Discord's client adds the occurrence of a recurring event as a
-        // third id; Yapfast shows the series.
+        // third id; Accord shows the series.
         ["events", guild, event, occurrence @ ..]
             if snowflake(guild)
                 && snowflake(event)
@@ -203,7 +205,7 @@ fn gift(code: &str) -> Option<Route> {
 }
 
 /// The guild part of a channel link: a server's snowflake, or `@me` for
-/// a DM. Discord's other pseudo-guilds name screens Yapfast has no
+/// a DM. Discord's other pseudo-guilds name screens Accord has no
 /// equivalent for.
 fn place(guild: &str) -> bool {
     guild == "@me" || snowflake(guild)
@@ -356,7 +358,7 @@ mod tests {
     #[test]
     fn leaves_other_pages_and_look_alikes_alone() {
         for link in [
-            // Discord pages with no Yapfast screen behind this router.
+            // Discord pages with no Accord screen behind this router.
             "https://discord.gift/gift",
             "https://discord.com/gifts/not_a_gift_code",
             "https://discord.gift/g-i-f-t",

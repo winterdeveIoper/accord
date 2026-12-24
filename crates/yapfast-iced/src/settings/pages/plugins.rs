@@ -407,7 +407,7 @@ pub enum PluginEvent {
     /// A second passed while the devtools show: the page is read again.
     Tick,
     DevTab(DevTab),
-    /// Applies a plugin's changes to Yapfast's own interface, or not.
+    /// Applies a plugin's changes to Accord's own interface, or not.
     SetLooks {
         id: String,
         on: bool,
@@ -532,7 +532,7 @@ pub enum Sort {
     /// The most processor time in the last ten seconds first.
     CpuNow,
     Memory,
-    /// The most processor time since Yapfast started first.
+    /// The most processor time since Accord started first.
     CpuTotal,
 }
 
@@ -1682,7 +1682,7 @@ impl<'a> Page<'a> {
         if view.installed.is_empty() {
             return vec![form::note(
                 theme,
-                "No plugins are installed. A plugin adds to Yapfast's interface and \
+                "No plugins are installed. A plugin adds to Accord's interface and \
                  to what it does, and installing one is asked about first.",
             )];
         }
@@ -2180,7 +2180,7 @@ impl<'a> Page<'a> {
         let mut parts = vec![
             form::note(
                 theme,
-                "Paste a git URL. Yapfast fetches it, checks what it asks for and \
+                "Paste a git URL. Accord fetches it, checks what it asks for and \
                  shows you before anything is stored or run.",
             ),
             row![
@@ -2612,7 +2612,7 @@ impl<'a> Page<'a> {
                 .description(
                     "A small line with the plugin's name over its cards under messages, its \
                      notices, dialogs and picker tabs, and under words it styled. Off, they \
-                     look as Yapfast's own, and pointing at one names its plugin.",
+                     look as Accord's own, and pointing at one names its plugin.",
                 )
                 .view(look)]
                 .into_iter()
@@ -2863,7 +2863,7 @@ impl<'a> Page<'a> {
     }
 
     /// What a plugin's code costs: the processor time and calls of the last
-    /// ten seconds and since Yapfast started, and its memory against its cap.
+    /// ten seconds and since Accord started, and its memory against its cap.
     #[cfg(feature = "plugins")]
     fn usage_section(self, theme: &Theme, plugin: &Installed) -> Element<'a, Message> {
         let usage = &plugin.usage;
@@ -2905,7 +2905,7 @@ impl<'a> Page<'a> {
                 ),
             ),
             line(
-                "Since Yapfast started",
+                "Since Accord started",
                 format!(
                     "{} \u{b7} {} calls",
                     processor(usage.cpu),
@@ -2929,7 +2929,7 @@ impl<'a> Page<'a> {
 
     /// The Discord routes of a plugin's that came close to Discord's rate
     /// limits this session, reached them or went over, the worst first: how
-    /// often it asked, how many requests Yapfast held back to stay inside
+    /// often it asked, how many requests Accord held back to stay inside
     /// the limit, and how many Discord refused. None while none did.
     #[cfg(feature = "plugins")]
     fn rates_section(self, theme: &Theme, plugin: &Installed) -> Option<Element<'a, Message>> {
@@ -3302,7 +3302,7 @@ impl<'a> Page<'a> {
         section(theme, "REMOVE", [list_card(theme, vec![body])])
     }
 
-    /// What the plugin changes in Yapfast's own interface, each change said
+    /// What the plugin changes in Accord's own interface, each change said
     /// in words, those refused with why, and the switch that turns them off
     /// while it keeps running.
     #[cfg(feature = "plugins")]
@@ -3322,7 +3322,7 @@ impl<'a> Page<'a> {
         }
         let on = !self.cx.layout.plugin_looks_off.contains(&plugin.id);
         let switch = form::switch(
-            "Apply its changes to Yapfast's look",
+            "Apply its changes to Accord's look",
             on,
             Some(plugin_message(PluginEvent::SetLooks {
                 id: plugin.id.clone(),
@@ -3332,7 +3332,7 @@ impl<'a> Page<'a> {
         .description(
             "Colours, sizes, menu rows and parts. Sign-in, security questions, \
                  dialogs that ask for your consent and this page always show \
-                 Yapfast's own look.",
+                 Accord's own look.",
         )
         .view(self.cx.look);
         let mut lines: Vec<Element<'a, Message>> = Vec::new();
@@ -3562,7 +3562,7 @@ impl<'a> Page<'a> {
         let Some(plugin) = view.plugin(id) else {
             return form::page([form::note(theme, "That plugin isn't installed.")]);
         };
-        // Whose page it is, so nothing on it passes for Yapfast's own.
+        // Whose page it is, so nothing on it passes for Accord's own.
         let mut parts: Vec<Element<'a, Message>> = vec![self.page_head(
             theme,
             format!("{} settings", plugin.name),
@@ -4508,10 +4508,10 @@ fn helper_line<'a>(theme: &Theme, helper: &Helper) -> Option<Element<'a, Message
         },
         Helper::Stopped => return None,
         Helper::Missing => {
-            "The yapfast-plugins helper isn't beside Yapfast, so no plugin can run here.".to_owned()
+            "The yapfast-plugins helper isn't beside Accord, so no plugin can run here.".to_owned()
         }
         Helper::Crashed => {
-            "The helper crashed three times in a minute, so plugins stay off until Yapfast restarts."
+            "The helper crashed three times in a minute, so plugins stay off until Accord restarts."
                 .to_owned()
         }
     };
@@ -4689,7 +4689,7 @@ fn refused_settings<'a>(theme: &Theme, plugin: &Installed) -> Option<Element<'a,
                         .color(theme.danger),
                     form::note(
                         theme,
-                        format!("Yapfast refused the plugin's manifest: {why}. The plugin's author can fix it."),
+                        format!("Accord refused the plugin's manifest: {why}. The plugin's author can fix it."),
                     ),
                 ]
                 .spacing(4)

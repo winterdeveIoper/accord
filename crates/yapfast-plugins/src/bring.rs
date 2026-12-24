@@ -645,7 +645,7 @@ pub enum How {
 }
 
 impl Spec {
-    /// Reads an `import` object. A rule this Yapfast doesn't know is left out
+    /// Reads an `import` object. A rule this Accord doesn't know is left out
     /// rather than the whole map refused: a port's listing never fails on it.
     pub fn parse(json: &Json) -> Result<Spec, String> {
         let object = json.as_object().ok_or("`import` isn't an object")?;
@@ -1035,7 +1035,7 @@ pub struct Original {
 pub enum Match {
     /// A port in the marketplace, by its listing's index.
     Port(usize),
-    /// Yapfast does it itself, by the built-in's index.
+    /// Accord does it itself, by the built-in's index.
     BuiltIn(usize),
     /// Nothing yet.
     Missing,

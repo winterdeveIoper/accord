@@ -15,7 +15,7 @@ const PLUGIN_FILE_LIMIT: u64 = yapfast_plugin_api::call::SendMessage::MAX_FILE_B
 impl Application {
     /// Carries out a call only the application can, and says what it answered.
     ///
-    /// Each one wraps something Yapfast already does: the token, the rate
+    /// Each one wraps something Accord already does: the token, the rate
     /// limiter and the confirmation of a link stay where they are, and the
     /// plugin only names what it wants.
     pub(in crate::application) fn plugins_call(
@@ -412,7 +412,7 @@ impl Application {
             }
             AppCall::Reactors { room, message } => {
                 // The reactions a message has are held for the conversation on
-                // screen, which is the one whose messages Yapfast keeps.
+                // screen, which is the one whose messages Accord keeps.
                 if self.state.message(&message).is_none()
                     || self.state.room_of(&message).map(String::as_str) != Some(room.as_str())
                 {
@@ -787,7 +787,7 @@ impl Application {
             || self.state.is_category(place)
     }
 
-    /// A place a plugin names as Yapfast's own lists hold it: a server by the
+    /// A place a plugin names as Accord's own lists hold it: a server by the
     /// bare guild every surface sends is `discord:<guild>` there; a room, a
     /// folder or a category is already that.
     pub(crate) fn plugin_place(&self, place: &str) -> String {
@@ -842,11 +842,11 @@ impl Application {
         }
     }
 
-    /// Whether this Yapfast can change a Discord account at all: it is linked,
+    /// Whether this Accord can change a Discord account at all: it is linked,
     /// and the window isn't showing the preview that has no account behind it.
     pub(super) fn ready_for_discord(&self) -> Result<(), String> {
         if self.state.preview || self.state.discord_user.is_none() {
-            return Err("this Yapfast has no Discord account signed in".to_owned());
+            return Err("this Accord has no Discord account signed in".to_owned());
         }
         Ok(())
     }

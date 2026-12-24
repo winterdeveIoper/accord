@@ -1,4 +1,4 @@
-//! Discord's messages, profiles, embeds and members as Yapfast's chat shows
+//! Discord's messages, profiles, embeds and members as Accord's chat shows
 //! them.
 
 use super::{channels::SharedPreviews, *};
@@ -654,7 +654,7 @@ pub(super) fn send_topic(
     });
 }
 
-/// A channel's topic, from Discord's markup, as Yapfast shows it.
+/// A channel's topic, from Discord's markup, as Accord shows it.
 fn topic(
     discord: &Discord,
     server: Option<&yapfast_discord::ready::Server>,
@@ -676,7 +676,7 @@ pub(super) fn forum_topic(discord: &Discord, guild: &str, forum: &str) -> Option
     Some(topic(discord, Some(server), &raw))
 }
 
-/// A message's body as Yapfast shows it, and who and what it mentions there.
+/// A message's body as Accord shows it, and who and what it mentions there.
 pub(super) fn rendered(
     discord: &Discord,
     server: Option<&yapfast_discord::ready::Server>,
@@ -769,7 +769,7 @@ pub(super) fn mention_groups(discord: &Discord, room: &str) -> Vec<MentionGroup>
     groups
 }
 
-/// A Discord profile as Yapfast's profile card shows it, with the server's role
+/// A Discord profile as Accord's profile card shows it, with the server's role
 /// names, colours and names known now.
 /// A profile's badges, as the card shows them.
 pub(super) fn chat_badges(badges: Vec<yapfast_discord::profile::Badge>) -> Vec<ProfileBadge> {
@@ -946,7 +946,7 @@ fn button_emoji(row: &yapfast_discord::components::Row) -> Vec<&str> {
         .collect()
 }
 
-/// A message's components as Yapfast shows them, their mentions written as
+/// A message's components as Accord shows them, their mentions written as
 /// names.
 pub(super) fn chat_card(
     discord: &Discord,
@@ -1035,7 +1035,7 @@ pub(super) fn chat_card(
     }
 }
 
-/// An embed as Yapfast shows it, its mentions written as names.
+/// An embed as Accord shows it, its mentions written as names.
 pub(super) fn chat_embed(
     discord: &Discord,
     server: Option<&yapfast_discord::ready::Server>,
@@ -1121,7 +1121,7 @@ mod tests {
     use super::*;
 
     /// Discord serves an animated emoji as a GIF and a still one as a PNG, so
-    /// the address is what gives Yapfast an animation to draw at all.
+    /// the address is what gives Accord an animation to draw at all.
     #[test]
     fn an_animated_emoji_is_asked_for_as_a_gif() {
         let moving = emoji_in("hi <a:party:7>");

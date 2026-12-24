@@ -246,7 +246,7 @@ pub struct App {
     pub server_dialogs: crate::server_dialogs::Dialogs,
     /// What's chosen in an event's, gift's or authorization's dialog.
     pub link_dialogs: crate::link_dialogs::LinkDialogs,
-    /// Whether Discord heard nobody is using Yapfast.
+    /// Whether Discord heard nobody is using Accord.
     pub away: crate::away::Away,
     /// What streamer mode found and holds (`privacy.rs`).
     pub privacy: crate::privacy::Privacy,
@@ -373,7 +373,7 @@ impl App {
         layout.prefs.apply_language();
         yapfast_core::discord::set_custom_games(&layout.prefs.game_executables);
         layout.prefs.apply_blocked_games();
-        client.share_typing = layout.prefs.share_typing.unwrap_or(true);
+        client.share_typing = layout.prefs.share_typing.unwrap_or(false);
         // The window opens at its size in the desktop's pixels whatever the
         // zoom, and its layout gets fewer.
         let zoom = yapfast_core::zoom::saved(layout.zoom);
@@ -598,7 +598,7 @@ impl App {
             })
             .collect();
         self.client.app.add_plugin_names(names);
-        // A plugin whose changes to Yapfast's look the person turned off
+        // A plugin whose changes to Accord's look the person turned off
         // keeps its rows and buttons.
         crate::plugins_ui::without_looks(&mut manifests, &self.layout.plugin_looks_off);
         // A menu row that follows one of its plugin's settings shows only

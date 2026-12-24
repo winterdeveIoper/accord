@@ -4,7 +4,7 @@
 //!
 //! What a plugin *is* — its manifest, its settings, the store it is installed
 //! into, what it may do and reach, and what the Plugins page shows — is
-//! `yapfast-plugins`, which knows about plugins and nothing about Yapfast. What
+//! `yapfast-plugins`, which knows about plugins and nothing about Accord. What
 //! is here is the other half: [`state::PluginState`] holds a session's plugins
 //! and answers for them, [`world`] hands a plugin the application's own state as
 //! the value the wire carries, [`audio`] gives it the sounds and recordings only
@@ -58,8 +58,8 @@ pub fn load_from_environment() -> Vec<Found> {
 
 /// Safe mode's watch over the run (`safe_mode`): a panic is written into
 /// the record with the plugin it happened in, and on Linux a signal that
-/// ends Yapfast (a logout, a shutdown, Ctrl+C) while nothing hangs ends the
-/// record cleanly, so a computer turned off with Yapfast open doesn't ask
+/// ends Accord (a logout, a shutdown, Ctrl+C) while nothing hangs ends the
+/// record cleanly, so a computer turned off with Accord open doesn't ask
 /// about plugins at the next start. Called once, before the window opens.
 pub fn watch_the_run() {
     safe_mode::watch_panics();

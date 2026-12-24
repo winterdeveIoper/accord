@@ -646,7 +646,7 @@ pub fn chat_right(app: &App) -> f32 {
 }
 
 /// A plugin's side panel (`aside`), while one draws and nothing of
-/// Yapfast's shows beside the conversation.
+/// Accord's shows beside the conversation.
 #[cfg(feature = "plugins")]
 fn plugin_aside(app: &App) -> Option<Element<'_, Message>> {
     plugin_aside_shown(app)

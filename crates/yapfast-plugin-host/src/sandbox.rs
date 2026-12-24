@@ -24,7 +24,7 @@
 //!
 //! Windows has no call a process confines itself with, so there the strong
 //! walls (an AppContainer token, a job object with a memory ceiling that ends
-//! with Yapfast) are built by the parent when it starts the helper, and the
+//! with Accord) are built by the parent when it starts the helper, and the
 //! helper reads them back from the kernel and reports them, then does to
 //! itself what it can: Low integrity, no privileges, the process mitigation
 //! policies ([`windows`]). The report's shape is the same on both, so the
@@ -470,7 +470,7 @@ pub fn diagnose(path: &Path, error: &std::io::Error) -> String {
 /// (`WRITE_OWNER`) or grant on it (`WRITE_DAC`), and whether the store reads
 /// with each token step tried on a copy (Low integrity; privileges removed
 /// with and without bypass traverse checking; both). It changes nothing. Run
-/// it from an ordinary (not elevated) terminal, as Yapfast runs.
+/// it from an ordinary (not elevated) terminal, as Accord runs.
 pub fn diag(arguments: Vec<String>) -> i32 {
     let [store, cache] = arguments.as_slice() else {
         eprintln!("usage: yapfast-plugins sandbox-diag STORE CACHE");

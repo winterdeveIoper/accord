@@ -5,7 +5,7 @@
 //! popouts, cards, tooltips) stay solid ([`crate::theme::Theme::see_through`]).
 //!
 //! The window is made transparent only while the amount is above 0, so the
-//! default window is drawn as before. The blur is the desktop's: Yapfast
+//! default window is drawn as before. The blur is the desktop's: Accord
 //! asks for it through the root crate's [`crate::Desktop::blur_behind`],
 //! by the protocol each system offers, and where none does the frosted
 //! finish shows alone over the clear window.
@@ -49,7 +49,7 @@ pub struct SeeThrough {
     /// off, the person's own below, solid included, on every theme.
     pub follow_theme: bool,
     /// How much of the desktop shows through the grounds, in percent; 0 is
-    /// the solid window Yapfast always had.
+    /// the solid window Accord always had.
     pub amount: u8,
     pub look: Look,
     /// The frost's light wash over the blur, in percent.

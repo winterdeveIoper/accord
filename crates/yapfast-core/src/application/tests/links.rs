@@ -1,4 +1,4 @@
-//! Links Yapfast opens itself: invites, events, gifts and authorizations.
+//! Links Accord opens itself: invites, events, gifts and authorizations.
 
 use super::*;
 

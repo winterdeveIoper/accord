@@ -1,4 +1,4 @@
-//! The REST calls plugins' curated actions need that Yapfast's own interface
+//! The REST calls plugins' curated actions need that Accord's own interface
 //! doesn't make, each as Discord's client sends it. Round 14b.
 
 use super::*;

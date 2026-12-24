@@ -2,7 +2,7 @@ use super::*;
 use crate::bridge::more_calls::{self, MoreCall};
 use yapfast_plugin_api::message::InputEvent;
 
-/// A plugin that may change Yapfast's layout.
+/// A plugin that may change Accord's layout.
 const STRIPPER: &str = r#"{"api":2,"id":"com.example.strip","name":"Strip","version":"1.0.0",
     "script":"plugin.js","permissions":{"capabilities":["ui.modify"]}}"#;
 

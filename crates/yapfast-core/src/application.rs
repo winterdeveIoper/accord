@@ -77,7 +77,10 @@ pub use cosmetics::Cosmetics;
 pub use forum::{ForumInfo, ForumPost, ForumPosts, ForumView};
 pub use gifs::{AskedPicture, GifPicker, GifPicture, GifView};
 pub use gift::GiftDialog;
-pub use interactions::{InteractionModal, Interactions, ModalField, SelectChoice, SelectMenu};
+pub use interactions::{
+    CHECKBOX, FILE_UPLOAD, InteractionModal, Interactions, ModalField, SelectChoice, SelectMenu,
+    TEXT_DISPLAY, TEXT_INPUT, UNSUPPORTED,
+};
 pub use join::{CreateServerDialog, InlineInvite, JoinDialog, SERVER_NAME_LIMIT};
 pub use link_prompts::{EventPrompt, GiftPrompt, OAuthPrompt, permission_names};
 pub use members::{BAN_HISTORY, RoleChoice, TIMEOUT_TIMES};
@@ -143,7 +146,7 @@ const ARE_TYPING: &str = " are typing...";
 /// Discord's client starts a slowmode's wait this much past its length.
 const SLOWMODE_MARGIN_MS: u64 = 100;
 
-const STOPPED: &str = "The connection has stopped. Restart Yapfast to restore your session.";
+const STOPPED: &str = "The connection has stopped. Restart Accord to restore your session.";
 
 /// Reactions offered before someone has used any, in order, outside
 /// Discord.
@@ -202,7 +205,7 @@ pub struct NewDm {
 /// Linking a Discord account by QR code or token, while it's under way.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub enum DiscordLink {
-    /// Yapfast is asking Discord for a code.
+    /// Accord is asking Discord for a code.
     Starting,
     /// Waiting for Discord to confirm the login, including the first Gateway READY.
     Checking,
@@ -224,7 +227,7 @@ pub enum DiscordLink {
 /// [`Action::OpenKeyringGuide`].
 pub const KEYRING_GUIDE: &str = "https://yapfast.com/docs/keyring/";
 
-/// Why Yapfast stopped reconnecting to Discord.
+/// Why Accord stopped reconnecting to Discord.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct DiscordStopped {
     /// What happened and what to do, in words for the person.
@@ -351,7 +354,7 @@ pub struct Peek {
     /// Oldest first; `None` while they're on their way.
     pub messages: Option<Result<Vec<ChatMessage>, String>>,
 }
-/// The most of this account's recent mentions Yapfast keeps, which is all
+/// The most of this account's recent mentions Accord keeps, which is all
 /// Discord's page sends.
 pub const RECENT_MENTIONS: usize = 100;
 
@@ -572,7 +575,7 @@ pub struct ProfileView {
     pub large: bool,
     /// The rest of a Discord profile is on its way.
     pub loading: bool,
-    /// It shows the profile Yapfast kept from before while Discord's comes.
+    /// It shows the profile Accord kept from before while Discord's comes.
     pub kept: bool,
     /// Why Discord didn't give the rest.
     pub note: Option<String>,
@@ -687,7 +690,7 @@ pub struct AppState {
     pub voice: voice::State,
     /// Discord is linked on this device and connected.
     pub discord_online: bool,
-    /// Discord's connection ended and Yapfast stopped reconnecting, while
+    /// Discord's connection ended and Accord stopped reconnecting, while
     /// it stays so.
     pub discord_stopped: Option<DiscordStopped>,
     pub call_regions: Option<Result<Vec<chat::VoiceRegion>, String>>,
@@ -781,7 +784,7 @@ pub struct AppState {
     pub discord_accounts: Vec<chat::DiscordAccount>,
     pub discord_active: String,
     pub manage_accounts: Option<ManageAccounts>,
-    /// Yapfast skipped remote logout for the last account unlinked. The
+    /// Accord skipped remote logout for the last account unlinked. The
     /// sign-in screen explains why until linking starts again.
     pub discord_session_kept: bool,
     pub add_friend: Option<AddFriend>,
@@ -805,7 +808,7 @@ pub struct AppState {
     pub status_editor: Option<StatusEditor>,
     /// Whether Discord channels hidden from this account are listed, locked.
     pub show_hidden_channels: bool,
-    /// Reading a Discord channel in Yapfast marks it read on Discord too.
+    /// Reading a Discord channel in Accord marks it read on Discord too.
     pub sync_discord_reads: bool,
     /// Whether a new reply notifies the person it replies to, until it's
     /// switched for that reply.
@@ -1013,10 +1016,10 @@ pub struct AppState {
     /// reports them ([`Action::FixedPanes`]): what `ui.fold_panes` refuses.
     pub fixed_panes: Vec<(String, String)>,
     /// What the window last said of the person's absence
-    /// ([`Action::Inactive`]): since when nobody has used Yapfast, or `None`
+    /// ([`Action::Inactive`]): since when nobody has used Accord, or `None`
     /// for someone using it, and whether idle may show.
     pub away_told: Option<(Option<u64>, bool)>,
-    /// Since when Discord was told nobody is using Yapfast, as the plugins'
+    /// Since when Discord was told nobody is using Accord, as the plugins'
     /// `presence.idle_options` left it: `stay` keeps it past the window's
     /// return until `presence.wake`.
     pub away_since: Option<u64>,
@@ -1153,7 +1156,7 @@ pub struct AppState {
     pub voice_message: Option<chat::VoicePlayback>,
     /// Active voice message being recorded in the composer.
     pub voice_recording: Option<VoiceRecording>,
-    /// How fast and loud voice messages play, until Yapfast closes.
+    /// How fast and loud voice messages play, until Accord closes.
     pub voice_tuning: chat::VoiceTuning,
     /// The profile card that's open, shared as [`Self::panel_profile`] is.
     pub profile: Option<Arc<ProfileView>>,
@@ -1204,7 +1207,7 @@ impl AppState {
             .find(|room| Some(&room.id) == self.selected.as_ref())
     }
 
-    /// Whether Yapfast can show the place one of Discord's links names, as
+    /// Whether Accord can show the place one of Discord's links names, as
     /// the action it maps to would; the browser opens the rest, such as a
     /// server the account isn't in, or any link while Discord is offline.
     #[cfg(feature = "discord")]
@@ -1632,7 +1635,7 @@ impl AppState {
         }
     }
 
-    /// Someone in the selected room, as far as Yapfast knows them: listed, found by a
+    /// Someone in the selected room, as far as Accord knows them: listed, found by a
     /// search, holding a role on show, writing lately, or only mentioned.
     pub fn person(&self, user: &str) -> Option<ChatMember> {
         let known = self
@@ -2012,7 +2015,7 @@ impl AppState {
             .is_some_and(|room| !room.voice || self.voice_chat)
     }
 
-    /// Who is in the selected DM besides this account, as far as Yapfast knows:
+    /// Who is in the selected DM besides this account, as far as Accord knows:
     /// the other person, or a group's members once they're listed.
     fn dm_people(&self) -> HashSet<&str> {
         let room = self.selected_room();
@@ -2950,7 +2953,7 @@ pub enum Action {
     /// Put a mention of someone in the open channel's composer.
     MentionPerson(String),
     /// Open the DM with someone and start its call, starting the DM first
-    /// with a friend Yapfast has none with.
+    /// with a friend Accord has none with.
     CallPerson(String),
     /// Open a dialog about a member of a Discord server, by its server id
     /// or one of its channels' room ids, when this account may. With
@@ -3056,7 +3059,7 @@ pub enum Action {
     /// The panes the theme keeps from folding (`sidebar`, `members`), each
     /// with why, as the window reads its layout.
     FixedPanes(Vec<(String, String)>),
-    /// Nobody has used Yapfast since then, in Unix milliseconds, or someone is
+    /// Nobody has used Accord since then, in Unix milliseconds, or someone is
     /// using it again; and whether that may show Discord idle.
     Inactive {
         since: Option<u64>,
@@ -3133,7 +3136,7 @@ pub enum Action {
     /// pictures arrive, and a profile's effect once the profile is fetched
     /// again.
     SetCosmetics(Cosmetics),
-    /// Mark Discord channels read on Discord when reading them in Yapfast.
+    /// Mark Discord channels read on Discord when reading them in Accord.
     SyncDiscordReads(bool),
     /// Accept the selected Discord message request, or ignore it.
     AnswerRequest(bool),
@@ -3195,9 +3198,9 @@ pub struct ActivityButtonPress {
 pub enum Effect {
     Start(chat::Start),
     Backend(Command),
-    /// Notify the person of a new message, if they aren't looking at Yapfast.
+    /// Notify the person of a new message, if they aren't looking at Accord.
     Notify(chat::Alert),
-    /// Play one of Yapfast's sounds, as the person set them.
+    /// Play one of Accord's sounds, as the person set them.
     Sound(crate::sounds::Sound),
     /// [`Effect::Sound`] at a share of its loudness, from 0 to 1: a plugin's
     /// `audio.play_builtin` at its volume.
@@ -3217,7 +3220,7 @@ pub enum Effect {
     KeepDiscordLoginInFile,
     /// Open this web page in the browser.
     OpenPage(String),
-    /// Ask before opening this address outside Yapfast, as a masked link
+    /// Ask before opening this address outside Accord, as a masked link
     /// does: a Rich Presence button's, which Discord's client opens as
     /// untrusted.
     AskToOpen(String),
@@ -6789,7 +6792,7 @@ impl Application {
             Event::LoggedOut => {
                 // Signing out stops the helper too: what it was granted names
                 // the account, and the state reset takes the plugin system
-                // with it. A plugin runs again once Yapfast reopens plugins.
+                // with it. A plugin runs again once Accord reopens plugins.
                 #[cfg(feature = "plugins")]
                 if let Some(mut plugins) = self.state.plugins.take() {
                     plugins.shutdown();
@@ -7084,9 +7087,9 @@ impl Application {
     /// The `count` reactions to offer first, by picker key. In a Discord
     /// room, as Discord's client offers them: the account's reaction
     /// frecency, which all its clients share (Discord seeds an account with
-    /// none), then those this device adds most, which Yapfast doesn't tell
+    /// none), then those this device adds most, which Accord doesn't tell
     /// Discord of, then Discord's 💯 😆 💖. Elsewhere this device's, then
-    /// the defaults. Only emoji that may be used here and that Yapfast draws
+    /// the defaults. Only emoji that may be used here and that Accord draws
     /// are offered, as Discord's client filters its own; a custom emoji
     /// from a server this account left would be an empty square.
     pub fn frequent_reactions(&self, count: usize) -> Vec<String> {

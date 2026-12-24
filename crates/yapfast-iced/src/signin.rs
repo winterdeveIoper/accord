@@ -378,7 +378,7 @@ pub fn view<'a>(cx: Ctx<'a>) -> Element<'a, Message> {
     )
     .style(scrollbar(theme))
     .height(Length::Fill);
-    let wordmark = container(text("Yapfast").size(24).font(BOLD).color(theme.accent))
+    let wordmark = container(text("Accord").size(24).font(BOLD).color(theme.accent))
         .padding(Padding {
             top: 24.0,
             right: 0.0,
@@ -398,7 +398,7 @@ fn discord_form<'a>(cx: Ctx<'a>) -> Element<'a, Message> {
     let theme = cx.look.theme;
     let state = cx.state;
     let mut form = column![
-        title(theme, tr("Sign in to Yapfast")),
+        title(theme, tr("Sign in to Accord")),
         text(tr("Link your Discord account with your phone."))
             .color(theme.secondary)
             .align_x(Alignment::Center)
@@ -443,7 +443,7 @@ pub(crate) fn link_panel<'a>(ctx: crate::ctx::Ctx<'a>) -> Element<'a, Message> {
                 .font(BOLD)
                 .color(theme.text),
             text(
-                tr("Yapfast keeps your login in the system keyring, and none is running. It can keep it in a file that only your user can read instead.")
+                tr("Accord keeps your login in the system keyring, and none is running. It can keep it in a file that only your user can read instead.")
             )
             .size(14)
             .color(theme.secondary)
@@ -477,7 +477,7 @@ pub(crate) fn link_panel<'a>(ctx: crate::ctx::Ctx<'a>) -> Element<'a, Message> {
                 row![
                     ctx.look.glyph(Icon::TriangleAlert, 18, theme.danger),
                     text(tr(
-                        "Discord doesn't allow apps like Yapfast on personal accounts. \
+                        "Discord doesn't allow apps like Accord on personal accounts. \
                          Linking puts your account at some risk of being suspended."
                     ))
                     .size(14)
@@ -502,7 +502,7 @@ pub(crate) fn link_panel<'a>(ctx: crate::ctx::Ctx<'a>) -> Element<'a, Message> {
             if ctx.state.discord_session_kept {
                 panel = panel.push(
                     text(tr(
-                        "Yapfast forgot this login locally without asking Discord to sign out the original app."
+                        "Accord forgot this login locally without asking Discord to sign out the original app."
                     ))
                     .size(14)
                     .color(theme.secondary)
@@ -587,7 +587,7 @@ pub(crate) fn link_panel<'a>(ctx: crate::ctx::Ctx<'a>) -> Element<'a, Message> {
                 .color(theme.text),
             text(tr(
                 "Discord wants to check you're a person before it links your account. \
-                 Yapfast opened the check in your browser; linking finishes once it's \
+                 Accord opened the check in your browser; linking finishes once it's \
                  solved."
             ))
             .size(14)
@@ -689,7 +689,7 @@ fn matrix_form<'a>(cx: Ctx<'a>) -> Element<'a, Message> {
             .on_submit(Message::SignIn(Event::Login));
     }
     let mut form = column![
-        title(theme, tr("Sign in to Yapfast")),
+        title(theme, tr("Sign in to Accord")),
         text(tr("Use your existing Matrix account."))
             .color(theme.secondary)
             .align_x(Alignment::Center)
@@ -789,7 +789,7 @@ pub fn verify_banner<'a>(cx: Ctx<'a>) -> Option<Element<'a, Message>> {
                         .font(BOLD)
                         .color(theme.text),
                     text(tr(
-                        "Use your Matrix recovery key, or verify Yapfast in another client \
+                        "Use your Matrix recovery key, or verify Accord in another client \
                          and check again."
                     ))
                     .size(14)

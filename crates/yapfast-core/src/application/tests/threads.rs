@@ -89,7 +89,7 @@ fn discord_threads_open_once_listed() {
     app.apply(discord_event(snapshot(&[], &[], None)));
     app.dispatch(Action::Navigate(Navigation::Server("discord:10".into())));
     app.dispatch(Action::SelectRoom("discord:10:21".into()));
-    // A thread this account isn't in isn't listed: Yapfast asks for it.
+    // A thread this account isn't in isn't listed: Accord asks for it.
     let effects = app.dispatch(Action::Open("discord:10:30".into()));
     assert!(matches!(
         effects.as_slice(),

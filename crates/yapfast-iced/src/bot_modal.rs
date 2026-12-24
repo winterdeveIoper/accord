@@ -1,7 +1,7 @@
 //! An app's form (modal): its title, then its parts in order (text to read,
 //! a line or a paragraph to write, a select menu, radio buttons,
 //! checkboxes, a checkbox of its own, files to upload, or a note for a part
-//! Yapfast can't fill), why it failed, and Cancel and Submit. What it holds
+//! Accord can't fill), why it failed, and Cancel and Submit. What it holds
 //! and sends is the core's (`SetModalField`, `OpenModalSelect`,
 //! `AddModalFiles`, `RemoveModalFile`, `SubmitModal`, `CloseModal`); the
 //! window keeps only the paragraphs' editors and the text laid out, which
@@ -198,7 +198,7 @@ impl<'a> View<'a> {
         if !modal.supported {
             fields = fields.push(crate::form::error(
                 theme,
-                tr("This form has a part Yapfast can't fill yet. Use it in Discord."),
+                tr("This form has a part Accord can't fill yet. Use it in Discord."),
             ));
         }
         let mut body = column![
@@ -282,7 +282,7 @@ impl<'a> View<'a> {
                 ),
                 None => Space::new().into(),
             },
-            UNSUPPORTED => text(tr("Yapfast can't fill this part yet."))
+            UNSUPPORTED => text(tr("Accord can't fill this part yet."))
                 .size(14)
                 .color(theme.secondary)
                 .into(),

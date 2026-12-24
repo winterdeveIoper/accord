@@ -50,7 +50,7 @@ pub const ITALIC: Font = Font {
 };
 
 /// The family name of the Twemoji font `crates/yapfast-iced/build.rs` makes.
-pub const TWEMOJI: &str = "Yapfast Twemoji";
+pub const TWEMOJI: &str = "Accord Twemoji";
 
 const DM_SANS: &[u8] = include_bytes!("../../../assets/fonts/dm-sans/DMSans[opsz,wght].ttf");
 /// Its italic, for Markdown's emphasis.
@@ -186,7 +186,7 @@ fn fc_match(args: &[&str]) -> Option<String> {
     None
 }
 
-/// `fc-match` without `LD_LIBRARY_PATH`: the libraries Yapfast was started
+/// `fc-match` without `LD_LIBRARY_PATH`: the libraries Accord was started
 /// to find, as from its development shell or the Nix package's wrapper, are
 /// other versions than the system's `fc-match` was built for, and it exits
 /// at once on them ("undefined symbol: FcConfigSetWarningFlags").
@@ -358,7 +358,7 @@ fn alias(language: &'static str) -> &'static &'static str {
     if let Some((_, alias)) = aliases.iter().find(|(known, _)| *known == language) {
         return alias;
     }
-    let name: &'static str = Box::leak(format!("Yapfast fallback {language}").into_boxed_str());
+    let name: &'static str = Box::leak(format!("Accord fallback {language}").into_boxed_str());
     let alias: &'static &'static str = Box::leak(Box::new(name));
     aliases.push((language, alias));
     alias
@@ -1085,7 +1085,7 @@ pub enum ThemeFontError {
 impl std::fmt::Display for ThemeFontError {
     fn fmt(&self, formatter: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         formatter.write_str(match self {
-            Self::NotAFont => "isn't a font Yapfast can draw with",
+            Self::NotAFont => "isn't a font Accord can draw with",
             Self::Unnamed => "has no family name to draw it by",
         })
     }
@@ -1117,7 +1117,7 @@ fn theme_fonts() -> &'static Mutex<ThemeFonts> {
     THEME_FONTS.get_or_init(Mutex::default)
 }
 
-/// Loads a checked installed-theme font directly into Yapfast's custom
+/// Loads a checked installed-theme font directly into Accord's custom
 /// cosmic-text font system and returns the iced face that selects it.
 ///
 /// The family is read the same way fontdb does: an English typographic family
@@ -1447,7 +1447,7 @@ mod tests {
         }
     }
 
-    /// fontconfig's program runs without the library path Yapfast was
+    /// fontconfig's program runs without the library path Accord was
     /// started with, whose libraries it can't link against.
     #[cfg(not(windows))]
     #[test]

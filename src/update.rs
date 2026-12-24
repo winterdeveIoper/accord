@@ -21,7 +21,8 @@ pub mod signature;
 
 /// Where Yapfast's releases are listed. Thirty reach the newest stable release
 /// behind a run of nightlies.
-const RELEASES: &str = "https://api.github.com/repos/yapfast/yapfast/releases?per_page=30";
+/// None while Accord publishes none: Yapfast's would replace Accord with Yapfast.
+const RELEASES: Option<&str> = None;
 
 /// Where a release's page is, for the browser to open: only this project's.
 const PAGES: &str = "https://github.com/yapfast/yapfast/releases/";
@@ -460,8 +461,11 @@ pub(crate) fn client() -> Result<reqwest::Client, String> {
 /// Asks GitHub for the releases: one request, with no account or identifier
 /// beyond the program's name and version.
 pub async fn check() -> Result<Vec<Release>, String> {
+    let Some(releases) = RELEASES else {
+        return Ok(Vec::new());
+    };
     let response = client()?
-        .get(RELEASES)
+        .get(releases)
         .header("Accept", "application/vnd.github+json")
         .timeout(std::time::Duration::from_secs(20))
         .send()

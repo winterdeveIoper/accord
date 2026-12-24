@@ -31,7 +31,7 @@ test-fixtures = []
 # The plugin system's state: manifests, the changes they make to the
 # interface and their settings (docs/plugins/interface.md), the registry of
 # what is enabled, the permissions and network gate in front of it, and the
-# bridge to the `yapfast-plugins` helper. Every build Yapfast ships carries
+# bridge to the `yapfast-plugins` helper. Every build Accord ships carries
 # it: `yapfast` defaults to `plugins`, and `yapfast-plugin-host` is a default
 # member only because of it. What the feature buys is the choice of leaving
 # that state out, as `--no-plugins` does for one run: without it there is no
@@ -55,7 +55,7 @@ base64 = { version = "0.23", optional = true }
 # DeepFilterNet 3, through its Rust implementation libDF on tract: Discord
 # voice's noise suppression. The repository's last commit, ported to tract
 # 0.23; see vendor/deep_filter/README.yapfast.md. `default-model` builds the
-# model's weights (MIT/Apache-2.0, 8 MB) into Yapfast.
+# model's weights (MIT/Apache-2.0, 8 MB) into Accord.
 df = { package = "deep_filter", path = "../../vendor/deep_filter", default-features = false, features = ["tract", "default-model"], optional = true }
 directories.workspace = true
 # Unicode's emoji, their names and shortcodes: what `:name` finds and the
@@ -77,7 +77,7 @@ livekit-protocol = "=0.7.9"
 # libDF's frames, at the version it uses.
 ndarray = { version = "0.17", optional = true }
 # The FFT for taking room reverb out of the Discord microphone, and for the
-# room around Yapfast's own sounds; libDF uses it too.
+# room around Accord's own sounds; libDF uses it too.
 realfft = "3.5"
 # RNNoise, a Rust port: Discord voice's other noise suppressor, to compare.
 nnnoiseless = { version = "0.5.2", default-features = false, optional = true }
@@ -115,11 +115,11 @@ x264-src = { path = "../../vendor/x264-src", optional = true }
 ffmpeg-src = { path = "../../vendor/ffmpeg-src", optional = true }
 tempfile.workspace = true
 # A theme from GitHub comes as the .tar.gz archive of one commit; both are
-# versions Yapfast's dependencies already build.
+# versions Accord's dependencies already build.
 flate2 = "1"
 tar = { version = "0.4", default-features = false }
 # A theme's fonts are parsed whole before anything draws with them; the
-# version Yapfast's dependencies already build.
+# version Accord's dependencies already build.
 ttf-parser = "0.25"
 tokio.workspace = true
 tracing.workspace = true
@@ -129,7 +129,7 @@ thorvg-sys = { version = "0.4", default-features = false, features = ["vendored"
 uuid.workspace = true
 url = { workspace = true, optional = true }
 # Levels the voice in LiveKit's calls, and sends the camera from pooled
-# buffers, through Yapfast's patch to its WebRTC bindings.
+# buffers, through Accord's patch to its WebRTC bindings.
 webrtc-sys = "=0.3.35"
 # Holds the camera's video source from those bindings.
 cxx = "1"
@@ -149,7 +149,7 @@ libpulse-binding = { version = "2", default-features = false }
 libpulse-simple-binding = { version = "2", default-features = false }
 
 [target.'cfg(windows)'.dependencies]
-# Yapfast's own sound goes through WASAPI. sysinfo already builds this
+# Accord's own sound goes through WASAPI. sysinfo already builds this
 # version of the crate for Windows.
 windows = { version = "0.62", features = [
     "Win32_Foundation",

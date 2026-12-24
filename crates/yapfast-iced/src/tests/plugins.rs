@@ -291,7 +291,7 @@ fn a_wide_banner_keeps_its_dismiss() {
     }
 }
 
-/// A plugin's menu rows stand as Yapfast's own: each has an icon (the
+/// A plugin's menu rows stand as Accord's own: each has an icon (the
 /// Plugins glyph when it names none), and a toggle is a row with a checkbox
 /// whose choice flips it.
 #[test]
@@ -414,7 +414,7 @@ fn plugin_rows_are_one_section_and_fold_past_the_few() {
     crate::menus::keep_plugin_rows(&app.layout);
 }
 
-/// A plugin's dialog is drawn as Yapfast's own: its title on the first
+/// A plugin's dialog is drawn as Accord's own: its title on the first
 /// line with the close button beside it, no caption over it and no
 /// Dismiss; a dialog without a title takes its plugin's name.
 #[test]
@@ -431,7 +431,7 @@ fn a_plugins_dialog_has_a_title_and_a_close_button_as_yapfasts_own() {
     assert!(shows(&app, "Translate message"), "its title");
     assert!(shows(&app, "Bonjour tout le monde"), "its body");
     assert!(!shows(&app, "Window Test plugin"), "no caption");
-    assert!(!shows(&app, "Dismiss"), "closed by its X, as Yapfast's");
+    assert!(!shows(&app, "Dismiss"), "closed by its X, as Accord's");
     draw(
         &mut app,
         Slot::Dialog,
@@ -475,7 +475,7 @@ fn every_slot_draws_under_its_plugins_name() {
         assert_eq!(rows.len(), 1, "{slot:?}");
         assert_eq!(rows[0].label.as_ref(), label);
         assert_eq!(rows[0].subtitle.as_deref(), Some("Window Test"));
-        assert!(rows[0].separated, "under a line, after Yapfast's own");
+        assert!(rows[0].separated, "under a line, after Accord's own");
     }
     // A section on a person's card.
     draw(
@@ -531,7 +531,7 @@ fn every_slot_draws_under_its_plugins_name() {
     assert!(shows(&app, "Kaomoji go here"), "its tab chosen");
 }
 
-/// A plugin's control among Yapfast's own is named by a tooltip only with
+/// A plugin's control among Accord's own is named by a tooltip only with
 /// "Name the plugin over what it draws" on: its own tooltip says what it says,
 /// without "Name · plugin id", until then.
 #[test]
@@ -558,7 +558,7 @@ fn a_plugins_tooltip_has_no_credit_until_the_credits_are_on() {
 }
 
 /// In a call, a plugin's buttons show in the voice panel and in the call's
-/// own controls, apart from Yapfast's.
+/// own controls, apart from Accord's.
 #[test]
 fn a_plugins_buttons_show_in_the_voice_panel_and_the_call() {
     let (mut app, _data) = super::preview();
@@ -678,7 +678,7 @@ fn the_richer_widgets_draw() {
 
 /// A plugin's colours paint the window, except a text colour that would be
 /// hard to read and except on the screens no plugin may restyle; the person
-/// turns them off on its page and gets Yapfast's own look back.
+/// turns them off on its page and gets Accord's own look back.
 #[test]
 fn a_plugins_colours_apply_except_on_protected_screens() {
     use crate::settings::{Event, PluginEvent, Section};
@@ -705,7 +705,7 @@ fn a_plugins_colours_apply_except_on_protected_screens() {
         app.plugin_ui.as_deref(),
         yapfast_core::plugins::ui::Part::TimelineTyping
     ));
-    // Settings → Plugins shows Yapfast's own look.
+    // Settings → Plugins shows Accord's own look.
     let _ = app.update(crate::app::settings(Event::Open(Section::Plugins)));
     assert_eq!(app.theme.accent, stock.accent, "protected");
     let _ = app.update(crate::app::settings(Event::Open(Section::Account)));
@@ -721,7 +721,7 @@ fn a_plugins_colours_apply_except_on_protected_screens() {
     app.client.app.state.plugin_consent = None;
     let _ = app.update(crate::app::Message::Nothing);
     assert_eq!(app.theme.accent, pink);
-    // Turned off on its page: Yapfast's own look, and its width goes.
+    // Turned off on its page: Accord's own look, and its width goes.
     let _ = app.update(crate::app::settings(Event::Plugin(PluginEvent::SetLooks {
         id: PLUGIN.into(),
         on: false,
@@ -1174,7 +1174,7 @@ fn a_manifest_menu_row_shows_in_the_message_menu() {
         .iter()
         .filter(|row| row.label.eq_ignore_ascii_case("copy text"))
         .collect();
-    assert_eq!(copies.len(), 2, "Yapfast's and the plugin's");
+    assert_eq!(copies.len(), 2, "Accord's and the plugin's");
     let theirs = copies.last().expect("the plugin's copy row");
     assert!(
         !theirs.separated,
@@ -1183,7 +1183,7 @@ fn a_manifest_menu_row_shows_in_the_message_menu() {
     assert_eq!(
         theirs.subtitle.as_deref(),
         Some("Window Test"),
-        "named, as its words are Yapfast's too"
+        "named, as its words are Accord's too"
     );
 }
 
@@ -1412,7 +1412,7 @@ fn a_decoration_hides_its_row_or_its_pictures_and_files() {
 
 /// A plugin's keybind action is offered on the Keybinds page as
 /// "<plugin>: <label>", a binding to it is watched by its own id, and keys
-/// Yapfast already uses are refused for it with a note.
+/// Accord already uses are refused for it with a note.
 #[test]
 fn a_plugins_keybind_action_is_offered_and_refuses_taken_keys() {
     use crate::settings::{Event, Section, keybinds};
@@ -1440,7 +1440,7 @@ fn a_plugins_keybind_action_is_offered_and_refuses_taken_keys() {
         "named by plugin and label"
     );
 
-    // Push to talk's key is Yapfast's: a plugin's action can't have it.
+    // Push to talk's key is Accord's: a plugin's action can't have it.
     let v = Key {
         scancode: 47,
         name: "V".into(),
@@ -1466,7 +1466,7 @@ fn a_plugins_keybind_action_is_offered_and_refuses_taken_keys() {
     assert!(
         shows(
             &app,
-            "Yapfast already uses those keys, so a plugin can't have them. Record others."
+            "Accord already uses those keys, so a plugin can't have them. Record others."
         ),
         "and said so"
     );
@@ -1570,7 +1570,7 @@ fn the_replaced_parts_rows_and_the_last_two_sizes_apply() {
         "a renamed row says whose words they are"
     );
 
-    // The welcome is Yapfast's until the plugin draws, then the plugin's,
+    // The welcome is Accord's until the plugin draws, then the plugin's,
     // credited.
     draw(
         &mut app,
@@ -1603,7 +1603,7 @@ fn a_link_offer_shows_in_the_leaving_dialog_under_its_plugins_name() {
         }],
     });
     let _ = app.sync();
-    assert!(shows(&app, "Leaving Yapfast"), "the dialog still asks");
+    assert!(shows(&app, "Leaving Accord"), "the dialog still asks");
     assert!(shows(&app, "Open in Spotify"));
     assert!(shows(&app, "Offered by the Extras plugin"));
     assert!(
@@ -1620,7 +1620,7 @@ fn a_link_offer_shows_in_the_leaving_dialog_under_its_plugins_name() {
     assert!(app.client.app.state.plugin_link.is_none());
 }
 
-/// The window's title takes a plugin's words after Yapfast's own, and a
+/// The window's title takes a plugin's words after Accord's own, and a
 /// plugin's sound says whose it is while it plays.
 #[test]
 fn the_title_and_a_playing_sound_name_their_plugin() {
@@ -1634,7 +1634,7 @@ fn the_title_and_a_playing_sound_name_their_plugin() {
         suffix: "ready in 1.2 s".into(),
     });
     let title = app.title(iced::window::Id::unique());
-    assert!(title.ends_with("Yapfast · ready in 1.2 s"), "{title}");
+    assert!(title.ends_with("Accord · ready in 1.2 s"), "{title}");
     app.client.app.state.plugin_playing = Some(PlayingShown {
         plugin,
         name: "Extras".into(),
@@ -2350,8 +2350,8 @@ fn the_review_names_the_camera_the_screen_and_link_previews() {
     );
     assert!(present(&app, "Camera and screen"), "a kind of its own");
     for line in [
-        "Can turn on your camera in calls. Yapfast asks only the first time.",
-        "Can share your screen or a window in calls. Yapfast asks only the first time.",
+        "Can turn on your camera in calls. Accord asks only the first time.",
+        "Can share your screen or a window in calls. Accord asks only the first time.",
         "Can request link previews using your Discord account",
         "Connects to example.com",
         "This plugin could send your messages to the site listed below.",

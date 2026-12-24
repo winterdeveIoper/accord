@@ -1,4 +1,4 @@
-//! `yapfast theme new`: a theme's folder, made from Yapfast's template
+//! `yapfast theme new`: a theme's folder, made from Accord's template
 //! (`assets/themes/template/`, built in), with its id, name and author filled in,
 //! one variant, dark or light, and the template's files that variant names.
 //! A new theme can start from another theme's colours instead of the
@@ -94,7 +94,7 @@ pub fn manifest(new: &NewTheme) -> Result<String, String> {
     let quote = |text: &str| Value::String(text.to_owned()).to_string();
     let description = match &new.start {
         Some(start) => format!("{name}, from {}'s colours.", start.from),
-        None => format!("{name}, a theme for Yapfast."),
+        None => format!("{name}, a theme for Accord."),
     };
     // A checkout that turns line ends into CRLF (Git's `core.autocrlf` on
     // Windows) builds the template in with them; a new theme is written with
@@ -199,7 +199,7 @@ pub fn create(folder: &Path, new: &NewTheme) -> Result<Vec<PathBuf>, String> {
 pub fn next_steps(folder: &Path, written: &[PathBuf], report: &check::Report) -> String {
     let shown = folder.display();
     let mut out = format!(
-        "Made {shown} ({} files) from Yapfast's template.\n",
+        "Made {shown} ({} files) from Accord's template.\n",
         written.len()
     );
     out.push_str(&report.text());

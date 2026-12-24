@@ -1,5 +1,5 @@
 //! A plugin's tab strip over (or under) the conversation (`ui.set_tabs`,
-//! `Slot::Tabs`): a browser's tabs in Yapfast's own look. The plugin lists
+//! `Slot::Tabs`): a browser's tabs in Accord's own look. The plugin lists
 //! the tabs; the window draws them, scrolls them, lights the open one, closes
 //! on the X or a middle click, reorders by drag, numbers them for keybinds
 //! and tells the plugin what the person did (`tab_select`, `tab_close`,
@@ -209,7 +209,7 @@ pub fn view<'a>(ctx: Ctx<'a>, tabs: &'a Tabs, place: StripPlace) -> Option<Eleme
             .below();
         tabs_row = tabs_row.push(add);
     }
-    // Across, with the kit's thin bar, as every list of Yapfast's scrolls.
+    // Across, with the kit's thin bar, as every list of Accord's scrolls.
     let tabs_row = scroll_view(
         container(tabs_row)
             .padding(iced::Padding::ZERO.left(PAD).right(PAD))

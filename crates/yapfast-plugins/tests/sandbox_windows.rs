@@ -1,4 +1,4 @@
-//! The walls Yapfast builds around the helper on Windows, tested through the
+//! The walls Accord builds around the helper on Windows, tested through the
 //! real launch: `yapfast-plugins sandbox-check` is started the way `run` is
 //! (AppContainer, job object, inherited pipes), and what it prints says what
 //! the process could still reach.
@@ -24,7 +24,7 @@ fn helper() -> Option<PathBuf> {
 }
 
 /// Runs `sandbox-check` through the real launch with the store and the cache
-/// under `root`, made the way Yapfast makes them (the store plainly, the cache
+/// under `root`, made the way Accord makes them (the store plainly, the cache
 /// plainly too, as an older build left it, so the launch has to label it),
 /// and returns its `key=value` lines and its `missing` lines.
 fn contained_check(program: &Path, root: &Path) -> (BTreeMap<String, String>, Vec<String>) {
@@ -216,7 +216,7 @@ fn the_launched_helper_is_in_an_appcontainer_and_a_job() {
 
 /// The tester's case: the data folder directly under `C:\`. Ignored by
 /// default because it writes there; run with `--ignored` from a terminal that
-/// is not elevated, as Yapfast runs.
+/// is not elevated, as Accord runs.
 #[test]
 #[ignore = "makes a folder directly under C:\\"]
 fn the_launched_helper_is_contained_with_its_data_under_the_drive_root() {
@@ -229,7 +229,7 @@ fn the_launched_helper_is_contained_with_its_data_under_the_drive_root() {
     assert_contained(&values, &missing);
 }
 
-/// The cache's label, made by Yapfast at Medium, in each state it can be
+/// The cache's label, made by Accord at Medium, in each state it can be
 /// found in: missing (made with the label), plain (labelled in place, or
 /// replaced where that is refused), labelled (left alone).
 fn label_the_cache_in(root: &Path) {
@@ -277,7 +277,7 @@ fn the_cache_is_labelled_low_under_the_drive_root() {
     label_the_cache_in(&root.0);
 }
 
-/// The job ends the helper when the handle closes: a Yapfast that crashes
+/// The job ends the helper when the handle closes: a Accord that crashes
 /// takes its helper with it.
 #[test]
 fn closing_the_job_ends_the_helper() {

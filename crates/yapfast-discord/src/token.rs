@@ -1,9 +1,9 @@
-//! The Discord logins live in the OS credential store, next to Yapfast's Matrix
+//! The Discord logins live in the OS credential store, next to Accord's Matrix
 //! session, and never in Matrix. So does the key [`crate::cache`] encrypts
 //! its files with.
 //!
 //! As in Discord's own apps, several accounts are linked on one device, and
-//! one of them is the active account, which Yapfast connects.
+//! one of them is the active account, which Accord connects.
 //! Each account is one credential, `discord-account-<id>`: its login, and the
 //! little the account switcher shows of it before it connects (its username,
 //! name, and its avatar's address) and how it was linked ([`Origin`]), which
@@ -37,7 +37,7 @@ use keyring::Entry;
 use serde::{Deserialize, Serialize};
 use sha2::{Digest, Sha256};
 
-const SERVICE: &str = "io.github.yapfast.Yapfast";
+const SERVICE: &str = "local.accord.Accord";
 /// The linked accounts' ids, and which one is active.
 const INDEX: &str = "discord-accounts";
 /// The start of each account's credential, which its id ends.
@@ -54,21 +54,21 @@ const ORIGIN: &str = "discord-token-origin";
 /// The key of the files [`crate::cache`] keeps, in hex.
 const CACHE_KEY: &str = "discord-cache-key";
 
-/// How a login came to Yapfast, which decides whether logging it out ends its
+/// How a login came to Accord, which decides whether logging it out ends its
 /// session on Discord.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Origin {
-    /// Yapfast's own login, by QR code: a session of its own.
+    /// Accord's own login, by QR code: a session of its own.
     Qr,
     /// A token the person pasted: the session of the app or browser it was
     /// copied from.
     Pasted,
-    /// Linked before Yapfast kept how, or by the developer probe.
+    /// Linked before Accord kept how, or by the developer probe.
     Unknown,
 }
 
 impl Origin {
-    /// Whether logging out ends the session on Discord: only for Yapfast's
+    /// Whether logging out ends the session on Discord: only for Accord's
     /// own login. Ending a pasted token's session signs out the app it came
     /// from, so an unknown one is left as a pasted one is.
     pub fn ends_session(self) -> bool {
@@ -143,12 +143,12 @@ impl std::fmt::Display for KeyringTrouble {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         f.write_str(match self {
             Self::Missing => {
-                "Yapfast keeps your login in the system keyring, and none is running. \
+                "Accord keeps your login in the system keyring, and none is running. \
                  Link your account again to keep it in a file, or install a keyring \
-                 and restart Yapfast."
+                 and restart Accord."
             }
             Self::Locked => {
-                "The system keyring is locked, so Yapfast can't reach your login. \
+                "The system keyring is locked, so Accord can't reach your login. \
                  Unlock it and try again."
             }
         })
@@ -208,7 +208,7 @@ pub fn check() -> Result<()> {
 static TEST_IN_FILE: AtomicBool = AtomicBool::new(false);
 
 /// Keeps the logins in a file from now on, as the person chose where linking
-/// said no keyring is running: `discord-logins.json` in Yapfast's data
+/// said no keyring is running: `discord-logins.json` in Accord's data
 /// folder, which only their user reads. The file being there is the choice,
 /// so it holds across restarts, and through a keyring installed since.
 pub fn keep_in_file() -> Result<()> {
@@ -222,7 +222,7 @@ pub fn keep_in_file() -> Result<()> {
     let _guard = GUARD
         .lock()
         .unwrap_or_else(|poisoned| poisoned.into_inner());
-    let file = InFile(crate::cache::logins_file().context("Yapfast has no data folder")?);
+    let file = InFile(crate::cache::logins_file().context("Accord has no data folder")?);
     if file.0.exists() {
         return Ok(());
     }
@@ -283,7 +283,7 @@ impl InFile {
     /// Writes `items` in its place whole: a new file, readable by its owner
     /// only as a temporary file is made, moved over the old one.
     fn replace(&self, items: &HashMap<String, String>) -> Result<()> {
-        let folder = self.0.parent().context("Yapfast has no data folder")?;
+        let folder = self.0.parent().context("Accord has no data folder")?;
         let mut file = tempfile::NamedTempFile::new_in(folder)
             .context("could not make the file your login is kept in")?;
         file.write_all(&serde_json::to_vec(items)?)
@@ -316,7 +316,7 @@ impl Vault for InFile {
 }
 
 /// Where the credentials are kept: the OS credential store, or, with the test
-/// server, memory, so what a run links lasts while Yapfast runs.
+/// server, memory, so what a run links lasts while Accord runs.
 trait Vault {
     fn read(&self, name: &str) -> Result<Option<String>>;
     fn write(&self, name: &str, value: &str) -> Result<()>;
@@ -386,7 +386,7 @@ impl Vault for Memory {
     }
 }
 
-/// With the test server, the links last while Yapfast runs. It starts with
+/// With the test server, the links last while Accord runs. It starts with
 /// [`crate::client::TEST_TOKEN`] linked, not saying how, as a login an earlier
 /// version linked, unless `YAPFAST_DISCORD_TEST_UNLINKED` is set, which
 /// shows linking against the fake. With
@@ -485,7 +485,7 @@ impl Index {
 struct Saved {
     /// Empty after Discord rejected this login. The row stays available for relinking.
     token: String,
-    /// [`Origin::name`]; empty, or missing, when Yapfast can't tell.
+    /// [`Origin::name`]; empty, or missing, when Accord can't tell.
     #[serde(default, skip_serializing_if = "String::is_empty")]
     linked: String,
     #[serde(default)]
@@ -798,7 +798,7 @@ pub fn load() -> Result<String> {
 }
 
 /// How the active account was linked: [`Origin::Unknown`] when none is, or
-/// Yapfast can't tell.
+/// Accord can't tell.
 pub fn origin() -> Origin {
     with_vault(|vault| match read_index(vault)?.active() {
         Some(id) => origin_in_vault(vault, id),
@@ -1230,7 +1230,7 @@ mod tests {
 
     #[test]
     fn a_login_without_a_marker_of_its_own_is_unknown() {
-        // Linked before Yapfast kept how.
+        // Linked before Accord kept how.
         assert_eq!(origin_in(None, "abc.def.ghi"), Origin::Unknown);
         // A marker left beside another login.
         let other = marker(Origin::Qr, "old.login.here");
@@ -1319,7 +1319,7 @@ mod tests {
         };
         assert_eq!(moved(marker(Origin::Qr, &token)), Origin::Qr);
         assert_eq!(moved(marker(Origin::Pasted, &token)), Origin::Pasted);
-        // Linked before Yapfast kept how: as a pasted one, its session stays.
+        // Linked before Accord kept how: as a pasted one, its session stays.
         assert_eq!(moved(None), Origin::Unknown);
         // A marker for another login doesn't count.
         assert_eq!(moved(marker(Origin::Qr, "another.login")), Origin::Unknown);

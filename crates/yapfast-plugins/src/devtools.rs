@@ -30,9 +30,9 @@ const STALE: Duration = Duration::from_secs(60);
 /// Which way a record went.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Way {
-    /// The plugin asked Yapfast for something: a host call.
+    /// The plugin asked Accord for something: a host call.
     Call,
-    /// Yapfast handed the plugin something: events, a click, a question.
+    /// Accord handed the plugin something: events, a click, a question.
     Handed,
 }
 
@@ -165,7 +165,7 @@ pub fn outcome(answer: &yapfast_plugin_api::call::HostReturn) -> &'static str {
     }
 }
 
-/// What Yapfast hands a plugin, by the message's kind, and the plugins it
+/// What Accord hands a plugin, by the message's kind, and the plugins it
 /// goes to: a hook chain's are several.
 pub fn handed_to(
     message: &yapfast_plugin_api::message::ToHelper,
@@ -223,7 +223,7 @@ pub fn answered(plugin: &str, call: u64, bytes: usize, outcome: &'static str) {
     record.outcome = outcome;
 }
 
-/// Yapfast handed a plugin `what`, `sent` bytes of it.
+/// Accord handed a plugin `what`, `sent` bytes of it.
 pub fn handed(plugin: &str, what: &str, sent: usize) {
     if !on() {
         return;

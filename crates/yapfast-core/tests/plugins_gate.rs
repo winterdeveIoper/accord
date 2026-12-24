@@ -384,7 +384,7 @@ fn discord_hosts_are_refused_though_the_manifest_names_them() {
     ] {
         assert!(is_discord_host(host_name), "{host_name} is Discord's");
         // The manifest declares the very host, and the request is still
-        // refused: a plugin reaches Discord through Yapfast's actions.
+        // refused: a plugin reaches Discord through Accord's actions.
         let fixture = Fixture::open(
             policy(&[Capability::Network], &["*.discord.com"], None),
             Table::fixed(host_name, &["93.184.216.34"]),
@@ -803,7 +803,7 @@ fn the_headers_a_plugin_writes_are_not_the_ones_that_go() {
             .map(|(_, value)| value.as_str())
     };
     assert_eq!(header("cookie"), None, "a plugin sends no cookies");
-    assert_eq!(header("user-agent"), Some("Yapfast-Plugin/1"));
+    assert_eq!(header("user-agent"), Some("Accord-Plugin/1"));
     assert_eq!(
         header("authorization"),
         Some("Bearer plugin-own"),

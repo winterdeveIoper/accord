@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- What software centers and AppImage catalogs show for Yapfast. -->
+<!-- What software centers and AppImage catalogs show for Accord. -->
 <component type="desktop-application">
-  <id>io.github.yapfast.Yapfast</id>
-  <name>Yapfast</name>
+  <id>local.accord.Accord</id>
+  <name>Accord</name>
   <summary>A Discord client without the web browser</summary>
   <metadata_license>CC0-1.0</metadata_license>
   <project_license>GPL-3.0-or-later</project_license>
@@ -11,7 +11,7 @@
   </developer>
   <description>
     <p>
-      Yapfast talks to Discord's API itself and draws its own window with iced,
+      Accord talks to Discord's API itself and draws its own window with iced,
       so it runs in about 30 MB of RAM, where Discord's own app takes 720.
     </p>
     <p>
@@ -19,9 +19,8 @@
       all there, laid out the way Discord lays them out.
     </p>
   </description>
-  <launchable type="desktop-id">io.github.yapfast.Yapfast.desktop</launchable>
+  <launchable type="desktop-id">local.accord.Accord.desktop</launchable>
   <url type="homepage">https://yapfast.com</url>
-  <url type="bugtracker">https://github.com/yapfast/yapfast/issues</url>
   <url type="vcs-browser">https://github.com/yapfast/yapfast</url>
   <screenshots>
     <screenshot type="default">

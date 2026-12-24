@@ -134,7 +134,7 @@ pub struct InviteDialog {
 
 impl Application {
     /// What the menu of a listed server, Discord category or conversation
-    /// offers, in order; nothing for one Yapfast doesn't know. A Discord
+    /// offers, in order; nothing for one Accord doesn't know. A Discord
     /// server's and its categories' menus offer what this account may do
     /// there, as Discord's do.
     pub fn menu_choices(&self, id: &str) -> Vec<MenuChoice> {
@@ -275,7 +275,7 @@ impl Application {
     }
 
     /// How each Discord server of a rail folder notifies this account, by
-    /// its server id, in the rail's order; none for one Yapfast doesn't
+    /// its server id, in the rail's order; none for one Accord doesn't
     /// know the settings of.
     pub fn folder_notifications<'a>(
         &'a self,
@@ -325,7 +325,7 @@ impl Application {
     }
 
     /// Leaves the server or group DM the dialog asked about. A server's
-    /// GUILD_DELETE takes it out of the list, and Yapfast to the DMs if it
+    /// GUILD_DELETE takes it out of the list, and Accord to the DMs if it
     /// was open; a group's CHANNEL_DELETE takes it out of the DM list.
     pub(super) fn leave(&mut self) -> Vec<Effect> {
         let Some(dialog) = self.state.leave.as_mut().filter(|dialog| !dialog.leaving) else {

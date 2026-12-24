@@ -113,7 +113,7 @@ fn a_line_that_doesn_t_check_out_is_dropped_and_the_marks_stand() {
     ) else {
         panic!("the marks still draw");
     };
-    assert!(inline.annotation.is_none(), "Yapfast's own tone is refused");
+    assert!(inline.annotation.is_none(), "Accord's own tone is refused");
     assert_eq!(inline.marks.len(), 1);
 }
 

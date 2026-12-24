@@ -1,9 +1,9 @@
 //! Whether the desktop gives windows a title bar, which decides whether
-//! Yapfast draws its own until the person chooses in Appearance.
+//! Accord draws its own until the person chooses in Appearance.
 //!
 //! A desktop that gives its windows title bars, as KDE and GNOME do, draws
-//! one on Yapfast's too unless Yapfast draws its own. A tiling compositor such
-//! as Hyprland or sway draws none, and there Yapfast's would be in the way.
+//! one on Accord's too unless Accord draws its own. A tiling compositor such
+//! as Hyprland or sway draws none, and there Accord's would be in the way.
 //! The desktop doesn't say which it does: KWin and Hyprland both answer
 //! xdg-decoration with server-side. So `XDG_CURRENT_DESKTOP` decides.
 

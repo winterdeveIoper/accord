@@ -2344,7 +2344,7 @@ fn a_composer_key_is_kept_no_bigger_than_its_drawn_at() {
 
 /// Every display name style draws a name that can be seen, on a light
 /// profile and a dark one, in each font Discord has and in fonts and
-/// effects Yapfast doesn't know: one person's own card showed no name.
+/// effects Accord doesn't know: one person's own card showed no name.
 /// `YAPFAST_NAME_SHEET=file.ppm` also writes them all out, to look at.
 #[test]
 fn every_name_style_draws_a_name_that_shows() {

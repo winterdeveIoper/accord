@@ -622,7 +622,7 @@ impl Settings {
                 let file = rfd::AsyncFileDialog::new()
                     .set_title(tr("Export theme"))
                     .set_file_name(file_name)
-                    .add_filter(tr("Yapfast theme"), &["json"])
+                    .add_filter(tr("Accord theme"), &["json"])
                     .save_file()
                     .await?;
                 let result = std::fs::write(file.path(), text).map_err(|error| error.to_string());
@@ -780,7 +780,7 @@ fn import_dialog() -> iced::Task<Message> {
         async {
             rfd::AsyncFileDialog::new()
                 .set_title(tr("Import theme"))
-                .add_filter(tr("Yapfast theme"), &["json"])
+                .add_filter(tr("Accord theme"), &["json"])
                 .pick_file()
                 .await
                 .map(|file| file.path().to_owned())
@@ -1541,10 +1541,10 @@ impl<'a> Page<'a> {
         card.view(look)
     }
 
-    /// Appearance's "Use the system title bar", where Yapfast can draw its
+    /// Appearance's "Use the system title bar", where Accord can draw its
     /// own: the desktop's way until it's chosen; then "Show Discord's bar
     /// under it" under the desktop's, or "Show Discord's bar in it" in
-    /// Yapfast's own.
+    /// Accord's own.
     pub(super) fn title_bar_card(self) -> Option<Element<'a, Message>> {
         if !crate::window_bar::offered() {
             return None;

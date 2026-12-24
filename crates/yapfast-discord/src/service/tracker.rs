@@ -183,7 +183,7 @@ pub(super) struct Tracker {
     /// This account's status and custom status, from its settings.
     pub(super) status: String,
     pub(super) custom_status: Option<CustomStatus>,
-    /// How long nobody uses Yapfast before it's away, in seconds, from the
+    /// How long nobody uses Accord before it's away, in seconds, from the
     /// settings.
     pub(super) afk_timeout: u64,
     /// Whether the account shares the game it plays, from the settings, and
@@ -494,7 +494,7 @@ impl Tracker {
                 true
             }
             // Calls in DMs and group DMs. Discord sends one for each call
-            // going on when Yapfast connects, as its capabilities ask.
+            // going on when Accord connects, as its capabilities ask.
             Event::CallCreate | Event::CallUpdate => {
                 let Some(channel) = data["channel_id"].as_str() else {
                     return false;
@@ -976,7 +976,7 @@ impl Tracker {
                 true
             }
             // Whether this account joined or left; others' only change
-            // the thread's member count, which Yapfast doesn't show.
+            // the thread's member count, which Accord doesn't show.
             Event::ThreadMembersUpdate => {
                 let (Some(guild), Some(id)) = (data["guild_id"].as_str(), data["id"].as_str())
                 else {
@@ -2599,7 +2599,7 @@ mod tests {
                 .map(|member| (member.user_id.clone(), member.name.clone(), member.muted))
                 .collect::<Vec<_>>()
         };
-        // Ann by the name Yapfast knows; someone unknown as Discord user.
+        // Ann by the name Accord knows; someone unknown as Discord user.
         assert_eq!(
             in_lounge(&mut tracker),
             [

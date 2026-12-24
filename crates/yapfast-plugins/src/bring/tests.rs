@@ -305,7 +305,7 @@ fn a_plugin_is_matched_to_a_port_a_built_in_or_nothing() {
                 (Family::Equicord, "SilentTyping"),
             ],
         },
-        // Yapfast has a call clock too, but the port is the whole plugin.
+        // Accord has a call clock too, but the port is the whole plugin.
         Native {
             names: &[(Family::Vencord, "CallTimer")],
         },

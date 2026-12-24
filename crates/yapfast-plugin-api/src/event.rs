@@ -46,7 +46,7 @@ pub enum EventKind {
     MemberLeave,
     /// What the linked Spotify plays changed: a song, a pause, a seek.
     SpotifyState,
-    /// How long this start of Yapfast took, once a session: `app.timing`.
+    /// How long this start of Accord took, once a session: `app.timing`.
     StartupTiming,
     /// Someone became a friend: `relationships.read`.
     RelationshipAdd,
@@ -62,7 +62,7 @@ pub enum EventKind {
     /// A group DM left the account's list: it left or was removed, or the
     /// group was deleted: `servers.read`.
     GroupDmRemove,
-    /// The game Yapfast sees this account playing started: `activity.read`.
+    /// The game Accord sees this account playing started: `activity.read`.
     GameStart,
     /// That game stopped: `activity.read`.
     GameStop,
@@ -106,7 +106,7 @@ pub enum EventKind {
     /// Streamer mode came on or went off, or its level or what it covers
     /// changed: the object `privacy.state` answers. No capability.
     PrivacyChange,
-    /// Nobody has used Yapfast for a while, or someone is using it again,
+    /// Nobody has used Accord for a while, or someone is using it again,
     /// as Discord is told of it: `idle` and `since_ms` (Unix milliseconds
     /// of the last input, `null` when someone is back). Told as the absence
     /// starts and ends, and an absence `presence.idle_options` keeps past the
@@ -118,7 +118,7 @@ pub enum EventKind {
     /// plugin's column, or a theme's tree; `servers.folders` also says which
     /// are open. `servers.read`.
     FolderToggle,
-    /// A key went down while a Yapfast window had the keyboard, wherever the
+    /// A key went down while a Accord window had the keyboard, wherever the
     /// focus was in it, as a web page's `keydown` on `document`: `code` (the
     /// physical key, by the web's `KeyboardEvent.code` names), `key` (the
     /// web's `KeyboardEvent.key` for a key that types nothing, such as
@@ -485,7 +485,7 @@ pub struct PersonView {
     #[serde(default)]
     pub bot: bool,
     /// The address of their avatar, a Discord CDN `https` address an image
-    /// cell can show as it is, when Yapfast has one.
+    /// cell can show as it is, when Accord has one.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub avatar: Option<String>,
 }

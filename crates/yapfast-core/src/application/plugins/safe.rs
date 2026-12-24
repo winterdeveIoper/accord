@@ -6,7 +6,7 @@
 //! A start reads the newest record a dead session left before anything opens
 //! the plugin store. When the evidence names a plugin, the plugins that were
 //! on are held off in the lock file until the person answers, so a plugin that
-//! takes Yapfast down as it starts can't do it again before the question is
+//! takes Accord down as it starts can't do it again before the question is
 //! read; with no evidence, they start as usual and the question offers them
 //! all off. The question stays in the lock file until it's answered, a second
 //! crash included. `--no-plugins` reads and changes none of it.
@@ -33,7 +33,7 @@ pub struct SafeState {
     kept: Kept,
 }
 
-/// The person's answer to "Yapfast didn't close properly".
+/// The person's answer to "Accord didn't close properly".
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum CrashAnswer {
     /// Turn the plugin the evidence names off, and the rest back on.

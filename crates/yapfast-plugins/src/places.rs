@@ -1,4 +1,4 @@
-//! What plugins put on the places Yapfast lists that aren't a channel's rows:
+//! What plugins put on the places Accord lists that aren't a channel's rows:
 //! a server, a folder or the DM home on the rail, one of the plugin's own
 //! rail buttons, and a person on the friends page. A plugin pushes a mark
 //! with `ui.mark_place` and takes it back with `ui.clear_places`; nothing is
@@ -80,7 +80,7 @@ pub struct PlaceMark {
     /// A folder's colour, or the tile's ground, `0xRRGGBB`.
     pub colour: Option<u32>,
     /// Where it sorts in its list, lowest first; places no plugin orders keep
-    /// Yapfast's order after them.
+    /// Accord's order after them.
     pub order: Option<i32>,
 }
 

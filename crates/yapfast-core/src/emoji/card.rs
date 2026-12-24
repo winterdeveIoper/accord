@@ -76,7 +76,7 @@ pub const HERE_STICKER: &str = "This sticker is from this server. You can use it
 pub const HERE_STICKER_NO_NITRO: &str =
     "This sticker is from this server. Get Nitro to use it everywhere.";
 /// One from another of this account's servers. Discord's adds "Type its
-/// name in the chat bar to use it." with Nitro; Yapfast's composer doesn't
+/// name in the chat bar to use it." with Nitro; Accord's composer doesn't
 /// suggest stickers, so its card stops before it.
 pub const SERVER_STICKER: &str = "This sticker is from one of your servers.";
 pub const SERVER_STICKER_NO_NITRO: &str =
@@ -167,7 +167,7 @@ pub fn emoji(target: &Target, server: Option<&ChatServer>, state: &AppState) -> 
     // The server its card shows: one this account is in, and can reach. One
     // it left, or that's out of reach, shows no server at all, and says why.
     let server = server.filter(|server| !server.unavailable);
-    // Discover lists a server whose preview says so, and Yapfast keeps its
+    // Discover lists a server whose preview says so, and Accord keeps its
     // own word for a Community server either way: a preview that answers
     // without the feature would otherwise take the note away from a server
     // that has it.

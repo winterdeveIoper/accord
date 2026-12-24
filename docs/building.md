@@ -235,7 +235,7 @@ uses the tools already installed otherwise. `scripts/check --fast`
 builds with the `fast` profile, as local work does. It checks formatting,
 documentation links and plugin fixtures, runs Clippy with warnings denied,
 and tests the workspace. It then builds the default workspace binaries and
-runs `target/fast/yapfast --smoke-test`. The default desktop build includes
+runs `target/fast/accord --smoke-test`. The default desktop build includes
 Discord and plugins (see [Networks](#networks)).
 
 Clippy checks more than its defaults: the root `Cargo.toml`'s
@@ -301,7 +301,7 @@ scripts/ui-session relaunch   # rebuild and restart Yapfast on the same display
 scripts/ui-session stop
 ```
 
-`start` builds the default build, the release's, into `target/fast/yapfast`
+`start` builds the default build, the release's, into `target/fast/accord`
 and runs a copy of it: on the preview, or with `--discord` against the fake
 Discord. Screenshots go to `.local/ui-session/shots/`, and `scripts/ui-session
 --help` lists every option and command. `start --tray` adds a stand-in tray on
@@ -330,7 +330,7 @@ another refresh rate, and `steps` records every repaint's row sums instead
 of a video:
 
 ```sh
-scripts/ui-session start --discord --size 1920x1080 --refresh 180 --bin target/fast/yapfast
+scripts/ui-session start --discord --size 1920x1080 --refresh 180 --bin target/fast/accord
 scripts/ui-session do 'move 900 500' 'steps start notch 400 1300' 'wheel -1' 'sleep 1' 'steps stop'
 testing/frame_steps.py .local/ui-session/videos/notch.rows --from 60 --to 1000
 ```
@@ -527,7 +527,7 @@ is inaccessible, Yapfast tries the system temporary directory.
 ## Initial resource measurement
 
 After a `measure` build with the release's features (see
-[Networks](#networks)), open `target/measure/yapfast` inside the Nix shell;
+[Networks](#networks)), open `target/measure/accord` inside the Nix shell;
 measure `release` only for the shipped build's absolute numbers. Leave it
 inactive for at least 15 seconds, then sample its PID on Linux.
 `scripts/ui-session` writes the PID of the Yapfast it runs to

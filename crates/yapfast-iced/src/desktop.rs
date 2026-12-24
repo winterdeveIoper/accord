@@ -1,5 +1,5 @@
 //! What the window asks of the desktop beyond iced: the tray icon,
-//! notifications, a later start of Yapfast handing over, starting at sign-in,
+//! notifications, a later start of Accord handing over, starting at sign-in,
 //! Discord's links, copied pictures, updates, the window's icon and files
 //! dragged over it on Wayland. The root crate's desktop modules do each
 //! (`src/desktop.rs`), and tell the window what they hear through a
@@ -52,7 +52,7 @@ pub enum Heard {
     Tray(TrayChoice),
     /// A notification was clicked: its conversation, or [`ABOUT`].
     Opened(String),
-    /// Yapfast was started again on this folder: the desktop's activation
+    /// Accord was started again on this folder: the desktop's activation
     /// token for that start, and the link it brought.
     Launched {
         token: Option<String>,
@@ -180,11 +180,11 @@ pub trait Updates {
     /// as it goes, and once it's [`Updates::ready`].
     fn install(&self, choices: &UpdateChoices);
     fn cancel(&self);
-    /// The update is ready for Yapfast to end and finish it.
+    /// The update is ready for Accord to end and finish it.
     fn ready(&self) -> bool;
 }
 
-/// How the desktop starts Yapfast at sign-in, as its entry has it: not at
+/// How the desktop starts Accord at sign-in, as its entry has it: not at
 /// all, with the window, or minimized to the tray (`--background`).
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Autostart {
@@ -199,10 +199,10 @@ pub trait Desktop: Send + Sync {
     fn app_id(&self) -> &'static str {
         ""
     }
-    /// Starts what talks back to the window: later starts of Yapfast on this
+    /// Starts what talks back to the window: later starts of Accord on this
     /// folder handing over, and updates' results.
     fn start(&self, _tell: Tell) {}
-    /// Puts Yapfast's icon in the tray; none where there's no tray.
+    /// Puts Accord's icon in the tray; none where there's no tray.
     fn tray(
         &self,
         _tell: Tell,
@@ -304,7 +304,7 @@ pub trait Desktop: Send + Sync {
     fn save_icon(&self, _root: &Path, _target: IconTarget, _png: &[u8]) -> Result<(), String> {
         Err("Custom icons are unavailable.".into())
     }
-    /// How Yapfast starts when the person signs in; none where it can't.
+    /// How Accord starts when the person signs in; none where it can't.
     fn autostart(&self) -> Option<Autostart> {
         None
     }

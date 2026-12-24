@@ -193,8 +193,8 @@ catalog! {
         later("Voice activity sends when you speak. Push to talk sends while you hold a key."),
         "", "ptt";
     InputSensitivity in Input: later("Input sensitivity"),
-        later("Yapfast sends your voice when it's louder than the handle."),
-        later("Other sounds are sent when they're 18 dB louder still. The bar is your microphone after noise suppression and at its volume, as Yapfast hears it to decide."),
+        later("Accord sends your voice when it's louder than the handle."),
+        later("Other sounds are sent when they're 18 dB louder still. The bar is your microphone after noise suppression and at its volume, as Accord hears it to decide."),
         "voice activity gate threshold level";
     PushToTalkKeybind in Input: later("Push to talk keybind"), later("The keys you hold while you talk."), "", "ptt shortcut";
     PushToTalkDelay in Input: later("Push to talk release delay"),
@@ -223,7 +223,7 @@ catalog! {
     CameraTest in Video: later("Camera preview"), later("See what your camera shows before a call does."), "", "webcam test video";
     GpuEncoding in Video: later("Encode streams with the GPU"),
         later("Screen sharing uses the graphics card's video encoder."),
-        later("It takes almost no processor time and looks better at low bitrates. Off, or without one, Yapfast encodes on the processor."),
+        later("It takes almost no processor time and looks better at low bitrates. Off, or without one, Accord encodes on the processor."),
         "hardware acceleration nvenc vaapi amf go live screen share";
     LivePreview in Video: later("Enhanced live preview quality"),
         later("Shows your own stream's preview at its resolution and frame rate."),
@@ -242,10 +242,10 @@ catalog! {
         "unprocessed easyeffects equalizer apo";
     StereoMicrophone in VoiceAdvanced: later("Stereo microphone"),
         later("Records both channels of your microphone or audio interface and sends them apart."),
-        later("Yapfast's voice processing hears one channel, so stereo goes out raw. Others hear stereo in Discord's desktop app and Yapfast. The browser and phones may play it as mono."),
+        later("Accord's voice processing hears one channel, so stereo goes out raw. Others hear stereo in Discord's desktop app and Accord. The browser and phones may play it as mono."),
         "channels audio interface";
     Bitrate in VoiceAdvanced: later("Bitrate"),
-        later("How much data your voice takes. Yapfast sends 128 kbps unless changed."),
+        later("How much data your voice takes. Accord sends 128 kbps unless changed."),
         later("Discord's own app sends the channel's bitrate, 64 kbps unless the server changes it, and at most 384 kbps on a server with three boosts, which is as far as this goes."),
         "kbps quality opus";
     ConstantBitrate in VoiceAdvanced: later("Constant bitrate"),
@@ -261,11 +261,11 @@ catalog! {
         "qos dscp router";
     WindowsEffects in VoiceAdvanced: later("Let Windows process your microphone"),
         later("Runs the effects Windows and your sound driver add to the microphone."),
-        later("Such as their own noise suppression. Off, Yapfast skips them, as they can muffle your voice on top of Yapfast's. Turn it on if your microphone sounds worse without them, as some laptop microphones can."),
+        later("Such as their own noise suppression. Off, Accord skips them, as they can muffle your voice on top of Accord's. Turn it on if your microphone sounds worse without them, as some laptop microphones can."),
         "audio enhancements driver";
 
     // Sounds.
-    SoundSet in Sounds: later("Sound set"), later("The instrument Yapfast's sounds play on."), "", "kalimba piano marimba rhodes";
+    SoundSet in Sounds: later("Sound set"), later("The instrument Accord's sounds play on."), "", "kalimba piano marimba rhodes";
     DiscordSounds in Sounds: later("Discord's sounds"),
         later("Downloads Discord's own sounds and makes them your sound set."),
         later("They come straight from Discord and take about 5 MB on this device. Sound files of your own still play in place of them while Custom sound set is on."),
@@ -316,11 +316,11 @@ catalog! {
 
     // Notifications.
     Notifications in Notifications: later("Show desktop notifications"),
-        later("For new messages while Yapfast isn't in front. Clicking one opens the conversation."), "", "";
+        later("For new messages while Accord isn't in front. Clicking one opens the conversation."), "", "";
     NotificationText in Notifications: later("Show what messages say"),
         later("Off shows only who wrote and where, for a screen others can see."), "", "privacy content";
     FlashTaskbar in Notifications: later("Flash the taskbar"),
-        later("With a notification, until you come back to Yapfast."),
+        later("With a notification, until you come back to Accord."),
         later("The window's title counts mentions and DMs waiting either way."), "";
 
     // Language & Time.
@@ -356,11 +356,11 @@ catalog! {
     Theme in Theme: later("Theme"), "", "", "colours dark light";
     Font in Font: later("Your own font"), "", "", "typeface custom";
     FontSmoothing in Font: later("Font smoothing"),
-        later("How letter edges are smoothed. Changes take effect after restarting Yapfast."),
+        later("How letter edges are smoothed. Changes take effect after restarting Accord."),
         later("Grayscale smooths letter edges with shades of gray. Subpixel uses the display's color channels for sharper edges. None turns smoothing off."),
         "antialiasing subpixel grayscale";
     ReadableText in Text: later("Readable text"),
-        later("Messages, names, channels and what you type use Yapfast's own font in every theme."),
+        later("Messages, names, channels and what you type use Accord's own font in every theme."),
         later("The theme's art, colours and layout stay."), "";
     TextGlow in Text: later("Draw text glow"),
         later("The soft edge a theme puts round text."),
@@ -402,10 +402,10 @@ catalog! {
     ThemeContent in ThemeApplied: later("Let the theme style people's profiles and media"),
         later("Off, everyone's pictures, colours and profiles show as they made them."), "", "avatars banners";
     ThemeNotificationSounds in ThemeApplied: later("Notification sounds"),
-        later("The theme's sounds for messages, mentions and calls, in place of Yapfast's."),
+        later("The theme's sounds for messages, mentions and calls, in place of Accord's."),
         later("Your sound volumes and Do Not Disturb still apply."), "theme sound pack";
     ThemeInterfaceSounds in ThemeApplied: later("Interface sounds"),
-        later("Clicks, hovers, menus and send. Only while Yapfast is in front, never in Do Not Disturb."), "",
+        later("Clicks, hovers, menus and send. Only while Accord is in front, never in Do Not Disturb."), "",
         "theme ui click hover";
     ThemeInterfaceVolume in ThemeApplied: later("Interface sound volume"), later("How loud the theme's interface sounds play."), "", "";
     ThemePerformance in ThemeMotion: later("Performance"),
@@ -422,7 +422,7 @@ catalog! {
     AppIcon in AppIcon: later("Application icon"), "", "", "logo";
     TrayIcon in AppIcon: later("Use the application icon in the tray"), later("Off, the tray icon has its own choice."), "", "";
     SystemTitleBar in TitleBar: later("Use the system title bar"),
-        later("Your desktop draws the window's title bar and buttons. Off, Yapfast draws its own."), "", "decorations";
+        later("Your desktop draws the window's title bar and buttons. Off, Accord draws its own."), "", "decorations";
     DiscordBar in TitleBar: later("Show Discord's bar"),
         later("Back and Forward, where you are, the Inbox and Help, as Discord's app shows them."),
         later("Off, the Inbox and Help go to the channel's header."), "";
@@ -430,17 +430,17 @@ catalog! {
         later("How much of your desktop shows through the window's background."),
         later("Text, menus and popouts stay solid."), "transparent blur frosted glass acrylic mica";
     CloseToTray in Startup: later("Close to tray"),
-        later("Closing the window keeps Yapfast running in the system tray, with any call."),
+        later("Closing the window keeps Accord running in the system tray, with any call."),
         later("Quit from the tray icon's menu."), "minimize";
-    OpenOnStartup in Startup: later("Automatically open Yapfast when your computer starts up"), "", "", "autostart login";
-    StartMinimized in Startup: later("Start Yapfast minimized"), later("Start Yapfast in the background, out of your way."), "", "tray";
+    OpenOnStartup in Startup: later("Automatically open Accord when your computer starts up"), "", "", "autostart login";
+    StartMinimized in Startup: later("Start Accord minimized"), later("Start Accord in the background, out of your way."), "", "tray";
     MultipleWindows in Startup: later("Allow multiple windows"),
-        later("Starting Yapfast while it runs opens another Yapfast, with its own window and tray icon."),
+        later("Starting Accord while it runs opens another Accord, with its own window and tray icon."),
         later("Off, it brings the open window forward."), "instances";
 
     // Advanced.
     GpuRendering in Performance: later("Render with the GPU"),
-        later("Hardware acceleration. Off, Yapfast draws on the processor, which uses about half the memory."),
+        later("Hardware acceleration. Off, Accord draws on the processor, which uses about half the memory."),
         "", "graphics card";
     VoicePrime in Network: later("Send packets before joining a call"),
         later("Some networks that block calls let them through after a few small packets."),
@@ -452,18 +452,18 @@ catalog! {
     DeveloperMode in Developer: later("Developer Mode"),
         later("Menus offer Copy ID for servers, channels and people."),
         later("Which helps when you write apps that use the Discord API."), "copy id";
-    DiscordLinks in Developer: later("Open Discord links in Yapfast"),
+    DiscordLinks in Developer: later("Open Discord links in Accord"),
         later("discord:// links from other apps and shortcuts open here instead of Discord."),
         later("Turning it off gives them back to the app that had them."), "protocol handler";
-    LogLevel in Developer: later("Log level"), later("How much Yapfast writes to its log."), "", "diagnostics debug";
+    LogLevel in Developer: later("Log level"), later("How much Accord writes to its log."), "", "diagnostics debug";
 
     // Discord.
     HiddenChannels in DiscordSync: later("Show channels you can't access"),
         later("They appear locked. Server admins hid them on purpose."), "", "";
     SyncReads in DiscordSync: later("Mark messages read on Discord"),
-        later("Channels you read in Yapfast show as read in the Discord apps too."), "", "ack";
+        later("Channels you read in Accord show as read in the Discord apps too."), "", "ack";
     ShowIdle in DiscordSync: later("Show me as idle when I'm away"),
-        later("After 10 minutes without using Yapfast, as in Discord."),
+        later("After 10 minutes without using Accord, as in Discord."),
         later("Either way, your phone gets notifications while you're away."), "afk status";
     HideBlocked in DiscordSync: later("Hide messages from people you blocked"),
         later("Leaves them out entirely, rather than showing a line you can open."), "", "";
@@ -471,7 +471,7 @@ catalog! {
     // Game Activity.
     ShareGame in Games: later("Share the game you play"),
         later("Your Discord account keeps this setting, so it's the same in Discord's apps."),
-        later("Yapfast looks for games among the programs running, and on Linux takes the Rich Presence games send."),
+        later("Accord looks for games among the programs running, and on Linux takes the Rich Presence games send."),
         "rich presence status playing";
 
     // About.
@@ -812,7 +812,7 @@ pub fn restore(key: Key, layout: &Layout, state: &AppState) -> Vec<Event> {
         Key::CompactAvatars => back_off(prefs.display_compact_avatars, Pref::CompactAvatars),
         Key::CollapseLong => back_off(layout.collapse_long, Pref::CollapseLong),
         Key::BoostGems => back_on(prefs.boost_gems, Pref::BoostGems),
-        Key::ShareTyping => back_on(prefs.share_typing, Pref::ShareTyping),
+        Key::ShareTyping => back_off(prefs.share_typing == Some(true), Pref::ShareTyping),
         Key::ReplyPing => back_on(prefs.reply_ping, Pref::ReplyPing),
         Key::StripTracking => back_on(prefs.strip_tracking, Pref::StripTracking),
         Key::PeekChannels => back_off(layout.peek_channels, Pref::PeekChannels),

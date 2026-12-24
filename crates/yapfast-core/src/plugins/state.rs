@@ -95,7 +95,7 @@ pub enum WebPictureState {
 
 /// The pictures from the web, least recently arrived going first past
 /// [`WebPictures::KEPT`], so a plugin that cycles through addresses can't
-/// fill Yapfast's memory.
+/// fill Accord's memory.
 #[derive(Default)]
 pub struct WebPictures {
     kept: BTreeMap<(String, String), WebPictureState>,
@@ -282,7 +282,7 @@ impl PluginState {
         self.bridge.row_drag_taker(zone)
     }
 
-    /// The sound a plugin plays for one of Yapfast's sound events, and which
+    /// The sound a plugin plays for one of Accord's sound events, and which
     /// plugin, when one replaces it.
     pub fn sound_for(&self, event: &str) -> Option<bridge::supervisor_account::ReplacedSound> {
         self.bridge.sound_for(event)

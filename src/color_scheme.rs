@@ -88,7 +88,7 @@ async fn listen() -> zbus::Result<impl Stream<Item = Mode> + Send> {
 
 /// The setting as each read of it answers: one at the start, and one more
 /// after each signal `asked` gives that counts. A `SettingChanged` carries
-/// the new value, but Yapfast hears it and a portal's change of owner
+/// the new value, but Accord hears it and a portal's change of owner
 /// through zbus streams of their own, merged without the order the bus sent
 /// them in. So neither is trusted for more than that something changed.
 ///
@@ -214,7 +214,7 @@ fn yielding() -> impl Future<Output = ()> {
     })
 }
 
-/// A signal sent to all who listen. One sent to Yapfast alone reaches it
+/// A signal sent to all who listen. One sent to Accord alone reaches it
 /// whatever its rules ask, and zbus can't tell a well-known sender's name
 /// from another's, so it may not come from the portal or the bus.
 fn broadcast(message: zbus::Result<Message>) -> Option<Message> {
@@ -224,7 +224,7 @@ fn broadcast(message: zbus::Result<Message>) -> Option<Message> {
 }
 
 /// A `NameOwnerChanged` that gives the portal's name an owner: a portal
-/// that started after Yapfast, or one that replaced another. One that only
+/// that started after Accord, or one that replaced another. One that only
 /// went is not asked, which would start it again.
 fn appearance(message: Message) -> Option<()> {
     let body = message.body();
@@ -447,7 +447,7 @@ mod tests {
     #[test]
     fn signals_without_end_neither_hold_the_thread_nor_starve_the_read() {
         // Always ready, as a portal that floods its signal, or another peer
-        // that floods Yapfast with signals that don't count.
+        // that floods Accord with signals that don't count.
         for counts in [true, false] {
             let polled = Arc::new(AtomicUsize::new(0));
             let count = polled.clone();
@@ -484,7 +484,7 @@ mod tests {
         assert!(broadcast(Ok(signal(None))).is_some());
         assert!(
             broadcast(Ok(signal(Some(":1.7")))).is_none(),
-            "sent to Yapfast alone"
+            "sent to Accord alone"
         );
     }
 

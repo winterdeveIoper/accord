@@ -1,7 +1,7 @@
 //! Voice & video, in five cards: the microphone and speakers with their
 //! volumes and the mic test; how the microphone is sent (voice activity
 //! with the gate's sensitivity, or push to talk with its key and release
-//! delay); what Yapfast does to the voice (noise suppression, evening out,
+//! delay); what Accord does to the voice (noise suppression, evening out,
 //! the room's echo); the camera with its preview and how streams are
 //! encoded; and, folded, how Discord calls send the microphone.
 //!
@@ -421,7 +421,7 @@ const UNPROCESSED: &str =
 
 impl<'a> Page<'a> {
     /// Voice & Video: the devices, how the microphone is sent, what
-    /// Yapfast does to the voice, the camera and streams, and folded
+    /// Accord does to the voice, the camera and streams, and folded
     /// under Advanced what few people change.
     pub(super) fn voice_page(self) -> Element<'a, Message> {
         form::sections(
@@ -539,9 +539,9 @@ impl<'a> Page<'a> {
         let mut card = self.card(Card::Input).push(
             self.row(Key::InputMode)
                 .hint(if push {
-                    tr("Yapfast sends your microphone only while you hold a key.")
+                    tr("Accord sends your microphone only while you hold a key.")
                 } else {
-                    tr("Yapfast sends your voice when it hears you speak.")
+                    tr("Accord sends your voice when it hears you speak.")
                 })
                 .end(
                     container(crate::controls::choices_within(
@@ -572,7 +572,7 @@ impl<'a> Page<'a> {
         .view(look)
     }
 
-    /// What Yapfast does to the voice before it's sent: noise suppression
+    /// What Accord does to the voice before it's sent: noise suppression
     /// and its strength, evening it out, and the room's echo. All but
     /// evening out are Discord calls' own, and rest while the microphone
     /// goes out raw.
@@ -1018,7 +1018,7 @@ impl<'a> Page<'a> {
             .is_some_and(|gate| gate.failed())
         {
             Some(tr(
-                "Yapfast can't read this microphone. Check that it's connected, or choose another.",
+                "Accord can't read this microphone. Check that it's connected, or choose another.",
             ))
         } else {
             None
@@ -1081,15 +1081,15 @@ impl<'a> Page<'a> {
             match gate {
                 None => ("", ""),
                 Some(gate) if gate.failed() => (
-                    tr("Yapfast can't read this microphone."),
+                    tr("Accord can't read this microphone."),
                     tr("Check that it's connected, or choose another."),
                 ),
                 Some(gate) if gate.playback_failed() => (
-                    tr("Yapfast can't play your voice back."),
+                    tr("Accord can't play your voice back."),
                     tr("Check your speakers, or choose others."),
                 ),
                 Some(gate) if gate.no_input() => (
-                    tr("Yapfast isn't detecting any input from your mic."),
+                    tr("Accord isn't detecting any input from your mic."),
                     tr("Please check that you've selected the right input device."),
                 ),
                 Some(_) => (tr("Playing back your beautiful voice"), ""),

@@ -1,4 +1,4 @@
-//! Sound files in place of Yapfast's sounds and call tones, kept on this
+//! Sound files in place of Accord's sounds and call tones, kept on this
 //! device decoded, as 48 kHz interleaved stereo PCM: the person's own in
 //! `custom-sounds/`, and Discord's, once they ask for them, in its `discord/`
 //! ([`yapfast_core::client_sounds`]). Each is read as it plays, so none is
@@ -42,7 +42,7 @@ enum Whose {
 /// Which sounds have files here, and Discord's sounds on their way.
 #[derive(Default)]
 pub(crate) struct CustomSounds {
-    /// Yapfast's data folder.
+    /// Accord's data folder.
     root: PathBuf,
     uploaded: BTreeSet<SoundSlot>,
     discord: BTreeSet<SoundSlot>,
@@ -52,7 +52,7 @@ pub(crate) struct CustomSounds {
 }
 
 impl CustomSounds {
-    /// Looks for the files in Yapfast's data folder.
+    /// Looks for the files in Accord's data folder.
     pub fn open(root: &Path) -> Self {
         let mut sounds = Self {
             root: root.to_owned(),
@@ -85,7 +85,7 @@ impl CustomSounds {
         !self.discord.is_empty()
     }
 
-    /// Every one of Discord's sounds is here. A download from before Yapfast
+    /// Every one of Discord's sounds is here. A download from before Accord
     /// had one of its sounds misses that one.
     pub fn has_discords(&self) -> bool {
         client_sounds::SOUNDS

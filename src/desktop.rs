@@ -30,7 +30,7 @@ use crate::{
     },
 };
 
-/// What the window asks of the desktop, for one start of Yapfast.
+/// What the window asks of the desktop, for one start of Accord.
 pub struct Shell {
     runtime: Arc<BackgroundRuntime>,
     /// The preview offers neither starting at sign-in nor Discord's links.
@@ -38,7 +38,7 @@ pub struct Shell {
     instance: Mutex<crate::instance::Instance>,
     tell: OnceLock<Tell>,
     updates: Arc<Mutex<Updating>>,
-    /// Where pasted pictures are saved, until Yapfast closes.
+    /// Where pasted pictures are saved, until Accord closes.
     pasted: Arc<Mutex<Option<tempfile::TempDir>>>,
     #[cfg(target_os = "linux")]
     taskbar: Mutex<Option<crate::taskbar::Badge>>,
@@ -465,7 +465,7 @@ fn watch_wayland_drops(tell: Tell) {
                 let report = tell.clone();
                 // Checking a file on a mounted filesystem can block.
                 let checked = std::thread::Builder::new()
-                    .name("yapfast-drop".into())
+                    .name("accord-drop".into())
                     .stack_size(128 * 1024)
                     .spawn(move || {
                         let files = paste::files(&uris);
@@ -537,7 +537,7 @@ fn install_offer(release: &Release) -> (bool, String) {
             let megabytes = target.asset().size.div_ceil(1_000_000);
             (
                 true,
-                i18n::fill(tr("{} MB. Yapfast restarts when it's done."), &[&megabytes]),
+                i18n::fill(tr("{} MB. Accord restarts when it's done."), &[&megabytes]),
             )
         }
         Err(_) if update::source().manager().is_some() => (false, String::new()),
@@ -747,7 +747,7 @@ fn pasted_files(pasted: &Mutex<Option<tempfile::TempDir>>) -> Option<Vec<PathBuf
             let mut folder = pasted.lock().ok()?;
             if folder.is_none() {
                 *folder = tempfile::Builder::new()
-                    .prefix("yapfast-pasted-")
+                    .prefix("accord-pasted-")
                     .tempdir()
                     .inspect_err(
                         |error| tracing::warn!(%error, "could not make a folder for pasted pictures"),

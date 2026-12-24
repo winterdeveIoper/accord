@@ -61,7 +61,7 @@ fn start_opener(mut command: Command) -> std::io::Result<()> {
 }
 
 /// Gives the browser the user's desktop settings without `LD_LIBRARY_PATH`:
-/// the libraries Yapfast was started to find, as from its development shell
+/// the libraries Accord was started to find, as from its development shell
 /// or a Nix wrapper, are other versions than the browser's, and Firefox
 /// exits at once on them.
 #[cfg(all(unix, not(target_os = "macos")))]

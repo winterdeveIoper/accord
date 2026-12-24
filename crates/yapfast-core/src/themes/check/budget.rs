@@ -2,7 +2,7 @@
 //! an estimate of the processor it keeps busy, in cores, from what it
 //! declares, and what would make an expensive piece cheap.
 //!
-//! The figures are what Yapfast measured with its software renderer drawing
+//! The figures are what Accord measured with its software renderer drawing
 //! a 1600 × 900 window in Full, focused, with the pointer still over the
 //! conversation (Hurt's motion, one piece at a time: a full-window overlay
 //! redrawn every frame about 0.95 of a core, its flare 0.86, dust 0.41, the
@@ -18,7 +18,7 @@
 //! Each piece is priced as if it moved alone; together they share frames,
 //! so the sum is the most they cost, and past one core the window can't
 //! keep up and drops frames instead. Balanced holds heavy pieces still and
-//! runs the rest at 30 frames a second; while Yapfast isn't focused, a
+//! runs the rest at 30 frames a second; while Accord isn't focused, a
 //! theme's motion runs at no more than 15 (see `motion.unfocused`), and
 //! nothing runs while the window can't be seen.
 

@@ -400,7 +400,7 @@ fn a_plugins_notification_held_for_a_toast_gate_shows_as_answered() {
 }
 
 /// A plugin hides parts of the window and colours it while it runs, as its
-/// manifest could: the parts are the closed list, the colours Yapfast's
+/// manifest could: the parts are the closed list, the colours Accord's
 /// tokens, one wrong id or value refuses the call, and `{}` takes each back.
 /// `ui.colors` answers the person's theme as the window reported it.
 #[test]
@@ -434,7 +434,7 @@ fn a_plugin_moves_idle_and_keeps_it_until_wake() {
             show_idle: true,
         })
     };
-    // Yapfast's own: the window's word goes to Discord as it is.
+    // Accord's own: the window's word goes to Discord as it is.
     assert_eq!(told(&away(&mut app, Some(10))), [(Some(10), true, None)]);
     assert_eq!(app.state.away_since, Some(10));
     // Idle at two minutes, and stay: Discord hears the absence again under
@@ -460,7 +460,7 @@ fn a_plugin_moves_idle_and_keeps_it_until_wake() {
     assert!(matches!(answer, HostReturn::Ok(_)));
     assert_eq!(told(&effects), [(None, true, Some(120_000))]);
     assert_eq!(app.state.away_since, None);
-    // Away again, then the options taken back: Yapfast's own, the absence
+    // Away again, then the options taken back: Accord's own, the absence
     // as the window reports it.
     let _ = away(&mut app, Some(20));
     let (effects, _) = app.plugins_more_call(

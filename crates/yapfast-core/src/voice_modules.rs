@@ -1,8 +1,8 @@
 //! How Discord calls send the microphone beyond Discord's own settings, as
 //! patched voice modules for Discord's app offer: a stereo microphone, the
 //! Opus bitrate, a boost before anything else, and a raw microphone that
-//! skips all of Yapfast's processing. One [`Modules`] holds them, kept in
-//! `layout.json` under `voice_modules`, so whatever reads Yapfast's settings
+//! skips all of Accord's processing. One [`Modules`] holds them, kept in
+//! `layout.json` under `voice_modules`, so whatever reads Accord's settings
 //! (the window, a plugin) reads them in one place; [`get`] is what calls use
 //! now.
 
@@ -25,12 +25,12 @@ pub const MOST_BOOST_DB: f32 = 40.0;
 #[derive(Clone, Copy, Debug, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
 pub struct Modules {
-    /// Sends the microphone as it comes, with none of Yapfast's processing:
+    /// Sends the microphone as it comes, with none of Accord's processing:
     /// no echo cancellation or rumble filter, noise suppression or its click
     /// and reverb removal, gain control, evening out, or voice gate. Push to
     /// talk and push to mute still decide when it's sent.
     pub raw: bool,
-    /// Records the microphone in stereo and sends both channels. Yapfast's
+    /// Records the microphone in stereo and sends both channels. Accord's
     /// processing hears one channel, so a stereo microphone goes out raw.
     pub stereo: bool,
     /// The Opus bitrate, in kbit/s; one kept past [`MOST_KBPS`] or under
@@ -56,7 +56,7 @@ impl Default for Modules {
 }
 
 impl Modules {
-    /// Whether Yapfast's processing runs on the microphone.
+    /// Whether Accord's processing runs on the microphone.
     pub fn processed(&self) -> bool {
         !self.raw && !self.stereo
     }

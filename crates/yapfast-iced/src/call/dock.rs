@@ -287,7 +287,7 @@ pub fn view<'a>(ctx: crate::ctx::Ctx<'a>) -> Option<Element<'a, Message>> {
         );
         dock = dock.push(buttons);
     }
-    // The buttons plugins add, on a line of their own under Yapfast's, about
+    // The buttons plugins add, on a line of their own under Accord's, about
     // the call's channel; each says whose it is (`voice.panel`).
     #[cfg(feature = "plugins")]
     if active
@@ -481,7 +481,7 @@ fn sharing_line<'a>(
 pub(crate) const LISTED: usize = 8;
 
 /// Who else is in the call, under the dock's status: the first eight and
-/// how many more. The named list is Yapfast's own (Discord's panel has only
+/// how many more. The named list is Accord's own (Discord's panel has only
 /// an opt-in row of faces); like that row it leaves this account out, and
 /// alone in the call there's no list.
 fn people<'a>(ctx: crate::ctx::Ctx<'a>, voice: &'a voice::State) -> Option<Element<'a, Message>> {

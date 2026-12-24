@@ -31,7 +31,7 @@ fn check() -> (BTreeMap<String, String>, Vec<String>) {
 }
 
 /// Gives `path` an explicit, protected DACL (the person, SYSTEM,
-/// Administrators), as Yapfast gives the store and the cache before it starts
+/// Administrators), as Accord gives the store and the cache before it starts
 /// the helper. A temporary folder inherits whatever the profile holds, and an
 /// ACE for some app's package SID there keeps any Low token out.
 #[cfg(windows)]
@@ -137,8 +137,8 @@ fn the_sandbox_reads_the_store_and_restricts_writes_and_network() {
     if cfg!(windows) {
         // Started plainly, the helper is outside the parent's job and
         // AppContainer and says so; what it does to itself must hold.
-        // Not Yapfast's job: none at all, or the one the test runner put
-        // its children in (cargo's), which lacks Yapfast's limits.
+        // Not Accord's job: none at all, or the one the test runner put
+        // its children in (cargo's), which lacks Accord's limits.
         assert!(
             missing
                 .iter()
@@ -176,7 +176,7 @@ fn the_sandbox_reads_the_store_and_restricts_writes_and_network() {
 /// traverse checking) with the store directly under `C:\`, as a tester's
 /// `--data-dir C:\yapfast-test`: the store must still read. The cache there
 /// can't be labelled by a helper run by hand (no `WRITE_OWNER` under `C:\` for
-/// a person who isn't elevated; Yapfast makes it labelled before it starts the
+/// a person who isn't elevated; Accord makes it labelled before it starts the
 /// helper), so a cache it can't write must say so. Run with `--ignored` from a
 /// terminal that is not elevated.
 #[cfg(windows)]

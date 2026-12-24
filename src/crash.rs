@@ -35,7 +35,7 @@ pub fn run(root: &Path, launch: impl FnOnce() -> anyhow::Result<()>) -> anyhow::
             (error, detail)
         }
         Err(_) => (
-            anyhow::anyhow!("Yapfast panicked"),
+            anyhow::anyhow!("Accord panicked"),
             panic.unwrap_or_else(|| "The desktop thread panicked.".to_owned()),
         ),
     };
@@ -66,7 +66,7 @@ fn report(root: &Path, detail: &str) {
 fn save(root: &Path, detail: &str) -> io::Result<PathBuf> {
     let directory = root.join("crash-reports");
     let mut builder = tempfile::Builder::new();
-    builder.prefix("yapfast-crash-").suffix(".txt");
+    builder.prefix("accord-crash-").suffix(".txt");
     let mut file = std::fs::create_dir_all(&directory)
         .and_then(|()| builder.tempfile_in(&directory))
         .or_else(|_| builder.tempfile())?;
@@ -85,7 +85,7 @@ mod tests {
     #[test]
     fn crash_reports_are_kept_separately_from_the_log() {
         let root = tempfile::tempdir().unwrap();
-        std::fs::write(root.path().join("yapfast.log"), "previous log line").unwrap();
+        std::fs::write(root.path().join("accord.log"), "previous log line").unwrap();
         let first = super::save(root.path(), "first failure").unwrap();
         let second = super::save(root.path(), "second failure").unwrap();
         assert_eq!(

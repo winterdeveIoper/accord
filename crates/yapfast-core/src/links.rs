@@ -156,7 +156,7 @@ fn shows(text: &str, dest: &str) -> bool {
 }
 
 /// The address a masked link from [`mark_masked`] goes to, when it's one
-/// Yapfast opens.
+/// Accord opens.
 pub fn masked(link: &str) -> Option<&str> {
     link.strip_prefix(LEAVE).filter(|link| openable(link))
 }
@@ -200,7 +200,7 @@ pub fn plain_with_links(text: &str) -> Option<String> {
     Some(linked)
 }
 
-/// Whether Yapfast opens a clicked link: only web pages, never local files or
+/// Whether Accord opens a clicked link: only web pages, never local files or
 /// other programs. A name and password before the host, as in
 /// `https://discord.com@evil.example`, and invisible or direction-changing
 /// characters only serve to make a link look like it goes somewhere else.

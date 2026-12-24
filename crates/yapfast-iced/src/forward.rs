@@ -155,7 +155,7 @@ impl<'a> View<'a> {
                 tr("No conversations match.")
             } else {
                 tr(
-                    "There's nowhere to forward to yet. Yapfast forwards Matrix messages only \
+                    "There's nowhere to forward to yet. Accord forwards Matrix messages only \
                  into encrypted conversations.",
                 )
             };

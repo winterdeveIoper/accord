@@ -1,5 +1,5 @@
 //! The keys a manifest's keybind may suggest (`keybinds[].default`), such as
-//! `Ctrl+Shift+X`: what Yapfast binds the action to when the plugin is first
+//! `Ctrl+Shift+X`: what Accord binds the action to when the plugin is first
 //! turned on, which the person changes or takes away in Settings → Keybinds.
 //!
 //! The words are a closed list, any case, joined by `+`: the modifiers `Ctrl`,

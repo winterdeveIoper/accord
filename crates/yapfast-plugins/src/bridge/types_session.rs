@@ -85,7 +85,7 @@ impl HeldSend {
                     id: self.id,
                 }));
             }
-            // The notification shows as Yapfast would show it.
+            // The notification shows as Accord would show it.
             HookKind::NotificationPreShow => {
                 shared.announce(Notice::More(super::more_calls::MoreNotice::Notification {
                     id: self.id,

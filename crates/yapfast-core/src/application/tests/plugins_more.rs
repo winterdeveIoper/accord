@@ -1,4 +1,4 @@
-//! Round 14b in the application: what plugins ask of Yapfast's surfaces.
+//! Round 14b in the application: what plugins ask of Accord's surfaces.
 
 use super::*;
 use crate::plugins::slots::{Output, Slots};
@@ -286,7 +286,7 @@ fn a_plugins_voice_loop_plays_a_voice_message_again() {
     };
     assert!(
         !again(&play_to_the_end(&mut app)),
-        "no loop of Yapfast's own"
+        "no loop of Accord's own"
     );
     ask(
         &mut app,

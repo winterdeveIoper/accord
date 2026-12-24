@@ -39,7 +39,7 @@ impl Notifier {
             #[cfg(windows)]
             let root = root.to_owned();
             let started = std::thread::Builder::new()
-                .name("yapfast-notify".into())
+                .name("accord-notify".into())
                 .spawn(move || {
                     #[cfg(target_os = "linux")]
                     linux::run(alerts, opened);
@@ -117,7 +117,7 @@ mod linux {
         let clicks = connection.clone();
         let rooms = shown.clone();
         let listening = std::thread::Builder::new()
-            .name("yapfast-notify-clicks".into())
+            .name("accord-notify-clicks".into())
             .spawn(move || listen(&clicks, &rooms, opened));
         if let Err(error) = listening {
             tracing::warn!(%error, "notifications can't open their conversations");
@@ -129,9 +129,9 @@ mod linux {
             }
             let mut hints = HashMap::<&str, Value<'_>>::new();
             hints.insert("category", Value::from("im.received"));
-            // Yapfast plays its own sounds, and rings for a call itself.
+            // Accord plays its own sounds, and rings for a call itself.
             hints.insert("suppress-sound", Value::from(true));
-            // The server finds Yapfast's name and icon through its desktop entry.
+            // The server finds Accord's name and icon through its desktop entry.
             hints.insert("desktop-entry", Value::from(crate::icon::APP_ID));
             if let Some(picture) = &alert.picture
                 && let Some(image) = image_data(picture)
@@ -148,7 +148,7 @@ mod linux {
             }
             let actions: Vec<&str> = actions.iter().map(String::as_str).collect();
             let request = (
-                "Yapfast",
+                "Accord",
                 0u32,
                 "",
                 alert.title.as_str(),
@@ -243,12 +243,12 @@ mod linux {
     }
 }
 
-/// How many toasts a click still reaches Yapfast from: the notification center keeps
+/// How many toasts a click still reaches Accord from: the notification center keeps
 /// as many of an app's.
 #[cfg(windows)]
 const KEPT: usize = 20;
 
-/// The 256-pixel picture in Yapfast's icon file, which is stored as a PNG.
+/// The 256-pixel picture in Accord's icon file, which is stored as a PNG.
 #[cfg(any(windows, test))]
 fn icon_png() -> Option<&'static [u8]> {
     const ICON: &[u8] = include_bytes!("../assets/icons/app/yapfast.ico");
@@ -320,7 +320,7 @@ mod windows {
     use super::{KEPT, Style};
 
     /// Shows each alert as a toast until the window closes, and opens the conversation
-    /// of one that's clicked while Yapfast runs.
+    /// of one that's clicked while Accord runs.
     pub fn run(alerts: Receiver<(Alert, Style)>, opened: super::Opened, root: &Path) {
         let folder = root.join("notifications");
         // Toasts take their pictures by absolute paths.
@@ -360,24 +360,24 @@ mod windows {
         }
     }
 
-    /// Names Yapfast and its icon to Windows by its app ID, which a toast needs from
+    /// Names Accord and its icon to Windows by its app ID, which a toast needs from
     /// an app without a package. The installer's Start menu shortcut can't do it, as
     /// a portable copy hasn't got one.
     fn register(folder: &Path) -> anyhow::Result<ToastNotifier> {
         std::fs::create_dir_all(folder).context("making the notifications folder")?;
         let icon = folder.join("icon.png");
-        let png = super::icon_png().context("Yapfast's icon has no 256-pixel picture")?;
+        let png = super::icon_png().context("Accord's icon has no 256-pixel picture")?;
         if std::fs::read(&icon).ok().as_deref() != Some(png) {
             std::fs::write(&icon, png).context("writing the notification icon")?;
         }
         let key = format!(r"Software\Classes\AppUserModelId\{}", crate::icon::APP_ID);
-        crate::protocol::set_string(&key, Some("DisplayName"), "Yapfast")
-            .context("registering Yapfast's name")?;
+        crate::protocol::set_string(&key, Some("DisplayName"), "Accord")
+            .context("registering Accord's name")?;
         let icon = icon
             .to_str()
             .context("the data folder's path isn't Unicode")?;
         crate::protocol::set_string(&key, Some("IconUri"), icon)
-            .context("registering Yapfast's icon")?;
+            .context("registering Accord's icon")?;
         ToastNotificationManager::CreateToastNotifierWithId(&HSTRING::from(crate::icon::APP_ID))
             .context("starting toasts")
     }
@@ -398,7 +398,7 @@ mod windows {
                 )
             })
             .unwrap_or_default();
-        // Yapfast plays its own sounds, and rings for a call itself.
+        // Accord plays its own sounds, and rings for a call itself.
         let xml = format!(
             r#"<toast><visual><binding template="ToastGeneric">{picture}<text>{}</text><text>{}</text></binding></visual><audio silent="true"/></toast>"#,
             super::xml_text(&alert.title),

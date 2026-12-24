@@ -9,7 +9,7 @@
 use serde::{Deserialize, Serialize};
 
 // Only the limits Discord and Spotify keep themselves are here, so a plugin
-// meets what the services would refuse anyway and nothing Yapfast made up:
+// meets what the services would refuse anyway and nothing Accord made up:
 // how often a presence goes out is the gateway's five in twenty seconds
 // (`yapfast-discord`'s gateway coalesces to the latest), and Discord's and
 // Spotify's own rate limits answer 429, which the plugin is told.
@@ -106,7 +106,7 @@ pub fn builtin_sound(name: &str) -> Option<&'static str> {
 }
 
 /// `activity.set`: what the account shows it is doing, beside the game and the
-/// music Yapfast already shares.
+/// music Accord already shares.
 ///
 /// `name` is the activity's own; with `application_id`, the Discord
 /// application of the plugin's author, its pictures can be web addresses,
@@ -498,7 +498,7 @@ pub struct ServerAffinity {
 #[derive(Clone, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
 pub struct OAuthDecl {
-    /// `spotify`, whose addresses Yapfast knows, or a name of the plugin's
+    /// `spotify`, whose addresses Accord knows, or a name of the plugin's
     /// own with `authorize` and `token` given.
     pub provider: String,
     /// The plugin's own app's client id, from the service's developer page.
@@ -515,7 +515,7 @@ pub struct OAuthDecl {
     /// For a service whose app sends the browser back to its own server
     /// (ReviewDB, Decor): that address, `https`, as the app registered it.
     /// The service's server trades the code itself and gives a token back,
-    /// which comes to Yapfast through a `yapfast://plugin-oauth/<plugin>`
+    /// which comes to Accord through a `yapfast://plugin-oauth/<plugin>`
     /// link or which the person pastes into the small dialog the sign-in
     /// shows. No PKCE, no `token` address, no loopback; the token is kept as
     /// given until `oauth.logout`, or until the time it came with.
@@ -523,7 +523,7 @@ pub struct OAuthDecl {
     pub redirect: Option<String>,
     #[serde(default)]
     pub scopes: Vec<String>,
-    /// The service's authorization page, `https`, for a provider Yapfast
+    /// The service's authorization page, `https`, for a provider Accord
     /// doesn't know.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub authorize: Option<String>,
@@ -600,7 +600,7 @@ impl OAuthDecl {
         }
         match self.provider.as_str() {
             "spotify" if self.authorize.is_some() || self.token.is_some() || self.redirect.is_some() => Err(
-                "Yapfast knows Spotify's addresses, so `spotify` takes no `authorize`, `token` or `redirect`"
+                "Accord knows Spotify's addresses, so `spotify` takes no `authorize`, `token` or `redirect`"
                     .to_owned(),
             ),
             "spotify" => Ok(()),
@@ -779,13 +779,13 @@ pub struct KeybindDecl {
     pub action: String,
     pub label: String,
     /// The keys it is bound to when the plugin is first turned on, such as
-    /// `Ctrl+Shift+X` ([`crate::keys::parse`]), unless Yapfast or another
+    /// `Ctrl+Shift+X` ([`crate::keys::parse`]), unless Accord or another
     /// keybind has them; the person changes or removes them as any keybind.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub default: Option<String>,
     /// Where its keys work, one of [`KEYBIND_SCOPES`]: `global` (left out)
-    /// wherever the desktop lets Yapfast watch keys, as any keybind; `window`
-    /// only while Yapfast's own window has the keys, so keys every app uses,
+    /// wherever the desktop lets Accord watch keys, as any keybind; `window`
+    /// only while Accord's own window has the keys, so keys every app uses,
     /// such as `Ctrl+Tab` and `Ctrl+W`, are safe to suggest.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub scope: Option<String>,
@@ -812,7 +812,7 @@ pub struct KeybindWhen {
 pub const KEYBIND_BESIDE: [&str; 1] = ["split"];
 
 impl KeybindDecl {
-    /// Its keys work only in Yapfast's window.
+    /// Its keys work only in Accord's window.
     pub fn in_window(&self) -> bool {
         self.scope.as_deref() == Some("window")
     }

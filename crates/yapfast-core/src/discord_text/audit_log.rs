@@ -63,7 +63,7 @@ pub(super) async fn page(
 }
 
 /// Discord's answer, with only what Audit Log reads.
-pub(super) fn parse(log: &Value) -> AuditLog {
+pub(crate) fn parse(log: &Value) -> AuditLog {
     let list = |key: &str| log[key].as_array().into_iter().flatten();
     let entries = list("audit_log_entries")
         .filter_map(|entry| {

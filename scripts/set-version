@@ -20,8 +20,7 @@ sed -i "0,/^version = /s/^version = .*/version = \"$version\"/" Cargo.toml
 sed -i "/^name = \"yapfast\"$/{n;s/^version = .*/version = \"$version\"/}" Cargo.lock
 # A pkgver can't hold a prerelease's "-", and nightlies don't build from a tag.
 if [[ $version != *-* ]]; then
-  sed -i -e "s/^pkgver=.*/pkgver=$version/" -e "s/^pkgrel=.*/pkgrel=1/" packaging/arch/PKGBUILD
-  metainfo=packaging/linux/io.github.yapfast.Yapfast.metainfo.xml
+  metainfo=packaging/linux/local.accord.Accord.metainfo.xml
   if ! grep -q "<release version=\"$version\"" "$metainfo"; then
     sed -i "s|^  <releases>$|&\n    <release version=\"$version\" date=\"$(date +%F)\"/>|" "$metainfo"
   fi

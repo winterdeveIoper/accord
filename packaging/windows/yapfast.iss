@@ -1,8 +1,8 @@
-; Yapfast's Windows installer. scripts/package-windows.py compiles it with
+; Accord's Windows installer. scripts/package-windows.py compiles it with
 ; Inno Setup 7 on Windows or under Wine, from the same files as the portable ZIP.
 ;
 ; It installs for the person running it, without administrator rights, and can
-; start Yapfast in the tray when they sign in. That is the Run key value
+; start Accord in the tray when they sign in. That is the Run key value
 ; Settings > Advanced > "Start when you sign in" writes (src/autostart.rs), so
 ; the installer and the setting turn the same thing on and off.
 
@@ -12,38 +12,35 @@
 ; The full preview defines Edition and FileSuffix; the Discord release neither.
 ; Both share the AppId, so installing one replaces the other.
 #ifdef Edition
-  #define DisplayName "Yapfast (" + Edition + ")"
+  #define DisplayName "Accord (" + Edition + ")"
 #else
-  #define DisplayName "Yapfast"
+  #define DisplayName "Accord"
   #define FileSuffix ""
 #endif
 
 [Setup]
-; Windows knows an installed Yapfast by this; never change it.
-AppId={{19FF8D53-8D7E-4E66-91BB-E2F5BE307E9A}
-AppName=Yapfast
+; Windows knows an installed Accord by this; never change it.
+AppId={{401610AB-B27E-4CF6-8A58-896DCF372D44}
+AppName=Accord
 AppVersion={#AppVersion}
 AppVerName={#DisplayName} {#AppVersion}
-AppPublisher=Yapfast
-AppPublisherURL=https://yapfast.com
-AppSupportURL=https://github.com/yapfast/yapfast/issues
-AppUpdatesURL=https://github.com/yapfast/yapfast/releases
+AppPublisher=Accord
 VersionInfoVersion={#VersionNumber}
-; Per user: %LOCALAPPDATA%\Programs\Yapfast, with no UAC prompt.
+; Per user: %LOCALAPPDATA%\Programs\Accord, with no UAC prompt.
 PrivilegesRequired=lowest
-DefaultDirName={autopf}\Yapfast
+DefaultDirName={autopf}\Accord
 DisableProgramGroupPage=yes
 ArchitecturesAllowed=x64compatible
 ArchitecturesInstallIn64BitMode=x64compatible
 MinVersion=10.0
-OutputBaseFilename=Yapfast-{#AppVersion}{#FileSuffix}-windows-x64-setup
+OutputBaseFilename=Accord-{#AppVersion}{#FileSuffix}-windows-x64-setup
 SetupIconFile=..\..\assets\icons\app\yapfast.ico
-UninstallDisplayIcon={app}\yapfast.exe
+UninstallDisplayIcon={app}\accord.exe
 UninstallDisplayName={#DisplayName}
 WizardStyle=modern
 Compression=lzma2/max
 SolidCompression=yes
-; Yapfast keeps running in the tray with its window closed, so an update or
+; Accord keeps running in the tray with its window closed, so an update or
 ; uninstall closes it rather than asking.
 CloseApplications=force
 RestartApplications=no
@@ -55,7 +52,7 @@ LicenseFile={#LicenseFile}
 Name: "english"; MessagesFile: "compiler:Default.isl"
 
 [CustomMessages]
-english.StartOnSignIn=Start Yapfast automatically when Windows starts
+english.StartOnSignIn=Start Accord automatically when Windows starts
 english.StartOnSignInGroup=Startup:
 
 [Tasks]
@@ -67,33 +64,33 @@ Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{
 Source: "{#SourceDir}\*"; Excludes: "README.txt"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
 
 [Icons]
-Name: "{autoprograms}\Yapfast"; Filename: "{app}\yapfast.exe"
-Name: "{autodesktop}\Yapfast"; Filename: "{app}\yapfast.exe"; Tasks: desktopicon
+Name: "{autoprograms}\Accord"; Filename: "{app}\accord.exe"
+Name: "{autodesktop}\Accord"; Filename: "{app}\accord.exe"; Tasks: desktopicon
 
 [Registry]
-Root: HKCU; Subkey: "Software\Microsoft\Windows\CurrentVersion\Run"; ValueType: string; ValueName: "Yapfast"; ValueData: """{app}\yapfast.exe"" --background"; Tasks: startonsignin
+Root: HKCU; Subkey: "Software\Microsoft\Windows\CurrentVersion\Run"; ValueType: string; ValueName: "Accord"; ValueData: """{app}\accord.exe"" --background"; Tasks: startonsignin
 ; Chosen here, it starts even if Task Manager had turned it off before.
-Root: HKCU; Subkey: "Software\Microsoft\Windows\CurrentVersion\Explorer\StartupApproved\Run"; ValueType: none; ValueName: "Yapfast"; Flags: deletevalue dontcreatekey; Tasks: startonsignin
-; Yapfast's own links open here; claiming Discord's stays the person's choice.
-Root: HKCU; Subkey: "Software\Classes\yapfast"; ValueType: string; ValueName: ""; ValueData: "URL:Yapfast Protocol"; Flags: uninsdeletekey
-Root: HKCU; Subkey: "Software\Classes\yapfast"; ValueType: string; ValueName: "URL Protocol"; ValueData: ""; Flags: uninsdeletekey
-Root: HKCU; Subkey: "Software\Classes\yapfast\DefaultIcon"; ValueType: string; ValueName: ""; ValueData: """{app}\yapfast.exe"",0"; Flags: uninsdeletekey
-Root: HKCU; Subkey: "Software\Classes\yapfast\shell\open\command"; ValueType: string; ValueName: ""; ValueData: """{app}\yapfast.exe"" --open-link ""%1"""; Flags: uninsdeletekey
+Root: HKCU; Subkey: "Software\Microsoft\Windows\CurrentVersion\Explorer\StartupApproved\Run"; ValueType: none; ValueName: "Accord"; Flags: deletevalue dontcreatekey; Tasks: startonsignin
+; Accord's own links open here; claiming Discord's stays the person's choice.
+Root: HKCU; Subkey: "Software\Classes\accord"; ValueType: string; ValueName: ""; ValueData: "URL:Accord Protocol"; Flags: uninsdeletekey
+Root: HKCU; Subkey: "Software\Classes\accord"; ValueType: string; ValueName: "URL Protocol"; ValueData: ""; Flags: uninsdeletekey
+Root: HKCU; Subkey: "Software\Classes\accord\DefaultIcon"; ValueType: string; ValueName: ""; ValueData: """{app}\accord.exe"",0"; Flags: uninsdeletekey
+Root: HKCU; Subkey: "Software\Classes\accord\shell\open\command"; ValueType: string; ValueName: ""; ValueData: """{app}\accord.exe"" --open-link ""%1"""; Flags: uninsdeletekey
 ; Settings keeps the app discord:// links opened before claiming them here;
 ; uninstalling gives them back (below) and drops what was kept.
-Root: HKCU; Subkey: "Software\Yapfast"; Flags: uninsdeletekeyifempty dontcreatekey
-Root: HKCU; Subkey: "Software\Yapfast\DiscordProtocol"; Flags: uninsdeletekey dontcreatekey
-; Each start registers Yapfast's name and icon for its notifications
+Root: HKCU; Subkey: "Software\Accord"; Flags: uninsdeletekeyifempty dontcreatekey
+Root: HKCU; Subkey: "Software\Accord\DiscordProtocol"; Flags: uninsdeletekey dontcreatekey
+; Each start registers Accord's name and icon for its notifications
 ; (src/notify.rs); uninstalling forgets them.
-Root: HKCU; Subkey: "Software\Classes\AppUserModelId\io.github.yapfast.Yapfast"; Flags: uninsdeletekey dontcreatekey
+Root: HKCU; Subkey: "Software\Classes\AppUserModelId\local.accord.Accord"; Flags: uninsdeletekey dontcreatekey
 ; Uninstalling stops starting at sign-in, however it was turned on.
-Root: HKCU; Subkey: "Software\Microsoft\Windows\CurrentVersion\Run"; ValueType: none; ValueName: "Yapfast"; Flags: uninsdeletevalue dontcreatekey
-Root: HKCU; Subkey: "Software\Microsoft\Windows\CurrentVersion\Explorer\StartupApproved\Run"; ValueType: none; ValueName: "Yapfast"; Flags: uninsdeletevalue dontcreatekey
+Root: HKCU; Subkey: "Software\Microsoft\Windows\CurrentVersion\Run"; ValueType: none; ValueName: "Accord"; Flags: uninsdeletevalue dontcreatekey
+Root: HKCU; Subkey: "Software\Microsoft\Windows\CurrentVersion\Explorer\StartupApproved\Run"; ValueType: none; ValueName: "Accord"; Flags: uninsdeletevalue dontcreatekey
 
 [Run]
-Filename: "{app}\yapfast.exe"; Description: "{cm:LaunchProgram,Yapfast}"; Flags: nowait postinstall skipifsilent
+Filename: "{app}\accord.exe"; Description: "{cm:LaunchProgram,Accord}"; Flags: nowait postinstall skipifsilent
 
 [UninstallRun]
 ; Before the files go: discord:// links open in the app that had them again,
-; if Settings claimed them for this Yapfast.
-Filename: "{app}\yapfast.exe"; Parameters: "--release-discord-links"; Flags: runhidden waituntilterminated; RunOnceId: "ReleaseDiscordLinks"
+; if Settings claimed them for this Accord.
+Filename: "{app}\accord.exe"; Parameters: "--release-discord-links"; Flags: runhidden waituntilterminated; RunOnceId: "ReleaseDiscordLinks"

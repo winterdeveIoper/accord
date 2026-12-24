@@ -79,7 +79,7 @@ impl Bridge {
     /// Asks the plugins that offer to open links about one the person clicked,
     /// each on its own so every offer is its plugin's: only the plugins whose
     /// manifest lists the link's host are asked, so a link to anywhere else
-    /// never leaves Yapfast. The ids the offers will come back under, as
+    /// never leaves Accord. The ids the offers will come back under, as
     /// [`Notice::LinkOffer`]; none when nobody is asked.
     pub fn link_open(&mut self, url: &str) -> Vec<u64> {
         if !self.shared.enabled.load(Ordering::Relaxed) {
@@ -144,9 +144,9 @@ impl Bridge {
     }
 
     /// Asks the first plugin that ranks the quick switcher how it would order
-    /// what Yapfast found for a search. One plugin, so the list has one order
+    /// what Accord found for a search. One plugin, so the list has one order
     /// and its footer names whose; the answer comes back as
-    /// [`Notice::SwitcherRanked`], and the list shows Yapfast's order until it
+    /// [`Notice::SwitcherRanked`], and the list shows Accord's order until it
     /// does.
     pub fn switcher_rank(&mut self, mut pending: SwitcherPending) -> bool {
         if !self.shared.enabled.load(Ordering::Relaxed) {

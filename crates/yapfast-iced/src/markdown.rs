@@ -107,7 +107,7 @@ fn web_link(link: &str) -> bool {
 }
 
 /// What a search's found words are marked with in its results. The
-/// client's colour is in a stylesheet Yapfast hasn't read, so this is a
+/// client's colour is in a stylesheet Accord hasn't read, so this is a
 /// warm marker of its own.
 pub const SEARCH_HIGHLIGHT: Color = Color::from_rgba(0.98, 0.66, 0.1, 0.32);
 
@@ -387,7 +387,7 @@ fn marks(body: &mut Body, marks: &[Mark], item: &str, revealed: &impl Fn(usize) 
             // A web link's words take a mark's look (URL Highlighter colours
             // the links it matches), but never a mark that would cover them
             // or send them elsewhere; a mention, a spoiler's cover and the
-            // other links Yapfast makes keep theirs.
+            // other links Accord makes keep theirs.
             let web = run.link.as_deref().is_some_and(web_link);
             if run.code || (run.link.is_some() && !web) || run.emoji.is_some() || run.hidden {
                 runs.push(run);

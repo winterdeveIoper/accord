@@ -42,7 +42,7 @@ impl OggOpusWriter {
         writer.write_page(&[head.as_slice()], 0, 0x02);
 
         // Page 1: OpusTags (RFC 7845 §5.2).
-        let vendor = b"Yapfast";
+        let vendor = b"Accord";
         let mut tags = Vec::with_capacity(16 + vendor.len());
         tags.extend_from_slice(b"OpusTags");
         tags.extend_from_slice(&(vendor.len() as u32).to_le_bytes());

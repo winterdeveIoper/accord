@@ -42,7 +42,7 @@ void yapfast_hevc_free(struct yapfast_hevc *decoder) {
 struct yapfast_hevc *yapfast_hevc_new(unsigned threads) {
   struct yapfast_hevc *decoder = calloc(1, sizeof *decoder);
   if (!decoder) return NULL;
-  /* The caller reports decode errors through Yapfast's logger. */
+  /* The caller reports decode errors through Accord's logger. */
   av_log_set_level(AV_LOG_QUIET);
   const AVCodec *hevc = avcodec_find_decoder(AV_CODEC_ID_HEVC);
   decoder->context = hevc ? avcodec_alloc_context3(hevc) : NULL;
@@ -86,7 +86,7 @@ int yapfast_hevc_decode(struct yapfast_hevc *decoder, const unsigned char *data,
   if (received == AVERROR(EAGAIN)) return 0;
   if (received < 0) return -1;
   AVFrame *frame = decoder->frame;
-  /* Main profile's 8-bit 4:2:0, as Yapfast's encoders send; Main 10
+  /* Main profile's 8-bit 4:2:0, as Accord's encoders send; Main 10
    * pictures don't show. */
   if (frame->format != AV_PIX_FMT_YUV420P && frame->format != AV_PIX_FMT_YUVJ420P) return -2;
   if (frame->width > MAX_SIDE || frame->height > MAX_SIDE) return -2;

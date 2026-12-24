@@ -3,7 +3,7 @@
 //! `X-RateLimit-Remaining` more requests until `X-RateLimit-Reset-After`
 //! seconds pass, and a 429 marked global pauses every route. Routes about
 //! different channels, servers or webhooks share a bucket's name but not its
-//! count. Yapfast waits rather than sending a request Discord would refuse:
+//! count. Accord waits rather than sending a request Discord would refuse:
 //! refusals count against the account, and too many of them get its address
 //! blocked for a while.
 
@@ -30,7 +30,7 @@ pub struct Asker {
 pub struct RateNote {
     /// As [`route`] names it.
     pub route: String,
-    /// How long Yapfast held it before it went, to stay inside a limit.
+    /// How long Accord held it before it went, to stay inside a limit.
     pub held: Duration,
     /// What Discord said is left of the route's bucket, and its size.
     pub remaining: Option<u64>,
@@ -55,7 +55,7 @@ impl RateNote {
     }
 }
 
-/// The longest Yapfast waits on a limit before giving up on the request.
+/// The longest Accord waits on a limit before giving up on the request.
 pub const MAX_WAIT: Duration = Duration::from_secs(60);
 
 /// A time in seconds that Discord sent, held between `min` and `max`: a
@@ -107,13 +107,13 @@ impl Window {
 
 /// Discord blocks an address for an hour or more once 10,000 of its
 /// requests in 10 minutes were refused as unauthorized, forbidden or too
-/// many. Yapfast stops asking long before: at a tenth of that, something is
+/// many. Accord stops asking long before: at a tenth of that, something is
 /// going wrong. The API tracks login rejection separately for each credential.
 pub struct Refusals {
     inner: Mutex<Window>,
 }
 
-/// How many refusals in [`REFUSAL_SPAN`] stop Yapfast's requests until fewer
+/// How many refusals in [`REFUSAL_SPAN`] stop Accord's requests until fewer
 /// are recent.
 const REFUSAL_LIMIT: usize = 1000;
 const REFUSAL_SPAN: Duration = Duration::from_secs(10 * 60);

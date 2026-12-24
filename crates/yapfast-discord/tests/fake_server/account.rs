@@ -121,7 +121,7 @@ async fn plays_through_rpc(discord: &Discord, server: &str, directory: &std::pat
         let activities = presence["activities"].as_array().unwrap();
         activities
             .iter()
-            .any(|a| a["type"] == 4 && a["state"] == "Testing Yapfast")
+            .any(|a| a["type"] == 4 && a["state"] == "Testing Accord")
             && activities.iter().any(|a| {
                 a["name"] == "Fixture Game"
                     && a["application_id"] == "123456789012345678"
@@ -332,10 +332,10 @@ async fn shows_status_and_games() {
         .unwrap();
     assert_eq!(
         (custom.text.as_str(), custom.emoji_name.as_deref()),
-        ("Testing Yapfast", Some("🧪"))
+        ("Testing Accord", Some("🧪"))
     );
     presence_where(server, |presence| {
-        presence["activities"][0]["state"] == "Testing Yapfast"
+        presence["activities"][0]["state"] == "Testing Accord"
     })
     .await;
     #[cfg(target_os = "linux")]
@@ -805,7 +805,7 @@ async fn links_by_qr_code() {
     let login = timeout(WAIT, linking).await.unwrap().unwrap().unwrap();
     assert_eq!(login, client::TEST_TOKEN);
 
-    // Yapfast sent back the device cookie the API set, once it had it: the API
+    // Accord sent back the device cookie the API set, once it had it: the API
     // set it once, or twice if the first requests went together.
     let cookies: serde_json::Value =
         serde_json::from_str(&self::control(server, "GET", "/_control/cookies", "")).unwrap();
@@ -974,7 +974,7 @@ async fn refreshes_the_login_and_signs_out() {
         guild,
         ..
     } = Fixture::start("refreshes_the_login_and_signs_out").await;
-    // Discord refreshes the login in a READY: Yapfast asks with the new one
+    // Discord refreshes the login in a READY: Accord asks with the new one
     // from then on, and keeps it. The fake takes only the latest, and hands
     // the first back the same way for the tests after these.
     for login in ["yapfast-refreshed-token", client::TEST_TOKEN] {
@@ -1020,7 +1020,7 @@ async fn unlinking_ends_only_the_session_yapfast_made() {
     assert!(!discord.sign_out(token::origin()).await.unwrap());
     assert_eq!(logouts(), "0");
 
-    // Yapfast's own login, by QR code, keeps how it was linked when Discord
+    // Accord's own login, by QR code, keeps how it was linked when Discord
     // refreshes it.
     token::store_as(client::TEST_TOKEN, Origin::Qr).unwrap();
     token::refresh(client::TEST_TOKEN, "yapfast-refreshed-token").unwrap();

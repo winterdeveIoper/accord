@@ -185,9 +185,9 @@ pub enum HelperState {
     Stopped,
     /// Its resident memory in bytes, where this system can tell it.
     Running { memory: Option<u64> },
-    /// The binary isn't beside Yapfast's, so nothing can start.
+    /// The binary isn't beside Accord's, so nothing can start.
     Missing,
-    /// It crashed three times in a minute, so plugins stay off until Yapfast
+    /// It crashed three times in a minute, so plugins stay off until Accord
     /// starts again.
     Crashed,
 }

@@ -41,8 +41,8 @@ pub fn view<'a>(ctx: crate::ctx::Ctx<'a>) -> impl Iterator<Item = Element<'a, Me
 }
 
 /// What plugins say over the conversation (their notices and toasts) and
-/// Yapfast's warning about a plugin and Discord's limits, as the strips
-/// Yapfast's own notices are.
+/// Accord's warning about a plugin and Discord's limits, as the strips
+/// Accord's own notices are.
 #[cfg(feature = "plugins")]
 fn plugin_strips<'a>(ctx: crate::ctx::Ctx<'a>) -> Vec<Element<'a, Message>> {
     crate::plugin_slots::strips(ctx)
@@ -53,7 +53,7 @@ fn plugin_strips<'a>(_: crate::ctx::Ctx<'a>) -> Vec<Element<'a, Message>> {
     Vec::new()
 }
 
-/// That the GPU failed to start, so Yapfast draws on the CPU, until
+/// That the GPU failed to start, so Accord draws on the CPU, until
 /// dismissed.
 pub fn gpu_banner<'a>(ctx: crate::ctx::Ctx<'a>) -> Option<Element<'a, Message>> {
     ctx.gpu_notice.then(|| {
@@ -171,7 +171,7 @@ pub const LEAD: u32 = 18;
 /// drawn: its icon (`lead`, none when the body starts with a picture of its
 /// own), what it says taking the room there is, and its buttons at the end
 /// (Dismiss last), on the raised ground, no frame. A plugin's toasts and
-/// notices are drawn with it too, so they read as Yapfast's own notices do.
+/// notices are drawn with it too, so they read as Accord's own notices do.
 pub fn strip<'a>(
     ctx: crate::ctx::Ctx<'a>,
     lead: Option<Element<'a, Message>>,
