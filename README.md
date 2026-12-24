@@ -35,6 +35,7 @@ and draws its own window. Forked and first changed on 23 December 2026.
 
 | Press | To |
 | --- | --- |
+| `/` | See the commands: `/settings`, `/dm Bob`, `/call`, `/help` |
 | Ctrl+K | Go to a channel or DM by name |
 | `@name`, Enter | Tag someone |
 | Drop a file, or Alt+V | Send a file or a copied picture |

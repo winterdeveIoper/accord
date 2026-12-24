@@ -3,6 +3,7 @@
 //! `client` carries out.
 
 use std::{
+    cell::Cell,
     collections::{HashMap, HashSet},
     sync::Arc,
     time::{Duration, Instant},
@@ -26,11 +27,13 @@ use yapfast_discord::{
 };
 
 use crate::{
+    commands,
     files::{self, Attached, MOST},
     menu::{self, Item, Menu, Pick},
     pictures::{self, Picture, Pictures},
     plugins,
     server::{Change, Listing, Moderation, RoleEdit},
+    settings,
     stage::Stage,
     text::{Person, Tagged, clean, tag},
 };
@@ -190,6 +193,8 @@ pub enum Action {
     Microphone(String),
     Speaker(String),
     Status(&'static str),
+    /// The words beside this account's name, or none for `-`.
+    StatusText(String),
     /// Shows a screen or camera of the call, or none.
     Watch(Option<Stage>),
     /// Lists what can be shared.
@@ -235,7 +240,8 @@ pub enum Action {
     /// Reads what the plugin in a folder may do.
     ReviewPlugin(String),
     Plugin(plugins::Change),
-    Pictures,
+    /// Changes a setting of the terminal's.
+    Set(settings::Set),
 }
 
 #[derive(Default)]
@@ -342,6 +348,8 @@ pub struct App {
     pub files: Vec<Attached>,
     pub switcher: Input,
     pub switcher_row: usize,
+    /// The first rows on screen of the sidebar and the switcher, as last drawn.
+    pub tops: [Cell<usize>; 2],
     pub typing: Vec<(String, Instant)>,
     /// Something to tell, until the next key.
     pub notice: Option<String>,
@@ -358,6 +366,7 @@ pub struct App {
     /// The open channel's members, as far as Discord sent them.
     pub members: Vec<ListedMember>,
     pub pictures: Pictures,
+    pub settings: settings::Settings,
     /// The pictures on show in full, by address and name, and which of them.
     pub viewer: (Vec<(String, String)>, usize),
     pub call: voice::State,
@@ -412,6 +421,7 @@ impl App {
             files: Vec::new(),
             switcher: Input::default(),
             switcher_row: 0,
+            tops: Default::default(),
             typing: Vec::new(),
             notice: None,
             captcha: None,
@@ -421,6 +431,7 @@ impl App {
             waiting: false,
             members: Vec::new(),
             pictures: Pictures::default(),
+            settings: settings::Settings::default(),
             viewer: (Vec::new(), 0),
             call: voice::State::default(),
             stage: None,
@@ -1165,6 +1176,12 @@ impl App {
             KeyCode::Up => self.step_row(false),
             KeyCode::Down => self.step_row(true),
             KeyCode::Tab | KeyCode::Esc if self.open.is_some() => self.focus = Focus::Composer,
+            // With nothing open there's nowhere to type one.
+            KeyCode::Char('/') if self.open.is_none() => self.show_menu(menu::Page::Slash),
+            KeyCode::Char('/') => {
+                self.focus = Focus::Composer;
+                return self.composer_key(key);
+            }
             KeyCode::Enter | KeyCode::Right | KeyCode::Left => match self.rows.get(self.row)? {
                 Row::Place(place) if key.code != KeyCode::Left => {
                     let place = place.clone();
@@ -1268,7 +1285,7 @@ impl App {
             KeyCode::Enter if key.modifiers.intersects(newline) => self.input.insert("\n"),
             KeyCode::Enter => return self.submit(),
             KeyCode::Tab if self.input.text.starts_with('/') => {
-                return Some(Action::Commands(self.input.text.clone()));
+                return Some(Action::Commands(self.input.text.replacen("//", "/", 1)));
             }
             KeyCode::Tab => self.offer(),
             // Terminals keep Ctrl+V for text.
@@ -1303,6 +1320,20 @@ impl App {
         if self.input.text.trim().is_empty() && (self.files.is_empty() || editing) {
             return None;
         }
+        if !editing && let Some((name, given)) = commands::own(&self.input.text) {
+            if let Some(takes) = commands::needed(name).filter(|_| given.is_empty()) {
+                self.notice = Some(format!("Type more: /{name} {takes}"));
+                return None;
+            }
+            match commands::said(name, given) {
+                Some(said) => self.input.set(said),
+                None => {
+                    let given = given.to_owned();
+                    self.input.take();
+                    return self.run(name, &given);
+                }
+            }
+        }
         if open.read_only && self.mode == Mode::New {
             self.notice = Some("You can't send messages in this channel.".into());
             return None;
@@ -1310,7 +1341,8 @@ impl App {
         let typed = self.input.take();
         self.scroll = 0;
         if self.mode == Mode::New && typed.starts_with('/') {
-            return Some(Action::Command(typed));
+            // Two are for an app's command that's called as one of Accord's.
+            return Some(Action::Command(typed.replacen("//", "/", 1)));
         }
         let tagged = self.outgoing(typed);
         if let Some(name) = tagged.shared.first() {

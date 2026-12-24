@@ -44,16 +44,20 @@ use yapfast_discord::{
     search,
     server_settings::Roles,
     service::{Discord, Live, Searched, SharedNames},
+    settings::CustomStatus,
 };
 use yapfast_plugin_api::{call::HostReturn, event::EventKind, hook::Draft};
 
 use crate::{
     app::{Action, App, Mode, Place},
+    commands as own_commands,
     files::{self, Attached, Copied},
     form,
     menu::{self, Item, Menu, Pick},
     pictures::{self, Picture},
-    plugins, slash,
+    plugins,
+    settings::Settings,
+    slash,
     stage::{self, FRAMES, Stage},
     text::{self, clean, tag},
     ui,
@@ -129,7 +133,7 @@ where
         if let Some(error) = drawn {
             return Err(error.into());
         }
-        if std::mem::take(&mut client.app.bell) {
+        if std::mem::take(&mut client.app.bell) && client.app.settings.bell {
             execute!(std::io::stdout(), Print('\x07'))?;
         }
         if !client.step().await? {
@@ -185,7 +189,9 @@ impl Client {
     pub fn new(discord: Discord, input: mpsc::UnboundedReceiver<Event>, root: PathBuf) -> Self {
         let live = discord.live();
         let mut snapshots = discord.snapshots();
-        let app = App::new(snapshots.borrow_and_update().clone());
+        let mut app = App::new(snapshots.borrow_and_update().clone());
+        app.settings = Settings::read(&root);
+        app.apply_settings();
         let (done, results) = mpsc::unbounded_channel();
         stage::start();
         let mut client = Self {
@@ -788,6 +794,16 @@ impl Client {
             Action::Status(status) => {
                 self.ask("", async move |discord| discord.set_status(status).await);
             }
+            Action::StatusText(text) => {
+                let text = Some(text.trim()).filter(|text| *text != "-");
+                let status = text.map(|text| CustomStatus {
+                    text: text.to_owned(),
+                    ..CustomStatus::default()
+                });
+                self.ask("Done.", async move |discord| {
+                    discord.set_custom_status(status).await
+                });
+            }
             Action::Message(user) => self.spawn(async move |discord| {
                 Some(match discord.open_dm(&user).await {
                     Ok(channel) => Done::Direct(channel),
@@ -890,7 +906,14 @@ impl Client {
             }
             Action::Microphone(id) => self.voice(Command::Microphone(id)),
             Action::Speaker(id) => self.voice(Command::Speaker(id)),
-            Action::Pictures => self.app.pictures.hidden ^= true,
+            Action::Set(set) => {
+                self.app.settings.change(set);
+                self.app.apply_settings();
+                if let Err(error) = self.app.settings.write(&self.root) {
+                    self.app.notice = Some(format!("This lasts until you quit: {error}"));
+                }
+                self.app.refresh_menu();
+            }
             Action::Invite(link) => self.list("Join this server?".into(), async move |discord| {
                 let link = link.trim();
                 let code = link_code(link).unwrap_or(link);
@@ -1484,9 +1507,10 @@ impl Client {
             }
             Done::Commands { typed, index, .. } => match index {
                 Ok(index) if std::mem::take(&mut self.app.waiting) => {
-                    let mut items = self.app.plugin_command_items(&typed);
+                    let mut items = own_commands::items(&typed);
+                    items.extend(self.app.plugin_command_items(&typed));
                     items.extend(command_items(&index, &typed));
-                    let page = menu::Page::Answer("Apps' commands".into());
+                    let page = menu::Page::Answer("Commands".into());
                     self.app.push_menu(Menu::new(page, items));
                 }
                 Ok(_) => {}
@@ -1619,7 +1643,7 @@ fn command_items(index: &CommandIndex, typed: &str) -> Vec<Item> {
             let app = app.map_or("", |app| &app.name);
             let label = format!("{name} {}", slash::usage(&variant));
             let note = format!("{} ({app})", variant.description);
-            Some(Item::new(label, note, Pick::Fill(format!("{name} "))))
+            Some(Item::new(label, note, Pick::Fill(slash::typed(&name))))
         });
     let mut items: Vec<_> = items.collect();
     if items.is_empty() {

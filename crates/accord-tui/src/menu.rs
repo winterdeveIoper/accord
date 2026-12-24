@@ -2,6 +2,8 @@
 //! from, narrowed by typing. Most are made from [`App`] and made again as it
 //! changes; the others hold what Discord answered.
 
+use std::cell::Cell;
+
 use ratatui::crossterm::event::{KeyCode, KeyEvent};
 use yapfast_core::{
     plugins::{settings, slots::Slot},
@@ -16,6 +18,7 @@ use yapfast_discord::{
 
 use crate::{
     app::{Action, App, Focus, Input, Place},
+    commands,
     plugins::{self, Widget},
     server::{Change, channel_items, colour_items},
     text::clean,
@@ -25,6 +28,13 @@ use crate::{
 pub enum Page {
     /// What can be done anywhere.
     Commands,
+    /// Those that are typed after a `/`.
+    Slash,
+    Settings,
+    Colours,
+    /// How loud the microphone is, or the speakers.
+    Volume(bool),
+    Noise,
     Friends,
     /// Someone, by user id and name.
     Person(String, String),
@@ -76,6 +86,7 @@ pub enum Ask {
     AddFriend,
     Invite,
     Gif,
+    StatusText,
     /// A field of the open form, and what's in it.
     Field(usize, String),
     Change(Change),
@@ -95,19 +106,21 @@ impl Ask {
             Self::AddFriend => "Their username",
             Self::Invite => "Invite link",
             Self::Gif => "Search for a GIF",
+            Self::StatusText => "What to say (- for nothing)",
             Self::Field(..) | Self::Setting(..) | Self::Widget(..) => "Your answer",
             Self::Change(change) => change.title(),
             Self::Plugin => "Path of the plugin's folder",
         }
     }
 
-    fn action(self, text: String) -> Action {
+    pub fn action(self, text: String) -> Action {
         match self {
             Self::Search => Action::Search(text),
             Self::Attach => Action::Attach(text),
             Self::AddFriend => Action::AddFriend(text),
             Self::Invite => Action::Invite(text),
             Self::Gif => Action::Gifs(text),
+            Self::StatusText => Action::StatusText(text),
             Self::Field(..) => Action::Nothing,
             Self::Change(change) => Action::Change(change, text),
             Self::Plugin => Action::ReviewPlugin(text),
@@ -131,6 +144,8 @@ pub enum Pick {
     Key(char),
     /// Does something and leaves the menu open.
     Stay(Action),
+    /// Runs one of Accord's own commands with nothing after it.
+    Run(&'static str),
     /// Puts text in place of all that's typed.
     Fill(String),
     /// Puts text in place of the word before the cursor, and what to send
@@ -191,6 +206,8 @@ pub struct Menu {
     pub filter: Input,
     /// The row picked, among [`Self::shown`].
     pub row: usize,
+    /// The first row on screen, as last drawn.
+    pub top: Cell<usize>,
 }
 
 impl Menu {
@@ -200,6 +217,7 @@ impl Menu {
             items,
             filter: Input::default(),
             row: 0,
+            top: Cell::default(),
         };
         menu.settle();
         menu
@@ -260,7 +278,12 @@ impl Menu {
 
     pub fn title(&self) -> String {
         match &self.page {
-            Page::Commands => "Commands".into(),
+            Page::Commands | Page::Slash => "Commands".into(),
+            Page::Settings => "Settings".into(),
+            Page::Colours => "Colour".into(),
+            Page::Volume(false) => "Microphone volume".into(),
+            Page::Volume(true) => "Speaker volume".into(),
+            Page::Noise => "Noise removal".into(),
             Page::Friends => "Friends".into(),
             Page::Person(_, name) => clean(name),
             Page::Requests | Page::Request(_) => "Message requests".into(),
@@ -443,6 +466,13 @@ impl App {
         match pick {
             Pick::Do(action) => return Some(action),
             Pick::Go(place) => return self.go(place),
+            Pick::Run(name) => {
+                // What was typed to find it.
+                if self.input.text.starts_with('/') {
+                    self.input.take();
+                }
+                return self.run(name, "");
+            }
             Pick::Key(key) => {
                 let Some(Page::Message(id)) = of else {
                     return None;
@@ -467,6 +497,11 @@ impl App {
     fn items(&self, page: &Page) -> Vec<Item> {
         match page {
             Page::Commands => self.commands(),
+            Page::Slash => commands::items(""),
+            Page::Settings => self.settings_items(),
+            Page::Colours => self.colour_choices(),
+            Page::Volume(speakers) => self.volume_choices(*speakers),
+            Page::Noise => self.noise_choices(),
             Page::Friends => self.friends(),
             Page::Person(id, name) => self.person(id, name),
             Page::Requests => self.requests(),
@@ -577,16 +612,8 @@ impl App {
             show("Show me as…", &self.snapshot.presence, Page::Status),
             act("Microphone…", "", Action::Devices(false)),
             act("Speakers…", "", Action::Devices(true)),
-            act(
-                if self.pictures.hidden {
-                    "Show pictures"
-                } else {
-                    "Hide pictures"
-                },
-                "",
-                Action::Pictures,
-            ),
             act("Plugins…", "", Action::Plugins),
+            show("Settings…", "/settings", Page::Settings),
             act("Quit", "Ctrl+Q", Action::Quit),
         ]);
         let quit = items.len() - 1;

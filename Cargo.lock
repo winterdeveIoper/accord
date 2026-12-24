@@ -43,6 +43,7 @@ dependencies = [
  "image",
  "qrcode",
  "ratatui",
+ "serde",
  "serde_json",
  "tempfile",
  "tokio",

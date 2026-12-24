@@ -24,6 +24,7 @@ use yapfast_plugin_api::{
 use crate::{
     app::{Action, App},
     menu::{Ask, Item, Page, Pick},
+    slash,
     text::{clean, wrap},
 };
 
@@ -202,7 +203,7 @@ impl App {
             let name = format!("/{}", command.name);
             let note = format!("{} ({plugin})", command.description.unwrap_or_default());
             let starts = name.starts_with(typed);
-            starts.then(|| Item::new(&name, note, Pick::Fill(format!("{name} "))))
+            starts.then(|| Item::new(&name, note, Pick::Fill(slash::typed(&name))))
         });
         items.collect()
     }

@@ -22,7 +22,9 @@ use yapfast_discord::{
 use super::Client;
 use crate::{
     app::{Action, App, Focus, Mode, Row},
+    menu::{Ask, Item, Menu, Page as MenuPage, Pick},
     server::Listing,
+    settings::{Set, Settings},
     ui,
 };
 
@@ -338,6 +340,83 @@ fn a_command_is_never_sent_as_a_message() {
     app.paste("/login hunter2");
     let sent = press(&mut app, KeyCode::Enter);
     assert_eq!(sent, Some(Action::Command("/login hunter2".into())));
+}
+
+#[test]
+fn own_commands_run_and_leave_the_apps_theirs() {
+    let mut app = app();
+    let mut enter = |typed: &str| {
+        app.input.take();
+        app.paste(typed);
+        let action = press(&mut app, KeyCode::Enter);
+        let menu = app.menus.last().map(|menu| menu.page.clone());
+        app.close_menus();
+        (action, menu, app.input.text.clone())
+    };
+    assert_eq!(enter("/settings").1, Some(MenuPage::Settings));
+    assert_eq!(enter("/Mute").0, Some(Action::Mute));
+    // One Accord's doesn't take, and one with two slashes, are an app's.
+    let theirs = |typed: &str| Some(Action::Command(typed.into()));
+    assert_eq!(enter("/mute @user2").0, theirs("/mute @user2"));
+    assert_eq!(enter("//help").0, theirs("/help"));
+    assert_eq!(enter("/status idle").0, Some(Action::Status("idle")));
+    let saying = Some(Action::StatusText("Out for lunch".into()));
+    assert_eq!(enter("/status Out for lunch").0, saying);
+    assert_eq!(enter("/go random").0, Some(Action::Open));
+    assert_eq!(enter("/search").1, Some(MenuPage::Ask(Ask::Search)));
+    let sent = Action::Send {
+        text: "_waves_".into(),
+        reply: None,
+    };
+    assert_eq!(enter("/me waves").0, Some(sent));
+    // Without what it needs it stays to be finished, and sends nothing.
+    assert_eq!(enter("/me"), (None, None, "/me".into()));
+    assert_eq!(enter("/dm Nobody Here").0, None);
+    assert!(app.notice.as_ref().unwrap().contains("Nobody Here"));
+    app.input.take();
+    app.paste("/s");
+    let shown = drawn(&mut app, 100, 24);
+    assert!(
+        shown.contains("/settings") && !shown.contains("/quit"),
+        "{shown}"
+    );
+}
+
+#[test]
+fn a_list_moves_only_at_its_edges() {
+    let mut app = app();
+    let mut items = vec![Item::heading("The top")];
+    items.extend((1..=40).map(|n| Item::new(format!("row {n:02}"), "", Pick::Do(Action::Nothing))));
+    app.push_menu(Menu::new(MenuPage::Answer("Long".into()), items));
+    let mut steps = |code, times| {
+        for _ in 0..times {
+            press(&mut app, code);
+            drawn(&mut app, 100, 20);
+        }
+        (app.menus[0].top.get(), drawn(&mut app, 100, 20))
+    };
+    let (bottom, _) = steps(KeyCode::Down, 30);
+    assert!(bottom > 0);
+    // Turning round moves what's picked, and not the list, both ways.
+    assert_eq!(steps(KeyCode::Up, 5).0, bottom);
+    assert_eq!(steps(KeyCode::Down, 5).0, bottom);
+    let (top, shown) = steps(KeyCode::Up, 30);
+    assert_eq!(top, 0);
+    assert!(shown.contains("The top"), "{shown}");
+    assert_eq!(steps(KeyCode::Down, 5).0, 0);
+}
+
+#[test]
+fn settings_last_and_a_broken_file_is_no_trouble() {
+    let folder = tempfile::tempdir().unwrap();
+    let mut settings = Settings::read(folder.path());
+    assert_eq!(settings, Settings::default());
+    settings.change(Set::Clock);
+    settings.change(Set::Colour("green"));
+    settings.write(folder.path()).unwrap();
+    assert_eq!(Settings::read(folder.path()), settings);
+    std::fs::write(folder.path().join("terminal.json"), "{").unwrap();
+    assert_eq!(Settings::read(folder.path()), Settings::default());
 }
 
 #[test]
@@ -680,6 +759,7 @@ async fn talks_on_the_fake_discord() {
     watches_and_shares(&mut session, &address).await;
     joins_a_call_already_going(&mut session, &address, &files).await;
     starts_a_call(&mut session, &address).await;
+    types_commands(&mut session).await;
     drop(session);
     let _ = std::fs::remove_dir_all(files);
 }
@@ -735,6 +815,45 @@ async fn starts_a_call(session: &mut Session, address: &str) {
     session.press(KeyCode::F(4));
     session.until_app(|app| !app.call.active()).await;
     control(address, "hang-up");
+}
+
+async fn types_commands(session: &mut Session) {
+    let enter = |session: &Session, typed: &str| {
+        session.paste(typed);
+        session.press(KeyCode::Enter);
+    };
+    enter(session, "/dm Bob");
+    session.until("Message Bob").await;
+    enter(session, "/call bob");
+    session.until("Call Bob?").await;
+    session.press(KeyCode::Esc);
+    enter(session, "/status Out for lunch");
+    session
+        .until_app(|app| {
+            let status = app.snapshot.custom_status.as_ref();
+            status.is_some_and(|status| status.text == "Out for lunch")
+        })
+        .await;
+    enter(session, "/status -");
+    session
+        .until_app(|app| app.snapshot.custom_status.is_none())
+        .await;
+    enter(session, "/settings");
+    session.pick("12-hour").await;
+    // The page stays open and shows the change.
+    session.until("● 12-hour clock").await;
+    let kept = Settings::read(&session.client.root);
+    assert!(kept.twelve_hour);
+    session.press(KeyCode::Esc);
+    enter(session, "/shrug");
+    session
+        .until_app(|app| app.messages.last().unwrap().content == r"¯\\\_(ツ)\_/¯")
+        .await;
+    session.paste("/pi");
+    session.until("Pinned messages").await;
+    session.press(KeyCode::Tab);
+    session.pick("/pins").await;
+    session.until_app(|app| app.input.text.is_empty()).await;
 }
 
 async fn go_to(session: &Session, place: &str) {

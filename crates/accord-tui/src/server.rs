@@ -45,7 +45,7 @@ impl Change {
             Self::EmojiName(..) => "The emoji's new name",
             Self::NewEmoji(_) => "Path of the picture",
             Self::RoleColour(..) => "Colour, as #3498db",
-            Self::Nick(..) => "Their nickname (- for none)",
+            Self::Nick(..) => "The nickname (- for none)",
             Self::ChannelName(..) => "The channel's new name",
             Self::Topic(_) => "The channel's topic (- for none)",
         }

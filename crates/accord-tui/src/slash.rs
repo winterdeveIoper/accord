@@ -5,6 +5,8 @@ use std::path::PathBuf;
 use serde_json::{Value, json};
 use yapfast_discord::commands::{CommandOption, Variant, option};
 
+use crate::commands;
+
 /// Whether `text` uses `variant`, and what follows its name.
 fn rest<'a>(variant: &Variant<'_>, text: &'a str) -> Option<&'a str> {
     let rest = text.strip_prefix('/')?.strip_prefix(&*variant.name())?;
@@ -20,6 +22,13 @@ pub fn find<'a, 'b>(
         .into_iter()
         .filter_map(|variant| rest(&variant, text).map(|rest| (variant, rest)))
         .min_by_key(|(_, rest)| rest.len())
+}
+
+/// How an app's or plugin's command is typed: after two slashes where
+/// Accord's own of that name goes first.
+pub fn typed(name: &str) -> String {
+    let own = commands::own(name).is_some();
+    format!("{}{name} ", if own { "/" } else { "" })
 }
 
 /// What a command takes, to type after its name.

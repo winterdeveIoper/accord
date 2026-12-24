@@ -4,8 +4,25 @@ What Accord changes from [Yapfast](https://github.com/yapfast/yapfast) 0.5.1, ne
 
 ## 24 December 2026
 
+### From Yapfast
+
+Its 146 commits up to `99ef0a2e8`. Those you'd notice most:
+
+- Calls: a dropped call tries again and keeps you muted or deafened, expired voice
+  sessions are renewed, and the microphone stays closed in a stage's audience.
+- Screen sharing lists every monitor on Windows.
+- Private nicknames for people, mention badges coloured by the kind of ping, embeds in
+  pins and search results, and app icons that match the theme.
+- Spoilers cover the embeds and invites of links inside them.
+- Less in the logs: no paths, server replies or addresses.
+- `portable.txt` beside the program keeps its data there too.
+- Saving games and Spotify to Discord's Recent Activity, off until you turn it on.
+
 ### Added
 
+- `/settings` in the terminal: pictures, bell, clock, colour, volumes, noise removal,
+  devices and status, kept for next time. 31 more commands, such as `/dm`, `/call`, `/go`
+  and `/status`, show as you type `/`.
 - The terminal starts calls: F5 in a DM, or Call in a person's menu. It asks first, and
   shows whom it's ringing until they answer.
 - F5 joins a DM's call that's going on already: one you declined, left, or that began
@@ -19,6 +36,8 @@ What Accord changes from [Yapfast](https://github.com/yapfast/yapfast) 0.5.1, ne
 ### Fixed
 
 - The call's bar says F2 unmutes while you're muted.
+- Lists in the terminal keep their place when you turn round, and scroll only once what's
+  picked reaches an edge.
 
 ## 23 December 2026
 

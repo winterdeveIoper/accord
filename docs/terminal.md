@@ -36,8 +36,37 @@ accord-tui --unlink   # sign out, and forget the login and cached files
 | | s | Save its files to Downloads |
 | | v, o | See its pictures in full, open its file or link in the browser |
 
-An app's command is typed as `/ban user:@name reason:being rude`. What starts with
-`/` is never sent as a message; start with a space for that.
+## Commands
+
+Type `/` and Accord's own commands show, narrowed as you go on; Tab lists them with the
+apps' and plugins'. `/help` has them all.
+
+| Type | To |
+| --- | --- |
+| `/settings` | Change what's below |
+| `/call`, `/call Bob`, `/hangup` | Call the open DM or someone, after asking, and leave |
+| `/mute`, `/deafen`, `/share`, `/camera`, `/watch` | What F2, F3, F8, F9 and F7 do |
+| `/dm Bob`, `/go general` | Open a DM, or a channel or DM |
+| `/search words`, `/gif words`, `/sticker`, `/file path` | Search here, or send something |
+| `/pins`, `/threads`, `/members`, `/friends`, `/requests` | List them |
+| `/add username`, `/joinserver invite` | Add a friend, join a server |
+| `/server`, `/nick name` | This server's settings, your nickname in it |
+| `/status idle`, `/status Out for lunch`, `/status -` | Your status, a message beside it, none |
+| `/me text`, `/spoiler text`, `/shrug`, `/tableflip` | Send it in italics, covered, or with a face |
+| `/pictures`, `/plugins`, `/quit` | Show or hide pictures, plugins, close |
+
+An app's command is typed as `/ban user:@name reason:being rude`. When an app or plugin
+has one called as Accord's, two slashes run theirs: `//help`. What starts with `/` is
+never sent as a message; start with a space for that.
+
+## Settings
+
+`/settings`, also in the commands, has pictures, the terminal's bell, a 12-hour clock,
+the colour of what's in use, the devices calls use, the volume of the microphone and
+speakers, noise removal and stream quality. They're kept in `terminal.json` in Accord's
+data folder, apart from the window's own settings. Your status and status message are
+there too; Discord keeps those, for every device.
+
 
 `@name` tags whoever goes by that name or username, in any case, whether it was
 completed with Tab or typed out. In a server too big to know everyone of, Discord is
@@ -71,8 +100,8 @@ foot, iTerm2 and others. On Windows the terminal is asked; elsewhere those known
 them are named in `sixel.rs`. The rest get half blocks, two pixels to a character, which
 need true colour. `ACCORD_PICTURES=sixel` or `blocks` picks one. Video is drawn at most
 15 times a second, in 252 colours as sixels, whatever rate it's sent at. While a menu is
-open over a picture, that picture hides. Hide pictures in the commands stops fetching
-them. Spoilers show on the picked message.
+open over a picture, that picture hides. Turned off in the settings, they aren't
+fetched. Spoilers show on the picked message.
 
 ## Plugins
 
@@ -100,7 +129,7 @@ It can't open an app's activity; the window can.
 `app.rs` holds the state and what keys and events do to it, without waiting on
 anything, and `menu.rs` the menus made from it. `client.rs` runs them on the service.
 `ui.rs` draws, with `rich.rs` for Markdown, and `pictures.rs` and `sixel.rs` for
-pictures; `slash.rs` reads commands and `text.rs` cleans and wraps text. `files.rs` takes files in
+pictures; `commands.rs` has Accord's own commands, `slash.rs` reads the apps', `settings.rs` keeps the settings and `text.rs` cleans and wraps text. `files.rs` takes files in
 and saves them. `stage.rs` has screens and cameras, `form.rs` bots' forms, `server.rs` server settings and `plugins.rs`
 plugins. `cargo test -p accord-tui` tests them offline; add `-- --ignored` for the test
 against the fake Discord, which needs `bun` and a `cargo build` before it.

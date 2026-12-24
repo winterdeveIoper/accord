@@ -21,6 +21,7 @@ emojis = "0.9"
 image = { version = "0.25", default-features = false, features = ["png"] }
 qrcode = { version = "0.15", default-features = false }
 ratatui = { version = "0.30", default-features = false, features = ["crossterm"] }
+serde.workspace = true
 serde_json.workspace = true
 tempfile.workspace = true
 tokio = { workspace = true, features = ["macros"] }

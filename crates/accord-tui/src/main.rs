@@ -3,6 +3,7 @@
 
 mod app;
 mod client;
+mod commands;
 mod files;
 mod form;
 mod menu;
@@ -10,6 +11,7 @@ mod pictures;
 mod plugins;
 mod rich;
 mod server;
+mod settings;
 mod sixel;
 mod slash;
 mod stage;
