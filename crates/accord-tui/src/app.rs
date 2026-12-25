@@ -32,6 +32,7 @@ use crate::{
     buddy, commands,
     files::{self, Attached, MOST},
     menu::{self, Item, Menu, Pick},
+    mouse::Areas,
     pictures::{self, Picture, Pictures},
     plugins,
     server::{Change, Listing, Moderation, RoleEdit},
@@ -251,6 +252,7 @@ pub enum Action {
     Plugin(plugins::Change),
     /// Changes a setting of the terminal's.
     Set(settings::Set),
+    NextUnread,
 }
 
 #[derive(Default)]
@@ -359,6 +361,14 @@ pub struct App {
     pub switcher_row: usize,
     /// The first rows on screen of the sidebar and the switcher, as last drawn.
     pub tops: [Cell<usize>; 2],
+    /// The wheel moved the sidebar from its picked row, until the next key.
+    pub wheeled: bool,
+    pub areas: Areas,
+    /// The last message read before the open channel was opened, if there were
+    /// more: a line goes under it.
+    read_to: Option<u64>,
+    /// The messages that came below while scrolled up.
+    pub below: usize,
     pub typing: Vec<(String, Instant)>,
     /// Something to tell, until the next key.
     pub notice: Option<String>,
@@ -437,6 +447,10 @@ impl App {
             switcher: Input::default(),
             switcher_row: 0,
             tops: Default::default(),
+            wheeled: false,
+            areas: Areas::default(),
+            read_to: None,
+            below: 0,
             typing: Vec::new(),
             notice: None,
             captcha: None,
@@ -765,6 +779,8 @@ impl App {
             }
         }
         let id = place.id.clone();
+        self.read_to = self.unread_after(&place);
+        self.wheeled = false;
         self.open = Some(place);
         self.lay_rows();
         if let Some(row) = self.rows.iter().position(|row| row_id(row) == Some(&id)) {
@@ -781,6 +797,62 @@ impl App {
         self.selected = None;
         self.deleting = None;
         self.focus = Focus::Composer;
+    }
+
+    /// The last message read in `place`, if there are newer ones.
+    fn unread_after(&self, place: &Place) -> Option<u64> {
+        let mut dms = self.snapshot.conversations.iter();
+        let (unread, last) = match dms.find(|dm| dm.id == place.id) {
+            Some(dm) => (dm.unread, dm.last_read),
+            None => {
+                let mut channels = self.server(&place.guild)?.channels();
+                let channel = channels.find(|channel| channel.id == place.id)?;
+                (channel.marks.unread, channel.marks.last_read)
+            }
+        };
+        (unread && last > 0).then_some(last)
+    }
+
+    /// Whether the message at `at` is the first that was new here.
+    pub fn first_new(&self, at: usize) -> bool {
+        let Some((read, before)) = self.read_to.zip(at.checked_sub(1)) else {
+            return false;
+        };
+        self.messages[before].order() <= read && self.messages[at].order() > read
+    }
+
+    /// Opens the first channel with something new, those that mention this
+    /// account before the others.
+    pub fn next_unread(&mut self) -> Option<Action> {
+        let muted = |place: &Place| {
+            let server = self.server(&place.guild);
+            server.is_some_and(|server| server.marks.muted)
+        };
+        let new = |place: &Place| place.mentions > 0 || (place.unread && !muted(place));
+        let places = self.places().into_iter();
+        let next = places
+            .filter(|place| place.kind == Kind::Text && !self.is_open(&place.id) && new(place))
+            .min_by_key(|place| place.mentions == 0);
+        let Some(next) = next else {
+            self.notice = Some("You're all caught up.".into());
+            return None;
+        };
+        self.go(next)
+    }
+
+    /// Unread mentions and DMs, everywhere.
+    pub fn waiting_count(&self) -> u64 {
+        let rows = self.rows.iter().map(|row| match row {
+            Row::Place(place) if place.guild == PRIVATE => place.mentions,
+            Row::Folder { mentions, .. } => *mentions,
+            Row::Server {
+                mentions,
+                foldered: false,
+                ..
+            } => *mentions,
+            _ => 0,
+        });
+        rows.sum()
     }
 
     pub fn is_open(&self, channel: &str) -> bool {
@@ -833,6 +905,7 @@ impl App {
         if self.scroll > 0 && newest {
             // What's being read stays where it is.
             self.scroll += self.message_lines(at, self.view.0).len();
+            self.below += 1;
         } else if self.messages.len() > KEPT && self.selected.is_none() {
             self.messages.drain(..self.messages.len() - KEPT);
             self.older = self.messages.first().map(Message::order);
@@ -970,7 +1043,7 @@ impl App {
         }
     }
 
-    fn leave_messages(&mut self) {
+    pub fn leave_messages(&mut self) {
         self.selected = None;
         self.deleting = None;
         if self.focus == Focus::Messages {
@@ -1079,6 +1152,7 @@ impl App {
         }
         self.notice = self.den.key();
         self.waiting = false;
+        self.wheeled = false;
         let deleting = self.deleting.take();
         match key.code {
             KeyCode::Char('q') if control => return Some(Action::Quit),
@@ -1126,6 +1200,12 @@ impl App {
                 self.switcher_row = 0;
                 self.focus = Focus::Switcher;
                 return None;
+            }
+            KeyCode::Char('n') if control && self.stage.is_none() => {
+                self.menus.clear();
+                self.leave_messages();
+                self.focus = self.resting();
+                return Some(Action::NextUnread);
             }
             KeyCode::PageUp => return self.scroll_up(self.view.1.saturating_sub(2).max(1)),
             KeyCode::PageDown => {
@@ -1595,6 +1675,9 @@ impl App {
                 };
                 self.leave_messages();
             }
+            KeyCode::Char('e') if own && message.editable && !self.input.text.is_empty() => {
+                self.notice = Some("Send or clear what you're writing first.".into());
+            }
             KeyCode::Char('e') if own && message.editable => {
                 self.mode = Mode::Edit(message.id.clone());
                 let text = message
@@ -1634,7 +1717,7 @@ impl App {
         None
     }
 
-    fn select(&mut self, at: usize) {
+    pub fn select(&mut self, at: usize) {
         self.selected = Some(self.messages[at].id.clone());
         let (width, height) = self.view;
         let below: usize = (at + 1..self.messages.len())
@@ -1649,7 +1732,7 @@ impl App {
         }
     }
 
-    fn scroll_up(&mut self, lines: usize) -> Option<Action> {
+    pub fn scroll_up(&mut self, lines: usize) -> Option<Action> {
         let all: usize = (0..self.messages.len())
             .map(|at| self.message_lines(at, self.view.0).len())
             .sum();

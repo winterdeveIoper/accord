@@ -15,6 +15,7 @@ accord-tui --unlink   # sign out, and forget the login and cached files
 | --- | --- | --- |
 | Anywhere | Ctrl+P or F1 | Every command, narrowed by typing |
 | | Ctrl+K | Find a channel or DM by name |
+| | Ctrl+N | Go to the next channel with something new, mentions first |
 | | Ctrl+C | Copy the picked message, the picked menu row or what's typed |
 | | PgUp, PgDn | Scroll; the top loads older messages |
 | | F2, F3, F4 | Mute, deafen, leave the call |
@@ -36,6 +37,16 @@ accord-tui --unlink   # sign out, and forget the login and cached files
 | | s | Save its files to Downloads |
 | | v, o | See its pictures in full, open its file or link in the browser |
 
+The mouse works too: a click opens a channel, picks a message or a menu's row, and puts
+you in what's being written. Clicking a picked message again, or right-clicking one, shows
+everything it offers; a right click on what's being written pastes. A click on the line
+over it goes to the newest message. The wheel scrolls what it's over. Hold Shift to select
+text as the terminal does, or turn the mouse off in the settings.
+
+A line marks where you stopped reading. While you're scrolled up, what came below is
+counted, and Esc goes there. From 200 characters before the most a message may have,
+they're counted. The terminal's title says how many mentions and DMs wait.
+
 ## Commands
 
 Type `/` and Accord's own commands show, narrowed as you go on; Tab lists them with the
@@ -47,6 +58,7 @@ apps' and plugins'. `/help` has them all.
 | `/call`, `/call Bob`, `/hangup` | Call the open DM or someone, after asking, and leave |
 | `/mute`, `/deafen`, `/share`, `/camera`, `/watch` | What F2, F3, F8, F9 and F7 do |
 | `/dm Bob`, `/go general` | Open a DM, or a channel or DM |
+| `/unread` | Go to the next channel with something new |
 | `/search words`, `/gif words`, `/sticker`, `/file path` | Search here, or send something |
 | `/pins`, `/threads`, `/members`, `/friends`, `/requests` | List them |
 | `/add username`, `/joinserver invite` | Add a friend, join a server |
@@ -63,7 +75,7 @@ never sent as a message; start with a space for that.
 
 ## Settings
 
-`/settings`, also in the commands, has pictures, the terminal's bell, a 12-hour clock,
+`/settings`, also in the commands, has pictures, the mouse, the terminal's bell, a 12-hour clock,
 the colour of what's in use, the devices calls use, the volume of the microphone and
 speakers, noise removal and stream quality. They're kept in `terminal.json` in Accord's
 data folder, apart from the window's own settings. Your status and status message are
@@ -123,7 +135,8 @@ foot, iTerm2 and others. On Windows the terminal is asked; elsewhere those known
 them are named in `sixel.rs`. The rest get half blocks, two pixels to a character, which
 need true colour. `ACCORD_PICTURES=sixel` or `blocks` picks one. Video is drawn at most
 15 times a second, in 252 colours as sixels, whatever rate it's sent at. While a menu is
-open over a picture, that picture hides. Turned off in the settings, they aren't
+open over a picture, that picture hides. Those on screen stay in memory with 2 MB of the
+others; the rest come back from the disk cache. Turned off in the settings, they aren't
 fetched. Spoilers show on the picked message.
 
 ## Plugins
@@ -152,7 +165,7 @@ It can't open an app's activity; the window can.
 `app.rs` holds the state and what keys and events do to it, without waiting on
 anything, and `menu.rs` the menus made from it. `client.rs` runs them on the service.
 `ui.rs` draws, with `rich.rs` for Markdown, and `pictures.rs` and `sixel.rs` for
-pictures; `commands.rs` has Accord's own commands, `slash.rs` reads the apps', `settings.rs` keeps the settings, `accounts.rs` links and lists accounts, `buddy.rs` has the buddies and `text.rs` cleans and wraps text. `files.rs` takes files in
+pictures; `mouse.rs` turns clicks into keys, `commands.rs` has Accord's own commands, `slash.rs` reads the apps', `settings.rs` keeps the settings, `accounts.rs` links and lists accounts, `buddy.rs` has the buddies and `text.rs` cleans and wraps text. `files.rs` takes files in
 and saves them. `stage.rs` has screens and cameras, `form.rs` bots' forms, `server.rs` server settings and `plugins.rs`
 plugins. `cargo test -p accord-tui` tests them offline; add `-- --ignored` for the test
 against the fake Discord, which needs `bun` and a `cargo build` before it.

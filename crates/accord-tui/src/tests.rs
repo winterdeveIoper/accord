@@ -7,7 +7,9 @@ use std::{
 use ratatui::{
     Terminal,
     backend::TestBackend,
-    crossterm::event::{Event, KeyCode, KeyEvent, KeyModifiers},
+    crossterm::event::{
+        Event, KeyCode, KeyEvent, KeyModifiers, MouseButton, MouseEvent, MouseEventKind,
+    },
 };
 use tokio::sync::mpsc;
 use yapfast_discord::{
@@ -111,6 +113,104 @@ fn screen(terminal: &Terminal<TestBackend>) -> String {
     let rows = buffer.content().chunks(width);
     rows.map(|row| row.iter().map(|cell| cell.symbol()).collect::<String>() + "\n")
         .collect()
+}
+
+/// Does `kind` with the mouse where `what` is on screen.
+fn point(app: &mut App, kind: MouseEventKind, what: &str) -> Option<Action> {
+    let screen = drawn(app, 100, 30);
+    let mut lines = screen.lines().enumerate();
+    let (row, at) = lines
+        .find_map(|(row, line)| Some((row, line.find(what)?, line)))
+        .map(|(row, at, line)| (row, line[..at].chars().count()))
+        .unwrap_or_else(|| panic!("no {what} in\n{screen}"));
+    app.mouse(MouseEvent {
+        kind,
+        column: at as u16,
+        row: row as u16,
+        modifiers: KeyModifiers::NONE,
+    })
+}
+
+#[test]
+fn the_mouse_opens_scrolls_and_picks() {
+    const CLICK: MouseEventKind = MouseEventKind::Down(MouseButton::Left);
+    let mut app = app();
+    let words = |at| message(at, "2", &format!("said {at:02}"));
+    app.newest_page(page((1..=40).map(words).collect(), false));
+    assert_eq!(point(&mut app, CLICK, "said 40"), None);
+    let picked = app.messages.last().map(|message| message.id.clone());
+    assert_eq!((app.focus, &app.selected), (Focus::Messages, &picked));
+    point(&mut app, CLICK, "said 40");
+    assert_eq!(app.focus, Focus::Menu);
+    point(&mut app, CLICK, "SERVERS");
+    assert_eq!(app.focus, Focus::Messages, "beside it closes it");
+    app.paste("ignored");
+    point(&mut app, CLICK, "Message #general");
+    assert_eq!((app.focus, app.scroll), (Focus::Composer, 0));
+
+    point(&mut app, MouseEventKind::ScrollUp, "said 40");
+    assert_eq!(app.scroll, 3);
+    app.live(Live::Created(message(41, "2", "said 41")));
+    assert!(!drawn(&mut app, 100, 30).contains("said 41"));
+    point(&mut app, CLICK, "1 new");
+    assert!(drawn(&mut app, 100, 30).contains("said 41"));
+
+    app.input.set("half".into());
+    point(&mut app, CLICK, "said 41");
+    app.messages.last_mut().unwrap().author_id = ME.into();
+    press(&mut app, KeyCode::Char('e'));
+    assert_eq!(app.input.text, "half", "an edit takes no draft's place");
+    assert_eq!(point(&mut app, CLICK, "#random"), Some(Action::Open));
+    assert!(app.is_open("11"));
+}
+
+#[test]
+fn whats_new_is_found_and_has_a_line() {
+    let server = Server {
+        id: "5".into(),
+        name: "Server".into(),
+        text_channels: vec![channel("10", "read"), channel("11", "new")],
+        ..Server::default()
+    };
+    let server = MarkedServer::marked(server, Default::default(), |channel| ChannelMarks {
+        access: Access::Join,
+        unread: channel.id == "11",
+        mentions: u64::from(channel.id == "11") * 2,
+        last_read: 2 << 22,
+        ..ChannelMarks::default()
+    });
+    let mut app = App::new(Arc::new(Snapshot {
+        status: Status::Online,
+        user_id: Some(ME.into()),
+        servers: vec![server],
+        ..Snapshot::default()
+    }));
+    assert_eq!(app.waiting_count(), 2);
+    assert_eq!(app.next_unread(), Some(Action::Open));
+    assert!(app.is_open("11"));
+    let words = |at| message(at, "2", &format!("said {at}"));
+    app.newest_page(page((1..=4).map(words).collect(), false));
+    let lines = |app: &App| -> Vec<String> {
+        let all = (0..4).flat_map(|at| app.message_lines(at, 40));
+        all.map(|line| line.to_string()).collect()
+    };
+    let shown = lines(&app);
+    let new = shown.iter().position(|line| line.contains("── New"));
+    let after = |what: &str| shown.iter().position(|line| line.contains(what));
+    assert!(after("said 2") < new && new < after("said 3"));
+    assert_eq!(app.next_unread(), None, "it's the open one");
+    find(&mut app, "read");
+    app.newest_page(page((1..=4).map(words).collect(), false));
+    assert!(!lines(&app).concat().contains("New"));
+}
+
+#[test]
+fn a_long_message_is_counted() {
+    let mut app = app();
+    app.input.set("a".repeat(1700));
+    assert!(!drawn(&mut app, 100, 30).contains("/2000"));
+    app.input.set("é".repeat(1990));
+    assert!(drawn(&mut app, 100, 30).contains(" 1990/2000 "));
 }
 
 #[test]
@@ -438,8 +538,12 @@ fn draws_messages_safely_at_any_size() {
     // Reading back, a new message doesn't move what's on screen.
     press(&mut app, KeyCode::PageUp);
     let before = drawn(&mut app, 100, 24);
+    assert!(before.contains("↓ Esc to the newest"));
     app.live(Live::Created(message(4, "2", "newer")));
-    assert_eq!(drawn(&mut app, 100, 24), before);
+    let after = drawn(&mut app, 100, 24);
+    assert!(after.contains("↓ 1 new, Esc to them"));
+    let messages = |screen: &str| screen.split("Message #general").next().map(str::to_owned);
+    assert_eq!(messages(&after), messages(&before));
     app.paste(&long);
     for (width, height) in [(1, 1), (2, 3), (12, 5), (69, 8), (71, 40), (300, 90)] {
         for focus in [Focus::Sidebar, Focus::Composer, Focus::Switcher] {

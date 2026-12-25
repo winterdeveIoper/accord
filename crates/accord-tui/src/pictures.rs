@@ -24,10 +24,10 @@ use crate::sixel::{Paint, cell};
 
 /// The most downloaded for one picture.
 pub const LIMIT: usize = 16 << 20;
-/// How many decoded pictures stay: a few KB each as half blocks, and up to
-/// 140 KB as sixels.
+/// The bytes of decoded pictures that stay once they're off screen, up to 300
+/// KB each as sixels, and how many. The disk cache has the others.
+const KEPT_BYTES: usize = 2 << 20;
 const KEPT: usize = 200;
-const KEPT_SIXELS: usize = 60;
 
 /// Starts the text that stands for a row of a picture drawn as sixels, until
 /// [`placed`] takes it out. [`crate::text::clean`] keeps it out of messages.
@@ -98,6 +98,17 @@ impl Picture {
                 true => Drawn::Sixels(paint(&rgba, width), Mutex::new((0, 0, "".into()))),
                 false => Drawn::Blocks { width, rgba },
             },
+        }
+    }
+
+    /// The bytes it takes, about.
+    fn size(&self) -> usize {
+        match &self.drawn {
+            Drawn::Blocks { rgba, .. } => rgba.len(),
+            Drawn::Sixels(paint, last) => {
+                let last = last.lock().unwrap_or_else(PoisonError::into_inner);
+                paint.size() + last.2.len()
+            }
         }
     }
 
@@ -202,29 +213,46 @@ pub fn pictured(line: &Line<'_>) -> bool {
 pub struct Pictures {
     /// None for one still coming, or that couldn't be had.
     kept: HashMap<Key, Option<Arc<Picture>>>,
+    /// Those shown last at the back, of which `shown` since the last look.
     order: VecDeque<Key>,
+    shown: usize,
     /// Those on screen and not asked for yet.
     wanted: Vec<Key>,
     pub hidden: bool,
 }
 
 impl Pictures {
+    /// Keeps or fetches a picture that's on screen.
     pub fn want(&mut self, key: Key) {
-        if self.hidden || self.kept.contains_key(&key) {
+        if self.hidden {
             return;
         }
-        let most = if cell().1 { KEPT_SIXELS } else { KEPT };
-        if self.order.len() >= most
-            && let Some(old) = self.order.pop_front()
-        {
-            self.kept.remove(&old);
+        if let Some(at) = self.order.iter().position(|known| *known == key) {
+            if at < self.order.len() - self.shown {
+                self.shown += 1;
+            }
+            self.order.remove(at);
+        } else {
+            self.shown += 1;
+            self.kept.insert(key.clone(), None);
+            self.wanted.push(key.clone());
         }
-        self.order.push_back(key.clone());
-        self.kept.insert(key.clone(), None);
-        self.wanted.push(key);
+        self.order.push_back(key);
     }
 
+    /// Those to fetch, once a screen is drawn. Lets go of the ones it left out
+    /// longest ago that are too many to keep.
     pub fn wanted(&mut self) -> Vec<Key> {
+        let kept = self.kept.values().flatten();
+        let mut size: usize = kept.map(|picture| picture.size()).sum();
+        while self.order.len() > self.shown
+            && (size > KEPT_BYTES || self.order.len() > KEPT)
+            && let Some(old) = self.order.pop_front()
+        {
+            let gone = self.kept.remove(&old).flatten();
+            size -= gone.map_or(0, |picture| picture.size());
+        }
+        self.shown = 0;
         std::mem::take(&mut self.wanted)
     }
 
@@ -299,6 +327,27 @@ mod tests {
         assert_eq!(lines[0].spans[0].style.fg, Some(Color::Rgb(255, 0, 0)));
         assert_eq!(lines[0].spans[0].style.bg, Some(Color::Rgb(0, 0, 255)));
         assert_eq!(lines[1].to_string(), "▀ ");
+    }
+
+    #[test]
+    fn those_off_screen_go_first_and_none_on_it() {
+        let mut pictures = Pictures::default();
+        let key = |at: u32| (at.to_string(), (1, 1));
+        let half = || Picture::new(vec![255; KEPT_BYTES / 2], 64, Paint::quick);
+        for at in 0..3 {
+            pictures.want(key(at));
+            assert_eq!(pictures.wanted(), [key(at)]);
+            pictures.take(&key(at), half());
+        }
+        pictures.want(key(0));
+        assert!(pictures.wanted().is_empty());
+        let kept = [0, 1, 2].map(|at| pictures.get(&key(at)).is_some());
+        assert_eq!(kept, [true, false, true]);
+        pictures.want(key(1));
+        pictures.take(&key(1), half());
+        (0..3).for_each(|at| pictures.want(key(at)));
+        pictures.wanted();
+        assert_eq!(pictures.kept.len(), 3);
     }
 
     #[test]

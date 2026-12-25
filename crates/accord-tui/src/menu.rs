@@ -286,6 +286,18 @@ impl Menu {
         self.row = next.unwrap_or(self.row);
     }
 
+    /// Picks the row at `at`, if it does something.
+    pub fn pick_row(&mut self, at: usize) -> bool {
+        let does = self
+            .shown()
+            .nth(at)
+            .is_some_and(|item| item.pick != Pick::Nothing);
+        if does {
+            self.row = at;
+        }
+        does
+    }
+
     pub fn title(&self) -> String {
         match &self.page {
             Page::Commands | Page::Slash => "Commands".into(),
@@ -622,6 +634,7 @@ impl App {
             }
         }
         items.extend([
+            act("Go to the next unread", "Ctrl+N", Action::NextUnread),
             show("Friends", "", Page::Friends),
             show("Message requests", "", Page::Requests),
             show("Add a friend…", "", Page::Ask(Ask::AddFriend)),

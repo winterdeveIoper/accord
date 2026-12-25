@@ -13,6 +13,7 @@ use ratatui::{
 };
 use yapfast_core::voice::Phase;
 use yapfast_discord::{
+    api::message_limit,
     components::{self, Beside, Card},
     embed::Embed,
     message::{Message, Poll, Reply, Shown},
@@ -35,6 +36,8 @@ const NARROW: u16 = 70;
 /// Messages by one author this close together share a header, in seconds.
 const TOGETHER: u64 = 7 * 60;
 const COMPOSER: usize = 8;
+/// How many characters before the most a message may have they're counted.
+const NEAR: usize = 200;
 /// The most commands shown while one is typed.
 const HINTS: usize = 8;
 const AUTHORS: [Color; 6] = [
@@ -47,6 +50,7 @@ const AUTHORS: [Color; 6] = [
 ];
 
 pub fn draw(app: &mut App, frame: &mut Frame<'_>) {
+    app.areas = Default::default();
     if let Some(linking) = &app.linking {
         accounts::draw(linking, frame);
         return;
@@ -85,6 +89,7 @@ pub fn draw(app: &mut App, frame: &mut Frame<'_>) {
         let [left, under] =
             Layout::vertical([Constraint::Min(1), Constraint::Length(tall)]).areas(left);
         draw_sidebar(app, frame, left);
+        app.areas.sidebar = left;
         if tall > 0 {
             app.den.draw(frame, under);
         }
@@ -100,10 +105,11 @@ pub fn draw(app: &mut App, frame: &mut Frame<'_>) {
     draw_status(app, frame, status);
     if app.focus == Focus::Switcher {
         draw_switcher(app, frame, body);
+        app.areas.list = switcher_area(body);
     }
     if let Some(menu) = app.menus.last() {
         let colour = app.settings.colour();
-        draw_menu(menu, &mut app.pictures, colour, frame, body);
+        app.areas.list = draw_menu(menu, &mut app.pictures, colour, frame, body);
     }
 }
 
@@ -185,7 +191,7 @@ fn draw_stage(app: &mut App, frame: &mut Frame<'_>) {
     // Under a menu there's only the menu: a frame would draw over it.
     if let Some(menu) = app.menus.last() {
         let colour = app.settings.colour();
-        draw_menu(menu, &mut app.pictures, colour, frame, area);
+        app.areas.list = draw_menu(menu, &mut app.pictures, colour, frame, area);
     } else if let Some(picture) = &app.frame {
         draw_centered(picture, frame, area);
     } else {
@@ -285,13 +291,14 @@ fn menu_area(area: Rect) -> Rect {
     area.centered(Constraint::Max(76), Constraint::Max(24))
 }
 
+/// Says where its list is.
 fn draw_menu(
     menu: &Menu,
     pictures: &mut Pictures,
     colour: Color,
     frame: &mut Frame<'_>,
     area: Rect,
-) {
+) -> Rect {
     /// A picture beside the list, in characters.
     const PICTURE: (u16, u16) = (32, 16);
     let whole = menu_area(area);
@@ -360,7 +367,8 @@ fn draw_menu(
         let first = menu.row - headings.count();
         menu.top.set(menu.top.get().min(first));
     }
-    draw_list(list, menu.row, &menu.top, frame, area);
+    draw_list(list, Some(menu.row), &menu.top, frame, area);
+    area
 }
 
 fn marked(name: String, unread: bool, mentions: u64, limit: usize) -> Line<'static> {
@@ -433,14 +441,21 @@ fn draw_sidebar(app: &App, frame: &mut Frame<'_>, area: Rect) {
             Focus::Sidebar => Style::new().add_modifier(Modifier::REVERSED),
             _ => Style::new(),
         });
-    draw_list(list, app.row, &app.tops[0], frame, area);
+    let row = (!app.wheeled).then_some(app.row);
+    draw_list(list, row, &app.tops[0], frame, area);
 }
 
 /// Draws a list where it was scrolled to, moving it only when the picked row
 /// would leave the screen.
-fn draw_list(list: List<'_>, row: usize, top: &Cell<usize>, frame: &mut Frame<'_>, area: Rect) {
+fn draw_list(
+    list: List<'_>,
+    row: Option<usize>,
+    top: &Cell<usize>,
+    frame: &mut Frame<'_>,
+    area: Rect,
+) {
     let mut state = ListState::default()
-        .with_selected(Some(row))
+        .with_selected(row)
         .with_offset(top.get());
     frame.render_stateful_widget(list, area, &mut state);
     top.set(state.offset());
@@ -498,6 +513,9 @@ fn draw_channel(app: &mut App, frame: &mut Frame<'_>, area: Rect, over: Option<R
     if !app.call.active() && app.joinable().is_none() && app.callable().is_some() {
         title.push_span("   F5 call".dim());
     }
+    if app.loading && !app.messages.is_empty() {
+        title.push_span("   Loading older messages…".dim());
+    }
     frame.render_widget(
         title,
         Rect {
@@ -507,6 +525,7 @@ fn draw_channel(app: &mut App, frame: &mut Frame<'_>, area: Rect, over: Option<R
     );
     // From the newest up, only as far as the view reaches.
     let mut lines: Vec<Line<'_>> = Vec::new();
+    let mut of: Vec<usize> = Vec::new();
     for at in (0..app.messages.len()).rev() {
         if lines.len() >= app.scroll + height {
             break;
@@ -519,17 +538,23 @@ fn draw_channel(app: &mut App, frame: &mut Frame<'_>, area: Rect, over: Option<R
                 line.style = line.style.add_modifier(Modifier::REVERSED);
             }
         }
+        let below = lines.len() + own.len() <= app.scroll;
         for file in &app.messages[at].attachments {
-            if !file.spoiler
+            if !below
+                && !file.spoiler
                 && let Some((key, _)) = pictures::place(file, columns.saturating_sub(4))
             {
                 app.pictures.want(key);
             }
         }
+        of.extend(own.iter().map(|_| at));
         lines.extend(own.into_iter().rev());
     }
     // A resize or a deletion can leave less than what was scrolled past.
     app.scroll = app.scroll.min(lines.len().saturating_sub(height));
+    if app.scroll == 0 {
+        app.below = 0;
+    }
     if app.messages.is_empty() {
         let state = match app.loading {
             true => "Loading…",
@@ -545,6 +570,11 @@ fn draw_channel(app: &mut App, frame: &mut Frame<'_>, area: Rect, over: Option<R
         ..history
     };
     let mut visible: Vec<_> = visible.into_iter().rev().collect();
+    let of = of.into_iter().skip(app.scroll).take(height);
+    app.areas.lines = of.collect();
+    app.areas.lines.reverse();
+    app.areas.messages = place;
+    app.areas.composer = composer;
     let placed = pictures::placed(&mut visible);
     frame.render_widget(Paragraph::new(visible), place);
     draw_pictures(&app.pictures, frame, place, placed, over);
@@ -568,12 +598,30 @@ fn draw_channel(app: &mut App, frame: &mut Frame<'_>, area: Rect, over: Option<R
     };
     let focused = app.focus == Focus::Composer;
     let typed = typed.into_iter().skip(first).take(shown).map(Line::from);
-    let mut border = block(app.focus_colour(focused))
-        .title(format!(" {} ", cut(&label, inner.saturating_sub(2))));
+    let down = match (app.scroll, app.below) {
+        (0, _) => String::new(),
+        (_, 0) => " ↓ Esc to the newest ".into(),
+        (_, below) => format!(" ↓ {below} new, Esc to them "),
+    };
+    let room = inner.saturating_sub(width(&down) + 2);
+    let mut border = block(app.focus_colour(focused)).title(format!(" {} ", cut(&label, room)));
+    if room > 0 {
+        border = border.title(Line::from(down).cyan().right_aligned());
+    }
+    let account = app.snapshot.account.as_ref();
+    let most = message_limit(account.map_or(0, |account| account.premium_type));
+    let long = app.input.text.chars().count();
+    if long + NEAR > most {
+        let count = Line::from(format!(" {long}/{most} ")).right_aligned();
+        border = border.title_bottom(match long > most {
+            true => count.red().bold(),
+            false => count.yellow(),
+        });
+    }
     if !app.files.is_empty() {
         let names: Vec<_> = app.files.iter().map(|file| &*file.name).collect();
         let names = format!("With {}, Backspace takes one off", names.join(", "));
-        border = border.title_bottom(format!(" {} ", cut(&names, inner.saturating_sub(2))));
+        border = border.title_bottom(format!(" {} ", cut(&names, inner.saturating_sub(16))));
     }
     let widget = Paragraph::new(typed.collect::<Vec<_>>()).block(border);
     frame.render_widget(widget, composer);
@@ -605,7 +653,7 @@ fn draw_status(app: &App, frame: &mut Frame<'_>, area: Rect) {
         }
         Status::Online => Line::from(cut(
             match app.focus {
-                Focus::Sidebar => "↑↓ move  Enter open  ←→ fold  Ctrl+K find  Ctrl+P commands  Tab write",
+                Focus::Sidebar => "↑↓ move  Enter open  ←→ fold  Ctrl+K find  Ctrl+N unread  Ctrl+P commands  Tab write",
                 Focus::Composer => {
                     "Enter send  Alt+Enter new line  ↑ messages  / commands  Ctrl+K find  F1 menu  Tab complete, or channels"
                 }
@@ -643,7 +691,7 @@ fn draw_switcher(app: &App, frame: &mut Frame<'_>, area: Rect) {
         .block(block(app.focus_colour(true)).title(title))
         .highlight_style(Style::new().add_modifier(Modifier::REVERSED));
     frame.render_widget(Clear, area);
-    draw_list(list, app.switcher_row, &app.tops[1], frame, area);
+    draw_list(list, Some(app.switcher_row), &app.tops[1], frame, area);
 }
 
 fn local(message: &Message) -> DateTime<Local> {
@@ -674,6 +722,11 @@ impl App {
             let day = format!("── {} ", time.format("%A %-d %B %Y"));
             let rest = columns.saturating_sub(width(&day));
             lines.push(Line::from(cut(&format!("{day}{}", "─".repeat(rest)), columns)).dim());
+        }
+        let new = self.first_new(at);
+        if new {
+            let rest = "─".repeat(columns.saturating_sub(7));
+            lines.push(Line::from(cut(&format!("── New {rest}"), columns)).red());
         }
         if self.blocked(&message.author_id) {
             lines.push(Line::from("  Message from someone you blocked or ignore").dim());
@@ -709,6 +762,7 @@ impl App {
             return lines;
         }
         let together = !new_day
+            && !new
             && message.reply.is_none()
             && earlier.is_some_and(|earlier| {
                 earlier.author_id == message.author_id

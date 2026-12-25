@@ -12,10 +12,10 @@ use ratatui::{
     Terminal,
     backend::Backend,
     crossterm::{
-        event::{Event, KeyEventKind},
+        event::{DisableMouseCapture, EnableMouseCapture, Event, KeyEventKind},
         execute,
         style::Print,
-        terminal::{BeginSynchronizedUpdate, EndSynchronizedUpdate},
+        terminal::{BeginSynchronizedUpdate, EndSynchronizedUpdate, SetTitle},
     },
 };
 use tokio::sync::{
@@ -133,7 +133,24 @@ where
 {
     let mut client = Client::new(discord, input, root);
     let mut shown = None;
+    let mut mouse = false;
+    let mut waiting = None;
     loop {
+        if client.app.settings.mouse != mouse {
+            mouse ^= true;
+            let _ = match mouse {
+                true => execute!(std::io::stdout(), EnableMouseCapture),
+                false => execute!(std::io::stdout(), DisableMouseCapture),
+            };
+        }
+        let count = client.app.waiting_count();
+        if waiting.replace(count) != Some(count) {
+            let title = match count {
+                0 => "Accord".to_owned(),
+                count => format!("({count}) Accord"),
+            };
+            execute!(std::io::stdout(), SetTitle(title))?;
+        }
         // Shown all at once, where the terminal can.
         execute!(std::io::stdout(), BeginSynchronizedUpdate)?;
         let open = client.app.open.as_ref().map(|place| place.id.clone());
@@ -565,6 +582,27 @@ impl Client {
         });
     }
 
+    /// Whether `event` changed what's on screen, or nothing once it's to quit.
+    fn take_input(&mut self, event: Event) -> Option<bool> {
+        let action = match event {
+            Event::Key(key) if key.kind != KeyEventKind::Release => self.app.key(key),
+            Event::Mouse(mouse) => self.app.mouse(mouse),
+            Event::Paste(text) => {
+                self.app.paste(&text);
+                None
+            }
+            Event::Resize(..) => None,
+            _ => return Some(false),
+        };
+        match action {
+            Some(Action::Quit) => return None,
+            Some(action) => self.act(action),
+            None => {}
+        }
+        self.keep_buddies();
+        Some(true)
+    }
+
     /// Waits until something on screen changed. False once it's time to quit.
     pub async fn step(&mut self) -> Result<bool> {
         self.fetch_pictures();
@@ -580,23 +618,20 @@ impl Client {
                 }
             };
             let changed = tokio::select! {
-                input = self.input.recv() => match input.context("the terminal closed")? {
-                    Event::Key(key) if key.kind != KeyEventKind::Release => {
-                        match self.app.key(key) {
-                            Some(Action::Quit) => return Ok(false),
-                            Some(action) => self.act(action),
-                            None => {}
+                input = self.input.recv() => {
+                    let mut input = Some(input.context("the terminal closed")?);
+                    let mut changed = false;
+                    // A spin of the wheel draws once.
+                    while let Some(event) = input {
+                        let wheel = matches!(event, Event::Mouse(_));
+                        match self.take_input(event) {
+                            Some(shown) => changed |= shown,
+                            None => return Ok(false),
                         }
-                        self.keep_buddies();
-                        true
+                        input = wheel.then(|| self.input.try_recv().ok()).flatten();
                     }
-                    Event::Paste(text) => {
-                        self.app.paste(&text);
-                        true
-                    }
-                    Event::Resize(..) => true,
-                    _ => false,
-                },
+                    changed
+                }
                 changed = self.snapshots.changed() => {
                     changed.context("Discord's service stopped")?;
                     let snapshot = self.snapshots.borrow_and_update().clone();
@@ -871,6 +906,11 @@ impl Client {
             Action::Account(id) => {
                 if let Err(error) = self.switch(&id) {
                     self.app.notice = Some(error.to_string());
+                }
+            }
+            Action::NextUnread => {
+                if let Some(action) = self.app.next_unread() {
+                    self.act(action);
                 }
             }
             Action::LinkAccount => self.link(Linking::Starting, None),

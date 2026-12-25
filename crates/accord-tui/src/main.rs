@@ -9,6 +9,7 @@ mod commands;
 mod files;
 mod form;
 mod menu;
+mod mouse;
 mod pictures;
 mod plugins;
 mod rich;
@@ -24,7 +25,10 @@ use std::time::Duration;
 
 use anyhow::{Context, Result, bail};
 use ratatui::crossterm::{
-    event::{self, DisableBracketedPaste, EnableBracketedPaste, Event, KeyCode, KeyModifiers},
+    event::{
+        self, DisableBracketedPaste, DisableMouseCapture, EnableBracketedPaste, Event, KeyCode,
+        KeyModifiers,
+    },
     execute,
     terminal::{disable_raw_mode, enable_raw_mode},
 };
@@ -121,7 +125,9 @@ async fn in_terminal(discord: Discord, root: std::path::PathBuf) -> Result<()> {
     let (sender, input) = mpsc::unbounded_channel();
     std::thread::spawn(move || read_input(&sender));
     let result = client::run(&mut terminal, discord, input, root).await;
+    // Apart, as Windows has no code for the first.
     let _ = execute!(std::io::stdout(), DisableBracketedPaste);
+    let _ = execute!(std::io::stdout(), DisableMouseCapture);
     ratatui::restore();
     result
 }
@@ -164,6 +170,13 @@ fn gather(first: Event, mut next: impl FnMut() -> Option<Event>) -> Vec<Event> {
                 keys.push(event);
             }
             None if released => {}
+            None if matches!(&event, Event::Mouse(mouse) if mouse::idle(mouse.kind)) => {
+                // Between the keys of a paste it splits nothing, but a hand
+                // on the mouse holds up no key.
+                if keys.len() < 2 {
+                    break;
+                }
+            }
             None => {
                 after = Some(event);
                 break;

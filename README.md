@@ -37,6 +37,8 @@ and draws its own window. Forked and first changed on 23 December 2026.
 | --- | --- |
 | `/` | See the commands: `/settings`, `/dm Bob`, `/call`, `/help` |
 | Ctrl+K | Go to a channel or DM by name |
+| Ctrl+N | Go to the next channel with something new |
+| Click, scroll | Open channels, pick messages; Shift and drag selects text |
 | `@name`, Enter | Tag someone |
 | Drop a file, or Alt+V | Send a file or a copied picture |
 | ↑, then Enter | Do anything with a message: reply, react, vote, save its files |

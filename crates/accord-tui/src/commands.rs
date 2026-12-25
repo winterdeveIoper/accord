@@ -13,7 +13,7 @@ use crate::{
 
 /// Each by name, what it takes, in brackets if it may be left out, and what
 /// it does.
-const OWN: [(&str, &str, &str); 34] = [
+const OWN: [(&str, &str, &str); 35] = [
     (
         "settings",
         "",
@@ -29,6 +29,7 @@ const OWN: [(&str, &str, &str); 34] = [
     ("watch", "", "Watch a screen or camera"),
     ("dm", "name", "Open a DM"),
     ("go", "[name]", "Go to a channel or DM"),
+    ("unread", "", "Go to the next channel with something new"),
     ("search", "[words]", "Search here"),
     ("gif", "[words]", "Find a GIF, or those trending"),
     ("sticker", "", "Send a sticker"),
@@ -173,6 +174,7 @@ impl App {
                 };
                 return self.go(place.clone());
             }
+            "unread" => return Some(Action::NextUnread),
             "search" => return self.ask_or(Ask::Search, given),
             "gif" => return Some(Action::Gifs(given.to_owned())),
             "sticker" => return Some(Action::Stickers),

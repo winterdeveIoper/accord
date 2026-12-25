@@ -23,8 +23,18 @@ Its 146 commits up to `99ef0a2e8`. Those you'd notice most:
 - The terminal's QR code shows in the classic Windows console, which Windows 10 opens,
   rather than its colours as text.
 
+### Changed
+
+- The terminal keeps fewer pictures in memory once they're off screen: 17 MB rather than
+  24 after going through seven channels full of them, on an account with 120 servers.
+
 ### Added
 
+- The mouse in the terminal: click channels, messages and menus, and scroll with the wheel.
+  Shift and drag still selects text, and `/settings` turns it off.
+- The terminal shows where you stopped reading, counts what comes in while you're scrolled
+  up, and counts characters near a message's limit. Ctrl+N or `/unread` goes to the next
+  channel with something new, and the terminal's title says how much waits.
 - The terminal links an account by its token too, for when there's no phone at hand.
 - `/account` in the terminal: switch between linked accounts without closing it, link
   another by QR code, or log out of one.

@@ -38,6 +38,8 @@ const NOISE: [(Suppressor, &str, &str); 3] = [
 #[serde(default)]
 pub struct Settings {
     pub pictures: bool,
+    /// Clicks and scrolls, which takes selecting text from the terminal.
+    pub mouse: bool,
     /// Rings the terminal's bell for calls and mentions.
     pub bell: bool,
     pub twelve_hour: bool,
@@ -52,6 +54,7 @@ impl Default for Settings {
     fn default() -> Self {
         Self {
             pictures: true,
+            mouse: true,
             bell: true,
             twelve_hour: false,
             colour: COLOURS[0].0.into(),
@@ -65,6 +68,7 @@ impl Default for Settings {
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub enum Set {
     Pictures,
+    Mouse,
     Bell,
     Clock,
     Colour(&'static str),
@@ -105,6 +109,7 @@ impl Settings {
     pub fn change(&mut self, set: Set) {
         match set {
             Set::Pictures => self.pictures ^= true,
+            Set::Mouse => self.mouse ^= true,
             Set::Bell => self.bell ^= true,
             Set::Clock => self.twelve_hour ^= true,
             Set::Colour(name) => self.colour = name.into(),
@@ -144,6 +149,12 @@ impl App {
         vec![
             Item::heading("This terminal"),
             choice("Show pictures", "", settings.pictures, Set::Pictures),
+            choice(
+                "Use the mouse",
+                "Shift and drag selects text",
+                settings.mouse,
+                Set::Mouse,
+            ),
             choice(
                 "Ring for calls and mentions",
                 "the terminal's bell",

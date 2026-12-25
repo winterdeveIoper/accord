@@ -196,6 +196,11 @@ impl Paint {
         }
     }
 
+    /// The bytes it takes.
+    pub fn size(&self) -> usize {
+        self.pixels.len() + self.colors.len() * 3
+    }
+
     /// The rows of pixels from `top`, `height` at most, as a sixel sequence.
     pub fn sixels(&self, top: usize, height: usize) -> String {
         let rows = self.pixels.chunks_exact(self.width).skip(top).take(height);
